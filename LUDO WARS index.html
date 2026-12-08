@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUDO WARS – Classic Ludo for Android</title>
+<meta name="description" content="LUDO WARS: classic Ludo with a premium light design, in Hindi and English. Coming soon to Android.">
+<style>
+:root{--ivory:#FFF8E9;--white:#fff;--blue:#173F80;--gold:#E7AD35;--navy:#18263B;--red:#E53935;--green:#27AE60;--lblue:#2878E5;--yellow:#F5C542}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--navy);font-family:"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 20px}
+.brand{font-weight:800;font-size:22px;color:var(--blue);letter-spacing:1px;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav a{padding:8px 12px;text-decoration:none;color:var(--navy);font-weight:600;font-size:14px}
+nav a:hover{background:var(--ivory)}
+.lang{border:2px solid var(--blue);background:var(--white);color:var(--blue);font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}
+.lang:hover{background:var(--gold);color:var(--navy)}
+main{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:64px 0 48px}
+.hero h1{font-size:clamp(40px,10vw,76px);margin:0;color:var(--blue);letter-spacing:2px}
+.bar{width:160px;height:8px;background:var(--gold);margin:14px auto}
+.hero p{font-size:20px;max-width:620px;margin:12px auto}
+.badge{display:inline-block;margin-top:18px;padding:14px 28px;background:var(--gold);color:var(--navy);border:3px solid var(--navy);font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.dots i{width:22px;height:22px;border-radius:50%;display:block}
+section{padding:36px 0}
+h2{color:var(--blue);font-size:30px;margin:0 0 6px}
+h2+.bar{margin:8px 0 20px;width:90px;height:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--white);border:3px solid var(--blue);padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;font-size:15px}
+.legal{background:var(--white);border:3px solid var(--blue);padding:22px 24px}
+.legal h3{color:var(--blue);margin:22px 0 4px}
+.legal h3:first-child{margin-top:0}
+.legal p,.legal li{font-size:15px}
+.note{border-left:8px solid var(--gold);background:var(--ivory);padding:10px 14px;margin:14px 0;font-size:14px}
+footer{background:var(--blue);color:var(--white);text-align:center;padding:26px 20px;margin-top:30px;border-top:6px solid var(--gold);font-size:14px}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">LUDO WARS</a>
+  <nav>
+    <a href="#features" data-i18n="nav_features">Features</a>
+    <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+    <a href="#terms" data-i18n="nav_terms">Terms</a>
+    <a href="#delete" data-i18n="nav_delete">Delete Account</a>
+    <button class="lang" id="langBtn" type="button">हिन्दी</button>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <h1>LUDO WARS</h1>
+    <div class="bar"></div>
+    <p data-i18n="tagline">Classic traditional Ludo with a premium light design. Play in Hindi or English.</p>
+    <span class="badge" data-i18n="soon">Coming soon to Android</span>
+    <div class="dots"><i style="background:var(--red)"></i><i style="background:var(--green)"></i><i style="background:var(--lblue)"></i><i style="background:var(--yellow)"></i></div>
+  </div>
+
+  <section id="features">
+    <h2 data-i18n="feat_title">Features</h2><div class="bar"></div>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="f1h">Classic board</h3><p data-i18n="f1p">Traditional Ludo rules with four tokens per player, safe cells and a home path.</p></div>
+      <div class="card"><h3 data-i18n="f2h">2 or 4 players</h3><p data-i18n="f2p">Play with AI, pass-and-play on one phone, or with friends in a private room.</p></div>
+      <div class="card"><h3 data-i18n="f3h">Hindi + English</h3><p data-i18n="f3p">Switch language anytime in Settings.</p></div>
+      <div class="card"><h3 data-i18n="f4h">Missions and rewards</h3><p data-i18n="f4p">Earn XP and virtual coins. Coins have no cash value and cannot be bought or withdrawn.</p></div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy Policy</h2><div class="bar"></div>
+    <div class="legal">
+      <p><strong>Last updated:</strong> <span id="upd">[DATE]</span></p>
+      <div class="note">Template: replace the bracketed items, review it against your final app, and have it checked by a legal adviser before publishing. Google Play and Indian law requirements apply.</div>
+      <h3>Who we are</h3>
+      <p>LUDO WARS is operated by [YOUR NAME / COMPANY], [ADDRESS]. Contact: <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>.</p>
+      <h3>Data we collect</h3>
+      <ul>
+        <li>Account data: username, avatar choice, and sign-in identifier (guest ID or [LOGIN METHOD]).</li>
+        <li>Game data: level, XP, coins, match history, friends list, reports and blocks.</li>
+        <li>Technical data: device model, OS version, crash logs and anonymous identifiers, used to keep the game running and prevent cheating.</li>
+        <li>Chat messages, if online chat is enabled, to deliver and moderate them.</li>
+        <li>[ADD any analytics or advertising SDKs you actually use, and what they collect.]</li>
+      </ul>
+      <h3>How we use it</h3>
+      <p>To run matches and rewards, show leaderboards, keep the game fair and safe, fix bugs, and respond to support requests. We do not sell personal data.</p>
+      <h3>Sharing</h3>
+      <p>Your username, avatar, level and match results are visible to other players. We share data with service providers that host our servers [LIST PROVIDERS] and when required by law.</p>
+      <h3>Children</h3>
+      <p>[STATE your age policy, e.g. the game is not directed to children under 13, and we do not knowingly collect their data. Adjust to your chosen audience and legal requirements.]</p>
+      <h3>Retention and your rights</h3>
+      <p>We keep data while your account is active. You can ask to access, correct or delete your data at any time (see Delete Account below).</p>
+      <h3>Security</h3>
+      <p>Data is sent over encrypted connections and important results and rewards are validated on our servers. No system is perfectly secure.</p>
+      <h3>Changes</h3>
+      <p>We will post updates on this page and change the date above.</p>
+    </div>
+  </section>
+
+  <section id="terms">
+    <h2>Terms and Conditions</h2><div class="bar"></div>
+    <div class="legal">
+      <div class="note">Template: review with a legal adviser before use.</div>
+      <h3>Using the game</h3>
+      <p>LUDO WARS is for entertainment. Use it lawfully and respectfully. No cheating, hacking, exploiting bugs, harassment, hate speech or impersonation.</p>
+      <h3>Virtual coins and rewards</h3>
+      <p>Coins, XP and cosmetic items are virtual, have no cash value, cannot be sold, exchanged or withdrawn, and may be changed or reset to keep the game fair. LUDO WARS does not offer gambling or cash prizes.</p>
+      <h3>Accounts and enforcement</h3>
+      <p>You are responsible for your account. We may warn, restrict or remove accounts that break these terms or cheat.</p>
+      <h3>Availability and liability</h3>
+      <p>The game is provided “as is”. To the extent allowed by law, we are not liable for indirect losses arising from its use.</p>
+      <h3>Governing law</h3>
+      <p>These terms are governed by the laws of [COUNTRY/STATE]. Contact: <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="delete">
+    <h2 data-i18n="del_title">Delete your account</h2><div class="bar"></div>
+    <div class="legal">
+      <p data-i18n="del_p1">In the app: Profile → Settings → Delete Account. This removes your profile, coins, XP, match history and friends list.</p>
+      <p><span data-i18n="del_p2">Cannot open the app? Email us from the address linked to your account and we will delete your data:</span> <a href="mailto:support@yourdomain.com?subject=Delete%20my%20LUDO%20WARS%20account">support@yourdomain.com</a></p>
+      <p data-i18n="del_p3">We delete account data within [30] days. Some records may be kept longer only if the law requires it.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="yr"></span> LUDO WARS · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="mailto:support@yourdomain.com">Contact</a>
+</footer>
+
+<script>
+var T={
+ en:{nav_features:"Features",nav_privacy:"Privacy",nav_terms:"Terms",nav_delete:"Delete Account",
+  tagline:"Classic traditional Ludo with a premium light design. Play in Hindi or English.",soon:"Coming soon to Android",
+  feat_title:"Features",f1h:"Classic board",f1p:"Traditional Ludo rules with four tokens per player, safe cells and a home path.",
+  f2h:"2 or 4 players",f2p:"Play with AI, pass-and-play on one phone, or with friends in a private room.",
+  f3h:"Hindi + English",f3p:"Switch language anytime in Settings.",
+  f4h:"Missions and rewards",f4p:"Earn XP and virtual coins. Coins have no cash value and cannot be bought or withdrawn.",
+  del_title:"Delete your account",
+  del_p1:"In the app: Profile → Settings → Delete Account. This removes your profile, coins, XP, match history and friends list.",
+  del_p2:"Cannot open the app? Email us from the address linked to your account and we will delete your data:",
+  del_p3:"We delete account data within [30] days. Some records may be kept longer only if the law requires it."},
+ hi:{nav_features:"फ़ीचर्स",nav_privacy:"गोपनीयता",nav_terms:"शर्तें",nav_delete:"अकाउंट हटाएं",
+  tagline:"प्रीमियम लाइट डिज़ाइन के साथ क्लासिक पारंपरिक लूडो। हिंदी या अंग्रेज़ी में खेलें।",soon:"जल्द ही Android पर आ रहा है",
+  feat_title:"फ़ीचर्स",f1h:"क्लासिक बोर्ड",f1p:"पारंपरिक लूडो नियम: हर खिलाड़ी की चार गोटियां, सुरक्षित घर और होम पाथ।",
+  f2h:"2 या 4 खिलाड़ी",f2p:"AI के साथ, एक फ़ोन पर बारी-बारी से, या प्राइवेट रूम में दोस्तों के साथ खेलें।",
+  f3h:"हिंदी + English",f3p:"सेटिंग्स में कभी भी भाषा बदलें।",
+  f4h:"मिशन और इनाम",f4p:"XP और वर्चुअल कॉइन कमाएं। कॉइन की कोई नकद कीमत नहीं है और उन्हें खरीदा या निकाला नहीं जा सकता।",
+  del_title:"अपना अकाउंट हटाएं",
+  del_p1:"ऐप में: प्रोफ़ाइल → सेटिंग्स → अकाउंट हटाएं। इससे आपकी प्रोफ़ाइल, कॉइन, XP, मैच हिस्ट्री और दोस्तों की सूची हट जाएगी।",
+  del_p2:"ऐप नहीं खुल रहा? अपने अकाउंट से जुड़े ईमेल से हमें लिखें, हम आपका डेटा हटा देंगे:",
+  del_p3:"हम [30] दिनों के भीतर अकाउंट डेटा हटाते हैं। कानून की आवश्यकता होने पर ही कुछ रिकॉर्ड अधिक समय तक रखे जा सकते हैं।"}
+};
+var lang="en";
+try{lang=localStorage.getItem("lw_lang")||"en"}catch(e){}
+function apply(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(n){var v=T[lang][n.getAttribute("data-i18n")];if(v)n.textContent=v});
+  document.getElementById("langBtn").textContent=lang==="en"?"हिन्दी":"English";
+}
+document.getElementById("langBtn").addEventListener("click",function(){
+  lang=lang==="en"?"hi":"en";
+  try{localStorage.setItem("lw_lang",lang)}catch(e){}
+  apply();
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+apply();
+</script>
+</body>
+</html>
