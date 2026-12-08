@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.adikr50.ludowars",
+      "sha256_cert_fingerprints": [
+        "8B:1F:1D:34:44:BC:35:24:DD:1B:B0:25:11:18:0C:89:4B:E4:FF:C6:98:88:36:E6:8B:FA:50:3B:45:87:42:6D"
+      ]
+    }
+  }
+]
