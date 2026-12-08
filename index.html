@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUDO WARS</title>
+<meta name="theme-color" content="#173F80">
+<meta name="description" content="LUDO WARS: classic Ludo for 2 or 4 players with Hindi and English.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home">
+  <h1>LUDO WARS</h1>
+  <div class="quad"><i style="background:#E53935"></i><i style="background:#27AE60"></i><i style="background:#2878E5"></i><i style="background:#F5C542"></i></div>
+  <div id="tag" data-i="tag"></div>
+  <b data-i="players"></b>
+  <div class="row"><button data-n="2">2</button><button data-n="4">4</button></div>
+  <b data-i="opp"></b>
+  <div class="row"><button data-m="ai" data-i="ai"></button><button data-m="local" data-i="local"></button></div>
+  <button id="play" class="p big" data-i="play"></button>
+  <button id="cont" class="big hide" data-i="cont"></button>
+  <button id="sb" class="big" data-i="settings"></button>
+  <button id="inst" class="big hide" data-i="install"></button>
+  <div id="stats"></div>
+</div>
+<div id="app" class="hide">
+  <header><h1>LUDO WARS</h1><button id="mb"></button><button id="nb" data-i="home"></button></header>
+  <div id="bw"><canvas id="cv"></canvas></div>
+  <div id="panel"><div id="ind"></div><div id="msg"></div><div id="die" title="Roll"></div></div>
+</div>
+<div id="modal" class="ov"><div class="bx">
+  <h2 id="mt"></h2>
+  <button id="go" class="p big" data-i="again"></button>
+  <button id="hm" class="big" data-i="home"></button>
+</div></div>
+<div id="sm" class="ov"><div class="bx">
+  <h2 data-i="settings"></h2>
+  <button id="lb" class="big"></button>
+  <button id="snd" class="big"></button>
+  <button id="rst" class="big" data-i="reset"></button>
+  <button id="sx" class="p big" data-i="close"></button>
+</div></div>
+<script src="script.js"></script>
+</body>
+</html>
