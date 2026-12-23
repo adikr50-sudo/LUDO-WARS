@@ -303,7 +303,7 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
 var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=[],attackFX=null,impactFX=null;
 var introPlayed=false;
-function playOpeningSound(){if(introPlayed||!ST.sound)return;introPlayed=true;sfx("intro")}
+function playOpeningSound(){if(introPlayed||!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended"){AC.resume().then(function(){if(!introPlayed&&ST.sound){introPlayed=true;sfx("intro")}}).catch(function(){});return}introPlayed=true;sfx("intro")}catch(e){}}
 // Browsers block autoplay until a user gesture; play the opening sting on first allowed interaction.
 window.addEventListener("pointerdown",playOpeningSound,{once:true,capture:true});
 window.addEventListener("keydown",playOpeningSound,{once:true,capture:true});
