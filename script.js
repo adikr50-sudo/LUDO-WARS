@@ -37,6 +37,7 @@ function pick(m){var best=m[0],bs=-1;for(var k=0;k<m.length;k++){var i=m[k],p=tk
 async function roll(){
   if(phase!=="roll"||busy||paused)return;busy=true;
   for(var k=0;k<7;k++){setDie(1+Math.floor(Math.random()*6));await sl(70)}
+  if(paused){busy=false;return}
   dv=1+Math.floor(Math.random()*6);setDie(dv);
   if(dv===6)sixes++;else sixes=0;
   if(sixes===3){busy=false;flash(t("six"));await sl(1200);return next()}
@@ -47,7 +48,7 @@ async function roll(){
 }
 async function move(i){
   phase="anim";busy=true;var c=cur,cap=false;
-  if(tk[c][i]<0){tk[c][i]=0;await sl(250)}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130)}}
+  if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(paused){busy=false;svGame();return}}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(paused){busy=false;svGame();return}}}
   var p=tk[c][i];
   if(p<=50){var a=(START[c]+p)%52;if(SAFE.indexOf(a)<0)for(var u=0;u<act.length;u++){var o=act[u];if(o===c)continue;
     for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&(START[o]+q)%52===a){var victim=posOf(o,q,j);captureFX={c:o,x:victim[0],y:victim[1],until:Date.now()+1550};tk[o][j]=-1;cap=true;sfx("cap")}}}}
@@ -135,7 +136,7 @@ function newGame(){act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
 function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=MODE==="ai"?(lose?t("lose",c):t("youwin")):t("won",c);$("mt").style.color=lose?"#E53935":"#27AE60";$("modal").classList.add("on")}
 function stats(){$("stats").textContent=t("played")+": "+ST.played+"  ·  "+t("wonl")+": "+ST.won+"  ·  "+t("lostl")+": "+ST.lost}
-function showHome(){paused=true;gameOn=false;$("modal").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
+function showHome(){paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
 function showGame(){paused=false;gameOn=true;$("home").classList.add("hide");$("app").classList.remove("hide");rs()}
 
 /* ===== menu + language ===== */
