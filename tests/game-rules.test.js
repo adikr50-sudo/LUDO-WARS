@@ -72,3 +72,21 @@ test("capture ignores fractional and out-of-range opponent progress", () => {
   const tokens = [[0, -1, -1, -1], [0.5, 51, 56, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
   assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 0, []), []);
 });
+
+
+test("landing square rejects invalid track positions", () => {
+  assert.equal(Number.isNaN(Rules.landingSquare(52, 0)), true);
+  assert.equal(Number.isNaN(Rules.landingSquare(1.5, 2)), true);
+  assert.equal(Number.isNaN(Rules.landingSquare(0, 51)), true);
+});
+
+test("capture ignores invalid starts and duplicate active players", () => {
+  const tokens = [[0, -1, -1, -1], [39, -1, -1, -1], [], []];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13.5, 26, 39], [0, 1], 0, 0, []), []);
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1, 1], 0, 0, []), [{ player: 1, token: 0 }]);
+});
+
+test("capture safely ignores non-player entries", () => {
+  const tokens = [[0, -1, -1, -1], [39, -1, -1, -1], [], []];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1, 99, "2", null], 0, 0, []), [{ player: 1, token: 0 }]);
+});
