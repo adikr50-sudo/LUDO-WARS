@@ -49,6 +49,24 @@
   function hasWon(tokens) {
     return Array.isArray(tokens) && tokens.length === 4 && tokens.every(function (p) { return p === 56; });
   }
+  function isThreatened(tokens, starts, activePlayers, targetPlayer, targetProgress, safeSquares) {
+    if (!Array.isArray(tokens) || !Array.isArray(starts) || !Array.isArray(activePlayers) ||
+        !Number.isInteger(targetPlayer) || targetPlayer < 0 || targetPlayer >= tokens.length ||
+        !Number.isInteger(targetProgress) || targetProgress < 0 || targetProgress > 50 ||
+        !Number.isInteger(starts[targetPlayer]) || starts[targetPlayer] < 0 || starts[targetPlayer] > 51) return false;
+    var target = landingSquare(starts[targetPlayer], targetProgress);
+    if (!Number.isInteger(target) || isSafeSquare(target, safeSquares)) return false;
+    return activePlayers.some(function (enemy) {
+      if (!Number.isInteger(enemy) || enemy < 0 || enemy >= tokens.length || enemy === targetPlayer ||
+          !Array.isArray(tokens[enemy]) || !Number.isInteger(starts[enemy]) || starts[enemy] < 0 || starts[enemy] > 51) return false;
+      return tokens[enemy].some(function (progress) {
+        if (progress === -1) return target === starts[enemy];
+        if (!Number.isInteger(progress) || progress < 0 || progress > 50) return false;
+        var distance = (target - landingSquare(starts[enemy], progress) + 52) % 52;
+        return distance >= 1 && distance <= 6 && progress + distance <= 50;
+      });
+    });
+  }
   function shouldLoseTurnForThreeSixes(sixes) { return Number.isInteger(sixes) && sixes >= 3; }
   function shouldRetainTurn(dice, captured, finished) { return dice === 6 || captured === true || finished === true; }
   function isValidSnapshot(g) {
@@ -72,6 +90,7 @@
     activePlayers: activePlayers,
     hasWon: hasWon,
     shouldLoseTurnForThreeSixes: shouldLoseTurnForThreeSixes,
+    isThreatened: isThreatened,
     shouldRetainTurn: shouldRetainTurn,
     isValidSnapshot: isValidSnapshot,
     landingSquare: landingSquare,
