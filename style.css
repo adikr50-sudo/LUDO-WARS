@@ -383,3 +383,18 @@ html,body{background:var(--arena);color:#f8f5ed}
 @media(orientation:landscape){
  #app #cv{top:calc(50% + 15px)!important}
 }
+
+
+/* v48 — centred compact board and rich saturated player colours */
+#app #bw{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#app #cv{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:1/1!important;border:3px solid #d6a33c!important;border-radius:12px!important;box-shadow:0 0 0 3px rgba(5,12,24,.85),0 14px 38px rgba(0,0,0,.58)!important}
+#app{background:radial-gradient(ellipse at center,#273b5b 0%,#101a30 58%,#070d19 100%)!important}
+#app>header{background:linear-gradient(90deg,#070d19,#263956 50%,#070d19)!important;border-bottom:2px solid #c08b2e!important}
+#panel{background:transparent!important}
+#msg{background:rgba(5,10,22,.96)!important;border:2px solid #c08b2e!important;color:#fff2cf!important}
+#dicebar .dice-player:nth-child(1){background:linear-gradient(145deg,#ff334d,#bd001f 58%,#650016)!important}
+#dicebar .dice-player:nth-child(2){background:linear-gradient(145deg,#23d66c,#087a39 58%,#03421e)!important}
+#dicebar .dice-player:nth-child(3){background:linear-gradient(145deg,#368cff,#1049c5 58%,#08266f)!important}
+#dicebar .dice-player:nth-child(4){background:linear-gradient(145deg,#ffc52e,#e18400 58%,#854400)!important}
+#dicebar .dice-player:disabled{opacity:.78!important;filter:saturate(1)!important}
+@media(orientation:landscape){#app #cv{top:50%!important}}
