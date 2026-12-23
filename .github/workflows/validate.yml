@@ -17,8 +17,11 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: |
+          node --check game-rules.js
           node --check script.js
           node --check service-worker.js
+      - name: Run Ludo rules tests
+        run: node --test tests/*.test.js
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest.json valid')"
       - name: Check required game files
