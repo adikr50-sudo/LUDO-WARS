@@ -29,8 +29,7 @@ function ui(){$("ind").style.background=COL[cur];
   if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.style.borderColor=COL[c];b.style.color=COL[c]})}
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
 function opts(c,d){return LudoRules.legalMoves(tk[c],d)}
-function hits(c,np){var a=LudoRules.landingSquare(START[c],np);if(LudoRules.isSafeSquare(a,SAFE))return false;
-  for(var k=0;k<act.length;k++){var o=act[k];if(o===c)continue;for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&LudoRules.landingSquare(START[o],q)===a)return true}}return false}
+function hits(c,np){return LudoRules.captureCandidates(tk,START,act,c,np,SAFE).length>0}
 function pick(m){var best=m[0],bs=-1;for(var k=0;k<m.length;k++){var i=m[k],p=tk[cur][i],np=p<0?0:p+dv,s=np+Math.random();
   if(np===56)s+=100;else if(np>50)s+=30;if(p<0)s+=50;if(np<=50&&SAFE.indexOf((START[cur]+np)%52)>=0)s+=15;if(np<=50&&hits(cur,np))s+=80;
   if(s>bs){bs=s;best=i}}return best}
@@ -50,8 +49,7 @@ async function move(i){
   phase="anim";busy=true;var c=cur,cap=false;
   if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(paused){busy=false;svGame();return}}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(paused){busy=false;svGame();return}}}
   var p=tk[c][i];
-  if(p<=50){var a=LudoRules.landingSquare(START[c],p);if(!LudoRules.isSafeSquare(a,SAFE))for(var u=0;u<act.length;u++){var o=act[u];if(o===c)continue;
-    for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&(START[o]+q)%52===a){var victim=posOf(o,q,j);captureFX={c:o,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[o][j]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);sfx("home")}}}}
+  if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[v.player][v.token]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
   if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
   if(tk[c].every(function(x){return x===56})){win(c);return}
