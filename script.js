@@ -46,9 +46,9 @@ async function roll(){
   if(m.length===1||!human(cur)){await sl(450);if(op!==opToken)return;move(m.length===1?m[0]:pick(m))}
 }
 async function move(i){
-  var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;
-  if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken){if(tk===moveState)tk[c][i]=moveStart;busy=false;svGame();return}}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken){if(tk===moveState)tk[c][i]=moveStart;busy=false;svGame();return}return}}
-  var p=tk[c][i];
+  var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;activeMove={op:op,state:moveState,player:c,token:i,start:moveStart};
+  if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken)return}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken)returnreturn}}
+  activeMove=null;var p=tk[c][i];
   if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[v.player][v.token]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
   if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
@@ -172,14 +172,14 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
 var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=null;
 function begin(){phase="roll";dv=0;busy=false;setDie(0);svGame();ui();if(paused)return;if(!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},800)}}
-function newGame(){opToken++;act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
+function newGame(){activeMove=null;opToken++;act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
 function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=MODE==="ai"?(lose?t("lose",c):t("youwin")):t("won",c);$("mt").style.color=lose?"#E53935":"#27AE60";$("modal").classList.add("on")}
 function stats(){$("stats").textContent=t("played")+": "+ST.played+"  ·  "+t("wonl")+": "+ST.won+"  ·  "+t("lostl")+": "+ST.lost}
-function showHome(){opToken++;busy=false;paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("pm").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
+function showHome(){if(phase==="anim"&&activeMove&&tk===activeMove.state)tk[activeMove.player][activeMove.token]=activeMove.start;activeMove=null;opToken++;busy=false;paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("pm").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
 function showGame(){paused=false;gameOn=true;$("pm").classList.remove("on");$("home").classList.add("hide");$("app").classList.remove("hide");rs()}
-var pausedPhase="roll";
-function pauseGame(){if(!gameOn||phase==="over")return;pausedPhase=phase==="anim"?"move":phase;opToken++;busy=false;paused=true;gameOn=false;svGame();$("pm").classList.add("on")}
+var pausedPhase="roll",activeMove=null;
+function pauseGame(){if(!gameOn||phase==="over")return;pausedPhase=phase==="anim"?"move":phase;if(phase==="anim"&&activeMove&&tk===activeMove.state)tk[activeMove.player][activeMove.token]=activeMove.start;activeMove=null;opToken++;busy=false;paused=true;gameOn=false;svGame();$("pm").classList.add("on")}
 function resumeGame(){if(!$("pm").classList.contains("on"))return;$("pm").classList.remove("on");showGame();phase=pausedPhase;ui();if(phase==="roll"&&!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},500)}else if(phase==="move"&&!human(cur)){var scheduledMove=opToken;setTimeout(function(){if(scheduledMove===opToken&&!paused&&phase==="move")move(pick(opts(cur,dv)))},500)}}
 
 /* ===== menu + language ===== */
