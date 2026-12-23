@@ -1,4 +1,4 @@
-# CROWN CLASH
+# LUDO LEGENDS
 
 A mobile-first, human-warrior themed Ludo game for 2 or 4 players. Built with HTML5, CSS and JavaScript as an installable PWA, with Hindi and English support.
 
