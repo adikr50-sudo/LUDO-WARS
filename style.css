@@ -398,3 +398,8 @@ html,body{background:var(--arena);color:#f8f5ed}
 #dicebar .dice-player:nth-child(4){background:linear-gradient(145deg,#ffc52e,#e18400 58%,#854400)!important}
 #dicebar .dice-player:disabled{opacity:.78!important;filter:saturate(1)!important}
 @media(orientation:landscape){#app #cv{top:50%!important}}
+
+
+/* v49 — enforce true 72%-of-short-side square board; never use intrinsic canvas size */
+#app #bw{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;overflow:hidden!important}
+#app #cv{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:var(--board-size)!important;height:var(--board-size)!important;max-width:var(--board-size)!important;max-height:var(--board-size)!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;box-sizing:border-box!important}
