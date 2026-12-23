@@ -5,16 +5,16 @@ A mobile-first, human-warrior themed Ludo game for 2 or 4 players. Built with HT
 ## Current prototype features
 - 2-player and 4-player games, vs Computer or Pass & Play on one phone
 - Dice animation, token movement, capture, safe cells, exact roll to finish, extra turn rules
-- White-background interface and four color-coded warrior character designs
+- White-background interface and four consistent team warriors with distinct red, green, blue and yellow silhouettes, armour and headgear
 - Separate dice controls for each player; only the active player can roll
-- Pause and resume during a match, with saved progress and protection against stale animation/AI callbacks
+- Pause and resume during a match without losing the current dice/turn phase; interrupted token animations roll back safely
 - Capture tumble animation with separate synthesized impact, comic-laugh and return-home sound cues; mute setting included
 - Shared movement-rules module with automated tests for home exit, exact finish, safe cells, track wraparound and captures
 - Progress saved locally; Continue game, settings and stats
 - Offline support after the first successful load; installable from a supported browser
 
 ## Important status
-The four human-warrior designs and capture effects are still canvas-drawn prototypes, not final illustrated character assets or recorded voice performances. The comic laugh is synthesized with Web Audio, not a recorded human laugh. Core movement rules now have automated Node tests; full browser/device playtesting is still pending. This repository is a web/PWA build; a signed Android APK has not yet been produced or verified.
+The four team-specific human-warrior designs and capture effects are still canvas-drawn prototypes, not final illustrated character assets or recorded voice performances. The comic laugh is synthesized with Web Audio, not a recorded human laugh. Core movement rules now have automated Node tests; full browser/device playtesting is still pending. This repository is a web/PWA build; a signed Android APK has not yet been produced or verified.
 
 ## Files
 index.html, style.css, script.js, game-rules.js, tests/, manifest.json, service-worker.js, assets/ (icons)
