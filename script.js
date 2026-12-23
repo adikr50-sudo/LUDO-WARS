@@ -26,7 +26,7 @@ function next(){sixes=0;cur=act[(act.indexOf(cur)+1)%act.length];begin()}
 function ui(){$("ind").style.background=COL[cur];
   msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):t(phase==="roll"&&human(cur)?"roll":"turn"));
   die.style.opacity=phase==="roll"&&human(cur)?1:.55;
-  if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.style.borderColor=COL[c];b.style.color=COL[c]})}
+  if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.style.borderColor=COL[c];b.style.color=COL[c]})}
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
 function opts(c,d){var r=[];for(var i=0;i<4;i++){var p=tk[c][i];if(p<0?d===6:p+d<=56)r.push(i)}return r}
 function hits(c,np){var a=(START[c]+np)%52;if(SAFE.indexOf(a)>=0)return false;
@@ -82,7 +82,7 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
     if(e.m){x.beginPath();x.arc(px*s,py*s,s*pulse,0,7);x.strokeStyle="#E7AD35";x.lineWidth=s*.12;x.stroke()}
     drawWarrior(x,px*s,py*s,s*.78,e.c,e.m);
   });
-  if(Date.now()<knockoutUntil){x.save();x.fillStyle="rgba(255,255,255,.92)";x.fillRect(cv.width*.15,cv.height*.38,cv.width*.7,cv.height*.22);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*1.05)+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.restore()}
+  if(Date.now()<knockoutUntil){x.save();x.fillStyle="rgba(255,255,255,.92)";x.fillRect(cv.width*.15,cv.height*.38,cv.width*.7,cv.height*.22);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.92+.12*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.restore()}
   requestAnimationFrame(draw)}
 function drawWarrior(x,cx0,cy0,z,c,active){
   x.save();x.translate(cx0,cy0);var k=COL[c];
