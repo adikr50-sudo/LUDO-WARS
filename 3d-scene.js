@@ -119,6 +119,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.52,5,12),m.shirt);torso.position.y=1.0;torso.castShadow=true;g.add(torso);
     const belt=new THREE.Mesh(new THREE.TorusGeometry(.29,.055,8,24),gold);belt.position.y=.78;g.add(belt);
     for(let side of [-1,1])sphere(.18,m.metal,side*.34,1.28,0,1,.7,1);
+    // Arms and oversized chibi proportions
+    for(let side of [-1,1]){
+      const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.42,4,10),m.skin);
+      arm.position.set(side*.43,1.02,.06);arm.rotation.z=side*.32;arm.castShadow=true;g.add(arm);
+      sphere(.13,m.skin,side*.49,.77,.12);
+    }
     // Neck and oversized chibi head
     limb(.13,.13,.22,m.skin,0,1.47,0);
     sphere(.47,m.skin,0,1.91,0,1,.98,.9);
@@ -198,7 +204,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
         const e=f*f*(3-2*f);x=a[0]+(b[0]-a[0])*e;z=a[1]+(b[1]-a[1])*e;walking=true;
       }
       const stack=row.filter(v=>v===p).length;
-      g.position.set(x,.48+Math.sin(performance.now()*.006+c+i)*.035,z);
+      g.position.set(x,(p<0?.54:.19)+Math.sin(performance.now()*.006+c+i)*.025,z);
       g.rotation.y=walking?Math.sin(performance.now()*.018)*.22:0;
       g.userData.legs.forEach((leg,n)=>{leg.rotation.x=walking?Math.sin(performance.now()*.025+n*Math.PI)*.55:0;});
       g.visible=true;
