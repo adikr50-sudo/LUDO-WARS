@@ -42,7 +42,7 @@ async function roll(){
   if(dv===6)sixes++;else sixes=0;
   if(sixes===3){busy=false;flash(t("six"));await sl(1200);return next()}
   var m=opts(cur,dv);busy=false;
-  if(!m.length){flash(t("nomove"));await sl(1000);return next()}
+  if(!m.length){flash(t("nomove"));await sl(1000);return dv===6?begin():next()}
   phase="move";ui();
   if(m.length===1||!human(cur)){await sl(450);move(m.length===1?m[0]:pick(m))}
 }
@@ -51,9 +51,9 @@ async function move(i){
   if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(paused){busy=false;svGame();return}}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(paused){busy=false;svGame();return}}}
   var p=tk[c][i];
   if(p<=50){var a=(START[c]+p)%52;if(SAFE.indexOf(a)<0)for(var u=0;u<act.length;u++){var o=act[u];if(o===c)continue;
-    for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&(START[o]+q)%52===a){var victim=posOf(o,q,j);captureFX={c:o,x:victim[0],y:victim[1],until:Date.now()+1550};tk[o][j]=-1;cap=true;sfx("cap")}}}}
+    for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&(START[o]+q)%52===a){var victim=posOf(o,q,j);captureFX={c:o,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[o][j]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);sfx("home")}}}}
   busy=false;
-  if(cap){knockoutText="😂  BONK!";knockoutUntil=Date.now()+1500;}
+  if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
   if(tk[c].every(function(x){return x===56})){win(c);return}
   if(dv===6||cap||p===56){if(cap)flash(t("cap"));begin()}else next()
 }
@@ -79,7 +79,7 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   var mv=phase==="move"&&human(cur)?opts(cur,dv):[],g={},list=[];
   act.forEach(function(c){for(var i=0;i<4;i++){var p=tk[c][i],q=posOf(c,p,i),key=q[0]+","+q[1];g[key]=(g[key]||0)+1;list.push({c:c,i:i,q:q,key:key,m:c===cur&&mv.indexOf(i)>=0})}});
   var seen={},pulse=.42+.04*Math.sin(Date.now()/150);
-  if(captureFX&&Date.now()<captureFX.until){var left=(captureFX.until-Date.now())/1550,ang=(1-left)*Math.PI*2;x.save();x.translate(captureFX.x*s,captureFX.y*s);x.rotate(ang);x.globalAlpha=Math.min(1,left*2);drawWarrior(x,0,0,s*.78,captureFX.c,false);x.restore()}
+  if(captureFX&&Date.now()<captureFX.until){var elapsed=Date.now()-captureFX.started,left=(captureFX.until-Date.now())/1750,progress=1-left,ang=progress*Math.PI*6,bounce=Math.sin(progress*Math.PI*5)*s*.16;x.save();x.translate(captureFX.x*s,captureFX.y*s-bounce);x.rotate(ang);x.globalAlpha=Math.min(1,left*2);x.scale(Math.max(.18,1-progress*.72),Math.max(.18,1-progress*.72));drawWarrior(x,0,0,s*.9,captureFX.c,false);x.restore()}
   list.forEach(function(e){var n=g[e.key],k=seen[e.key]=(seen[e.key]||0)+1,px=e.q[0]+(n>1?(k-1-(n-1)/2)*.28:0),py=e.q[1],r=n>1?.27:.34;
     if(e.m){x.beginPath();x.arc(px*s,py*s,s*pulse,0,7);x.strokeStyle="#E7AD35";x.lineWidth=s*.12;x.stroke()}
     drawWarrior(x,px*s,py*s,s*.78,e.c,e.m);
@@ -127,6 +127,8 @@ function ldGame(){try{var g=JSON.parse(localStorage.getItem("lw_g"));if(g&&g.tk&
 var AC=null;
 function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   var P={tick:[[700,.04,"square",.05]],step:[[420,.06,"triangle",.12]],click:[[600,.05,"square",.06]],cap:[[260,.10,"sawtooth",.15],[140,.18,"triangle",.15],[520,.07,"square",.1],[760,.10,"triangle",.1],[620,.09,"triangle",.10],[820,.10,"triangle",.10],[590,.09,"triangle",.10],[790,.12,"triangle",.10]],
+  home:[[520,.07,"triangle",.08],[390,.10,"triangle",.10],[260,.16,"sine",.08]],
+  laugh:[[620,.08,"square",.06],[780,.08,"square",.07],[560,.10,"square",.07],[760,.08,"square",.07],[520,.12,"triangle",.06],[700,.08,"square",.07],[480,.14,"triangle",.06]],
   win:[[523,.15],[659,.15],[784,.15],[1047,.35]],lose:[[330,.2],[262,.2],[196,.4]]}[k]||[],t0=AC.currentTime,gap=k==="cap"?.1:.16;
   P.forEach(function(n,i){var o=AC.createOscillator(),g=AC.createGain(),s=t0+i*gap;o.type=n[2]||"triangle";o.frequency.value=n[0];
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
