@@ -8,8 +8,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#081522");
   scene.fog = new THREE.Fog("#081522", 25, 48);
-  const camera = new THREE.PerspectiveCamera(37, 1, .1, 100);
-  camera.position.set(0, 17, 20);
+  const camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+  camera.position.set(0, 18, 22);
   camera.lookAt(0, 0, 0);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
@@ -112,9 +112,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     const legs=[];
     for(let side of [-1,1]){
       const leg=new THREE.Group();leg.position.set(side*.19,.48,0);g.add(leg);legs.push(leg);
-      limb(.12,.15,.55,m.pants,0,-.17,0).parent.remove; // geometry is attached to g; legs are animated separately below
-      const shin=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.42,14),m.pants);shin.position.set(side*.19,.30,0);shin.castShadow=true;g.add(shin);
-      const boot=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),m.boot);boot.position.set(side*.19,.10,.10);boot.scale.set(1,.62,1.35);boot.castShadow=true;g.add(boot);
+      const shin=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.42,14),m.pants);shin.position.y=-.17;shin.castShadow=true;leg.add(shin);
+      const boot=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),m.boot);boot.position.set(0,-.39,.10);boot.scale.set(1,.62,1.35);boot.castShadow=true;leg.add(boot);
     }
     // Torso, belt, shoulder armor
     const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.52,5,12),m.shirt);torso.position.y=1.0;torso.castShadow=true;g.add(torso);
@@ -177,7 +176,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   function resize(){
     const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-    const narrow=Math.min(w,h);camera.position.set(0,Math.max(15,narrow*.028),Math.max(17,narrow*.034));camera.lookAt(0,.1,0);
+    camera.position.set(0,18,22);camera.lookAt(0,.1,0);
   }
   new ResizeObserver(resize).observe(host);resize();
   let lastState="",rollSpin=0;
