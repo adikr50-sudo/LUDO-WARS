@@ -76,3 +76,5 @@ header{border-color:#39c6b2}
 #home .sel{outline:3px solid #39c6b2;outline-offset:1px}
 @media(max-width:380px){#home{padding-left:12px;padding-right:12px}#home h1{font-size:39px}.brand-mark{width:46px;height:46px}.brand-sub{letter-spacing:3px}#panel{gap:5px}#msg{font-size:12px}}
 @media(min-width:480px){#home{border-left:1px solid rgba(57,198,178,.35);border-right:1px solid rgba(57,198,178,.35)}}
+
+#pm .bx button{min-height:46px}#pm .bx #resume{margin-top:14px}
