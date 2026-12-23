@@ -90,7 +90,7 @@ function posOf(c,p,i){
   if(p<=50){var q=T[(START[c]+p)%52];return[q[1]+.5,q[0]+.5]}
   if(p<=55){var h=HC[c][p-51];return[h[1]+.5,h[0]+.5]}
   var d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
-function draw(){if(!gameOn){requestAnimationFrame(draw);return}
+function draw(){if(window.LW3DActive||!gameOn){requestAnimationFrame(draw);return}
   var s=cv.width/15,x=cx;x.setTransform(1,0,0,1,0,0);x.fillStyle="#F7F1E5";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#17364B";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
   YARD.forEach(function(o,k){var on=act.indexOf(k)>=0,px=o[0]*s,py=o[1]*s;x.globalAlpha=on?1:.24;
     var yard=x.createLinearGradient(px,py,px+6*s,py+6*s);yard.addColorStop(0,COL[k]);yard.addColorStop(1,["#6F071A","#034D28","#092F83","#754000"][k]);x.fillStyle=yard;x.fillRect(px,py,6*s,6*s);
@@ -353,4 +353,10 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();def
 $("inst").onclick=function(){if(deferred){deferred.prompt();deferred=null;$("inst").classList.add("hide")}};
 window.addEventListener("resize",function(){rs();renderHeroPreview()});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})});
+window.LW3DActive=true;
+window.LW3D={
+ getState:function(){return {tokens:tk,current:cur,dice:dv,phase:phase,paused:paused,human:human(cur),activeMove:activeMove,active:act.slice()};},
+ pick:function(player,token){if(phase!=="move"||paused||busy||!human(cur)||player!==cur)return;var moves=opts(cur,dv);if(moves.indexOf(token)>=0)move(token);},
+ roll:function(){if(phase==="roll"&&!paused&&human(cur))roll();}
+};
 rs();sync();lang();renderHeroPreview();showHome();requestAnimationFrame(draw);
