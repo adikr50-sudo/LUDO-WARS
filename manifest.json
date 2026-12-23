@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "LUDO LEGENDS",
-  "short_name": "LUDO LEGENDS",
+  "name": "LUDO WARS",
+  "short_name": "LUDO WARS",
   "description": "Human-warrior Ludo for 2 or 4 players, in Hindi and English.",
   "start_url": "./index.html",
   "scope": "./",
