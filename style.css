@@ -1,12 +1,12 @@
-:root{--iv:#f7f4e9;--bl:#173f80;--go:#f5c542;--nv:#18263b;--felt:#167b46;--felt-dark:#0d5b35}
+:root{--iv:#f3f1eb;--bl:#17263d;--go:#e6a34a;--nv:#172033;--felt:#17253b;--felt-dark:#0d1728;--accent:#39c6b2;--copper:#e6a34a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;height:100%;background:var(--felt);color:var(--nv);font-family:"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
-#app{max-width:600px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:8px;gap:8px;background:radial-gradient(ellipse at center,#238d52 0%,#12683c 100%);color:#fff}
-header{display:flex;align-items:center;gap:7px;background:#0d5b35;border:2px solid #e5c66a;border-radius:12px;padding:7px 9px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+#app{max-width:600px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:8px;gap:8px;background:radial-gradient(ellipse at center,#243c5b 0%,#101827 100%);color:#fff}
+header{display:flex;align-items:center;gap:7px;background:#111d30;border:2px solid #39c6b2;border-radius:12px;padding:7px 9px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
 header h1{margin:0;flex:1;font-size:20px;color:#fff;letter-spacing:1.2px;text-shadow:0 2px 2px #063b22}
 button{font:inherit;font-weight:700;background:#fff;color:var(--nv);border:2px solid #d6dce4;border-radius:10px;padding:8px 12px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.p,.sel{background:linear-gradient(#ffe58c,#efb82e);border-color:#9b6a11;color:#49320b}
+.p,.sel{background:linear-gradient(#f7c77f,#d98735);border-color:#8d4d21;color:#321d13}
 #bw{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:4px}
 canvas{display:block;border:5px solid #f5e8c4;border-radius:7px;background:#fff;touch-action:manipulation;box-shadow:0 5px 16px rgba(0,0,0,.28)}
 #panel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0d5b35;border:2px solid #e5c66a;border-radius:12px;padding:8px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
@@ -23,17 +23,17 @@ canvas{display:block;border:5px solid #f5e8c4;border-radius:7px;background:#fff;
 .bx h2{margin:0 0 8px;color:var(--bl)}
 .bx b{display:block;margin-top:10px}
 .hide{display:none!important}
-.ov{position:fixed;inset:0;background:rgba(4,32,19,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov{position:fixed;inset:0;background:rgba(5,12,24,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .ov.on{display:flex}
 .bx .big{margin-top:10px}
-#home{max-width:600px;height:100vh;height:100dvh;margin:0 auto;padding:14px 18px;display:flex;flex-direction:column;gap:5px;overflow:auto;background:radial-gradient(ellipse at top,#269653,#0d5b35);color:#fff}
-#home h1{font-size:clamp(40px,13vw,68px);text-align:center;margin:12px 0 0;letter-spacing:2px;color:#fff;text-shadow:0 3px 0 #073d23,0 6px 12px rgba(0,0,0,.35)}
-.quad{display:flex;height:16px;width:200px;border:2px solid #fff;border-radius:5px;margin:8px auto 4px;overflow:hidden}.quad i{flex:1}
+#home{max-width:600px;height:100vh;height:100dvh;margin:0 auto;padding:14px 18px;display:flex;flex-direction:column;gap:5px;overflow:auto;background:radial-gradient(ellipse at top,#29496c,#101827);color:#fff}
+#home h1{font-size:clamp(40px,13vw,68px);text-align:center;margin:12px 0 0;letter-spacing:2px;color:#f3f1eb;text-shadow:0 3px 0 #101827,0 6px 12px rgba(0,0,0,.45)}
+.quad{display:flex;height:16px;width:200px;border:2px solid #39c6b2;border-radius:5px;margin:8px auto 4px;overflow:hidden}.quad i{flex:1}
 #tag{text-align:center;margin:6px 0 12px;font-size:17px;color:#fff}
 #home b{margin-top:8px;color:#fff;text-shadow:0 1px 2px #064226}
 .row{display:flex;gap:8px;margin:6px 0}.row button{flex:1}
 .big{width:100%;font-size:20px;padding:14px;margin-top:8px;border-radius:12px}
-#play{background:linear-gradient(#ffe58c,#efb82e);border:2px solid #fff;color:#49320b;font-size:23px;box-shadow:0 4px 0 #8e6418}
+#play{background:linear-gradient(#f7c77f,#d98735);border:2px solid #39c6b2;color:#25170f;font-size:23px;box-shadow:0 4px 0 #7c4827}
 #stats{margin-top:auto;border-top:2px solid rgba(255,255,255,.5);padding-top:10px;text-align:center;font-weight:700;font-size:14px;color:#fff}
 header button{padding:6px 10px;font-size:14px;white-space:nowrap}
 #heroes{display:block;width:min(100%,440px);height:auto;aspect-ratio:480/142;margin:0 auto 5px;overflow:visible}
@@ -46,3 +46,17 @@ button:focus-visible,#die:focus-visible{outline:4px solid #ffe28a;outline-offset
 button:disabled{cursor:not-allowed}
 @media(max-height:620px){#home{gap:1px;padding-top:6px;padding-bottom:6px}#home h1{font-size:clamp(32px,9vh,48px);margin:2px 0 0}#heroes{max-height:100px}#tag{margin:2px 0 5px;font-size:14px}#home b{margin-top:4px}.big{padding:9px;margin-top:4px;font-size:17px}#stats{padding-top:5px;font-size:12px}#panel{padding:5px}#die{width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){button{transition:none;scroll-behavior:auto}}
+
+/* Original LUDO WARS identity: midnight blue, teal and copper */
+.brand-mark{width:54px;height:54px;margin:4px auto 0;display:grid;place-items:center;border:2px solid var(--accent);border-radius:16px 16px 16px 4px;background:linear-gradient(145deg,#1d3653,#0d1728);color:#f7c77f;font-size:29px;box-shadow:0 5px 0 #0a1220,0 0 18px rgba(57,198,178,.22);transform:rotate(-4deg)}
+.brand-sub{text-align:center;font-size:10px;font-weight:900;letter-spacing:4px;color:#8de6d8;margin:-1px 0 5px}
+.header-mark{width:29px;height:29px;display:grid;place-items:center;flex:none;border:1px solid var(--accent);border-radius:8px;color:#f7c77f;background:#172b43;font-size:18px}
+header{border-color:#39c6b2}
+#panel{border-color:#39c6b2}
+.bx{border-color:#39c6b2}
+.bx h2{color:#17263d}
+#home #stats{border-color:rgba(57,198,178,.55)}
+#home .quad i:nth-child(1){background:#ef725f!important}
+#home .quad i:nth-child(2){background:#39c6b2!important}
+#home .quad i:nth-child(3){background:#7d9cf4!important}
+#home .quad i:nth-child(4){background:#e6a34a!important}
