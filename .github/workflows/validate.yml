@@ -33,6 +33,14 @@ jobs:
           test -s tests/game-rules.test.js
           test -s manifest.json
           test -s service-worker.js
+      - name: Validate Android wrapper metadata
+        run: |
+          grep -q "applicationId 'com.adikr.ludowars'" android/app/build.gradle
+          grep -q 'android:icon="@drawable/ic_launcher"' android/app/src/main/AndroidManifest.xml
+          test -s android/app/src/main/res/drawable/ic_launcher.xml
+          grep -q 'id="helpbtn"' index.html
+          grep -q 'id="helpclose"' index.html
+          test ! -e sw.js
       - name: Verify PWA precache and manifest assets
         run: |
           node <<'NODE'
