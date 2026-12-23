@@ -43,10 +43,10 @@ async function roll(){
   var m=opts(cur,dv);busy=false;
   if(!m.length){flash(t("nomove"));await sl(1000);if(op!==opToken)return;return dv===6?begin():next()}
   phase="move";ui();
-  if(m.length===1||!human(cur)){await sl(450);move(m.length===1?m[0]:pick(m))}
+  if(m.length===1||!human(cur)){await sl(450);if(op!==opToken)return;move(m.length===1?m[0]:pick(m))}
 }
 async function move(i){
-  var op=opToken;phase="anim";busy=true;var c=cur,cap=false;
+  var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;
   if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken)return}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken)return}}
   var p=tk[c][i];
   if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[v.player][v.token]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
@@ -178,8 +178,9 @@ function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=
 function stats(){$("stats").textContent=t("played")+": "+ST.played+"  ·  "+t("wonl")+": "+ST.won+"  ·  "+t("lostl")+": "+ST.lost}
 function showHome(){opToken++;busy=false;paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("pm").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
 function showGame(){paused=false;gameOn=true;$("pm").classList.remove("on");$("home").classList.add("hide");$("app").classList.remove("hide");rs()}
-function pauseGame(){if(!gameOn||phase==="over")return;opToken++;busy=false;paused=true;gameOn=false;svGame();$("pm").classList.add("on")}
-function resumeGame(){if(!$("pm").classList.contains("on"))return;$("pm").classList.remove("on");showGame();begin()}
+var pausedPhase="roll";
+function pauseGame(){if(!gameOn||phase==="over")return;pausedPhase=phase==="anim"?"move":phase;opToken++;busy=false;paused=true;gameOn=false;svGame();$("pm").classList.add("on")}
+function resumeGame(){if(!$("pm").classList.contains("on"))return;$("pm").classList.remove("on");showGame();phase=pausedPhase;ui();if(phase==="roll"&&!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},500)}else if(phase==="move"&&!human(cur)){var scheduledMove=opToken;setTimeout(function(){if(scheduledMove===opToken&&!paused&&phase==="move")move(pick(opts(cur,dv)))},500)}}
 
 /* ===== menu + language ===== */
 function sync(){document.querySelectorAll("[data-n]").forEach(function(b){b.classList.toggle("sel",+b.dataset.n===N)});
