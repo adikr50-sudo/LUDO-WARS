@@ -44,7 +44,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   seg(6,1,0,1,5);seg(5,6,-1,0,6);seg(0,7,0,1,2);seg(1,8,1,0,5);seg(6,9,0,1,6);seg(7,14,1,0,2);
   seg(8,13,0,-1,5);seg(9,8,1,0,6);seg(14,7,0,-1,2);seg(13,6,-1,0,5);seg(8,5,0,-1,6);seg(7,0,-1,0,2);
   const HC=[[],[],[],[]];for(let i=0;i<5;i++){HC[0].push([7,1+i]);HC[1].push([1+i,7]);HC[2].push([7,13-i]);HC[3].push([13-i,7]);}
-  const YARD=[[0,0],[9,0],[9,9],[0,9]];
+  const YARD=[[0,0],[0,9],[9,0],[9,9]];
   const mat=(color,roughness=.62,metalness=.04)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
   const box=(w,h,d,m,x,y,z,parent=board)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
   const tileMats=[0,1,2,3].map(c=>mat(COLORS[c],.35));
