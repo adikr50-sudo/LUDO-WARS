@@ -179,7 +179,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   function resize(){
     const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
-    const aspect=w/h;\n    const viewWidth=17.2;\n    const viewHeight=Math.max(viewWidth,viewWidth/aspect);\n    camera.left=-viewWidth/2;camera.right=viewWidth/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;\n    renderer.setSize(w,h,false);camera.aspect=aspect;camera.updateProjectionMatrix();\n    camera.position.set(0,18,22);camera.lookAt(0,.1,0);
+    const aspect=w/h;
+    const viewWidth=17.2;
+    const viewHeight=Math.max(viewWidth,viewWidth/aspect);
+    camera.left=-viewWidth/2;camera.right=viewWidth/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;
+    renderer.setSize(w,h,false);camera.aspect=aspect;camera.updateProjectionMatrix();
+    camera.position.set(0,18,22);camera.lookAt(0,.1,0);
   }
   new ResizeObserver(resize).observe(host);resize();
   let lastState="",rollSpin=0;
