@@ -3,7 +3,7 @@ var S={en:{home:"Home",help:"How to Play",rule1:"Roll a 6 to bring a token out o
 hi:{home:"होम",help:"कैसे खेलें",rule1:"गोटी को घर से निकालने के लिए 6 लाएँ।",rule2:"पासे पर आए अंक के अनुसार घड़ी की दिशा में चलें।",rule3:"सुरक्षित खाने के अलावा विरोधी की गोटी पर पहुँचने से उसकी गोटी घर लौटती है।",rule4:"★ वाले खाने सुरक्षित हैं; वहाँ गोटी नहीं कटती।",rule5:"बीच तक पहुँचने के लिए सही अंक चाहिए। चारों गोटियाँ पहुँचाने वाला पहले खिलाड़ी जीतता है।",rule6:"6 आने, विरोधी की गोटी काटने या गोटी पूरी करने पर एक और बारी मिलती है। लगातार तीन 6 आने पर बारी चली जाती है।",aiTurn:"{n}: कंप्यूटर की बारी",pause:"रोकें",paused:"गेम रुका हुआ है",resume:"जारी रखें",tag:"क्लासिक लूडो, प्रीमियम अंदाज़",players:"खिलाड़ी",opp:"मोड",ai:"कंप्यूटर के साथ",local:"बारी-बारी (एक फ़ोन)",play:"खेलें",cont:"गेम जारी रखें",settings:"सेटिंग्स",close:"बंद करें",sound:"आवाज़",on:"चालू",off:"बंद",reset:"प्रोग्रेस रीसेट",lang:"भाषा",install:"ऐप इंस्टॉल करें",played:"खेले",wonl:"जीते",lostl:"हारे",turn:"{n}: आपकी बारी",pick:"{n}: चमकती गोटी चुनें",roll:"{n}: पासा फेंकें",nomove:"कोई चाल संभव नहीं",cap:"गोटी कटी! फिर फेंकें",won:"{n} जीता!",six:"लगातार तीन 6, बारी गई",youwin:"आप जीते!",lose:"आप हारे! {n} जीता",again:"फिर खेलें"}};
 var L="en";try{L=localStorage.getItem("lw")||"en"}catch(e){}
 var CN={en:["Red","Green","Blue","Yellow"],hi:["लाल","हरा","नीला","पीला"]};
-var COL=["#E53935","#27AE60","#2878E5","#F5C542"];
+var COL=["#E76F61","#31BFA7","#6F91D9","#D99B45"];
 function t(k,c){return S[L][k].replace("{n}",CN[L][c==null?cur:c])}
 function $(i){return document.getElementById(i)}
 var cv=$("cv"),cx=cv.getContext("2d"),bw=$("bw"),die=$("die"),msg=$("msg"),dicebar=$("dicebar");
@@ -73,7 +73,7 @@ function posOf(c,p,i){
   if(p<=55){var h=HC[c][p-51];return[h[1]+.5,h[0]+.5]}
   var d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
 function draw(){if(!gameOn){requestAnimationFrame(draw);return}
-  var s=cv.width/15,x=cx;x.fillStyle="#F4F7FB";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#173F80";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
+  var s=cv.width/15,x=cx;x.fillStyle="#F3F5F8";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#263B56";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
   YARD.forEach(function(o,k){var on=act.indexOf(k)>=0,px=o[0]*s,py=o[1]*s;x.globalAlpha=on?1:.24;
     var yard=x.createLinearGradient(px,py,px+6*s,py+6*s);yard.addColorStop(0,COL[k]);yard.addColorStop(1,"#FFFFFF");x.fillStyle=yard;x.fillRect(px,py,6*s,6*s);
     x.strokeStyle=COL[k];x.lineWidth=Math.max(2,s*.075);x.strokeRect(px+s*.12,py+s*.12,5.76*s,5.76*s);
@@ -96,7 +96,7 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   });
   HC.forEach(function(a,k){a.forEach(function(q){x.fillStyle=COL[k];x.fillRect(q[1]*s,q[0]*s,s,s);x.strokeRect(q[1]*s,q[0]*s,s,s)})});
   [[[6,6],[6,9]],[[6,6],[9,6]],[[9,6],[9,9]],[[6,9],[9,9]]].forEach(function(e,k){x.fillStyle=COL[k];x.beginPath();x.moveTo(e[0][0]*s,e[0][1]*s);x.lineTo(e[1][0]*s,e[1][1]*s);x.lineTo(7.5*s,7.5*s);x.fill();x.stroke()});
-  x.save();var crest=x.createRadialGradient(7.5*s,7.5*s,s*.04,7.5*s,7.5*s,s*.43);crest.addColorStop(0,"#FFFDF5");crest.addColorStop(.72,"#F4D58C");crest.addColorStop(1,"#C28A2D");x.fillStyle=crest;x.beginPath();x.arc(7.5*s,7.5*s,s*.43,0,Math.PI*2);x.fill();x.strokeStyle="#8B6428";x.lineWidth=s*.045;x.stroke();x.fillStyle="#173F80";x.font="bold "+(s*.42)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("★",7.5*s,7.5*s);x.restore();
+  x.save();var crest=x.createRadialGradient(7.5*s,7.5*s,s*.04,7.5*s,7.5*s,s*.43);crest.addColorStop(0,"#FFFDF5");crest.addColorStop(.72,"#F4D58C");crest.addColorStop(1,"#C28A2D");x.fillStyle=crest;x.beginPath();x.arc(7.5*s,7.5*s,s*.43,0,Math.PI*2);x.fill();x.strokeStyle="#8B6428";x.lineWidth=s*.045;x.stroke();x.fillStyle="#263B56";x.font="bold "+(s*.42)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("★",7.5*s,7.5*s);x.restore();
   var mv=phase==="move"&&human(cur)?opts(cur,dv):[],g={},list=[];
   act.forEach(function(c){for(var i=0;i<4;i++){
     var p=tk[c][i],q=posOf(c,p,i);
@@ -114,7 +114,7 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
     var idleBob=Math.sin(Date.now()/330+e.c*1.7+e.i*.9)*s*.018;drawWarrior(x,px*s,py*s+idleBob,s*.78,e.c,e.m);
   });
   if(attackFX&&Date.now()<attackFX.until){var ap=attackFX,progress=(Date.now()-ap.started)/620,dir=ap.c===0?1:ap.c===1?-1:ap.c===2?1:-1;x.save();x.translate(ap.x*s+Math.sin(progress*Math.PI)*dir*s*.42,ap.y*s-Math.sin(progress*Math.PI)*s*.10);x.rotate((1-progress)*dir*.16);drawWarrior(x,0,0,s*.78,ap.c,true);x.restore()}
-  if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
+  if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#263B56";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
   requestAnimationFrame(draw)}
 function roundedRectPath(ctx,x,y,w,h,r){
   r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
@@ -245,7 +245,7 @@ var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutT
 function begin(){phase="roll";dv=0;busy=false;setDie(0);svGame();ui();if(paused)return;if(!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},800)}}
 function newGame(){activeMove=null;opToken++;act=LudoRules.activePlayers(N);tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
-function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=MODE==="ai"?(lose?t("lose",c):t("youwin")):t("won",c);$("mt").style.color=lose?"#E53935":"#27AE60";$("modal").classList.add("on")}
+function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=MODE==="ai"?(lose?t("lose",c):t("youwin")):t("won",c);$("mt").style.color=lose?"#E76F61":"#31BFA7";$("modal").classList.add("on")}
 function stats(){$("stats").textContent=t("played")+": "+ST.played+"  ·  "+t("wonl")+": "+ST.won+"  ·  "+t("lostl")+": "+ST.lost}
 function showHome(){if(phase==="anim"&&activeMove&&tk===activeMove.state){tk[activeMove.player][activeMove.token]=activeMove.start;phase="move"}activeMove=null;opToken++;busy=false;paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("pm").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
 function showGame(){paused=false;gameOn=true;$("pm").classList.remove("on");$("home").classList.add("hide");$("app").classList.remove("hide");rs()}
