@@ -19,9 +19,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   renderer.toneMappingExposure = 1.12;
   renderer.domElement.id = "arena3d";
   renderer.domElement.setAttribute("aria-label", "Interactive 3D Ludo Wars board");
-  host.appendChild(renderer.domElement);
-  window.LW3DActive = true;
-  legacy.style.display = "none";
 
   scene.add(new THREE.HemisphereLight(0xb8d8f3, 0x182333, 2.05));
   const key = new THREE.DirectionalLight(0xffe2b0, 3.2);
@@ -240,6 +237,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     if(st){rollSpin+=st.phase==="roll"&&!st.paused?.035:.004;sync();}
     renderer.render(scene,camera);
   }
+  host.appendChild(renderer.domElement);
+  window.LW3DActive = true;
+  legacy.style.display = "none";
   animate();
   renderer.domElement.addEventListener("pointerdown",ev=>{
     const r=renderer.domElement.getBoundingClientRect();
