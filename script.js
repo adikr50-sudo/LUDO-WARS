@@ -207,7 +207,7 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   x.lineTo(-z*.12,-z*.37);x.lineTo(-z*.06,-z*.30);x.lineTo(0,-z*.39);
   x.lineTo(z*.06,-z*.30);x.lineTo(z*.13,-z*.36);x.lineTo(z*.15,-z*.28);
   x.lineTo(z*.21,-z*.32);x.lineTo(z*.20,-z*.16);x.closePath();x.fill();
-  /* Angry brows, expressive eyes, nose and determined mouth */, expressive eyes, nose and determined mouth */
+  /* Angry brows, expressive eyes, nose and determined mouth */
   x.strokeStyle="#241915";x.lineWidth=z*.035;x.lineCap="round";x.beginPath();x.moveTo(-z*.145,-z*.225);x.lineTo(-z*.045,-z*.195);x.moveTo(z*.145,-z*.225);x.lineTo(z*.045,-z*.195);x.stroke();
   x.fillStyle="#FFF7EA";x.beginPath();x.ellipse(-z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.ellipse(z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.fill();
   x.fillStyle="#241915";x.beginPath();x.arc(-z*.07,-z*.15,z*.034,0,Math.PI*2);x.arc(z*.07,-z*.15,z*.034,0,Math.PI*2);x.fill();
