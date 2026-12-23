@@ -116,3 +116,23 @@ test("six, capture, or finishing grants another turn", () => {
   assert.equal(Rules.shouldRetainTurn(2, false, true), true);
   assert.equal(Rules.shouldRetainTurn(4, false, false), false);
 });
+
+
+test("valid saved game snapshots restore only known legal phases", () => {
+  const base = { N: 4, MODE: "ai", act: [0, 1, 2, 3], tk: [[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]], cur: 0, phase: "roll", dv: 0, sixes: 1 };
+  assert.equal(Rules.isValidSnapshot(base), true);
+  assert.equal(Rules.isValidSnapshot({...base, phase: "move", dv: 6}), true);
+  assert.equal(Rules.isValidSnapshot({...base, phase: "move", dv: 2}), false);
+  assert.equal(Rules.isValidSnapshot({...base, phase: "roll", dv: 6}), false);
+  assert.equal(Rules.isValidSnapshot({...base, sixes: 3}), false);
+  assert.equal(Rules.isValidSnapshot({...base, cur: 9}), false);
+  assert.equal(Rules.isValidSnapshot({...base, act: [0, 1, 2, 3], N: 2}), false);
+});
+
+test("saved games reject corrupt token rows and already-won finished states", () => {
+  const base = { N: 2, MODE: "local", act: [0, 2], tk: [[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]], cur: 0, phase: "roll", dv: 0, sixes: 0 };
+  assert.equal(Rules.isValidSnapshot(base), true);
+  assert.equal(Rules.isValidSnapshot({...base, tk: [[56,56,56,56],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]]}), false);
+  assert.equal(Rules.isValidSnapshot({...base, tk: [[-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]]}), false);
+  assert.equal(Rules.isValidSnapshot({...base, phase: "anim"}), false);
+});
