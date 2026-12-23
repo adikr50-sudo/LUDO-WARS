@@ -27,3 +27,11 @@ Edit `CACHE` in service-worker.js (for example ludo-wars-v2) so players receive 
 
 ## Rules summary
 Roll a 6 to leave the yard. Move clockwise, land on an opponent on a non-safe cell to send it home. Each token needs an exact roll to reach the centre. First player to bring all four tokens home wins.
+
+
+## Human-warrior prototype update
+- White-background game screen with blue accents.
+- One color-coded chibi-style human character design per player, reused for that player's four Ludo pieces.
+- Separate dice control for each active player; only the player whose turn it is can roll.
+- Capture reaction overlay and playful synthesized impact/comic sound effect.
+- The current character art is a lightweight canvas-drawn prototype. Final detailed character artwork and richer frame-by-frame knockout animation are still to be added.
