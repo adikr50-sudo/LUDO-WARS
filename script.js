@@ -30,8 +30,9 @@ function ui(){$("ind").style.background=COL[cur];
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
 function opts(c,d){return LudoRules.legalMoves(tk[c],d)}
 function hits(c,np){return LudoRules.captureCandidates(tk,START,act,c,np,SAFE).length>0}
+function threatened(c,np){return LudoRules.isThreatened(tk,START,act,c,np,SAFE)}
 function pick(m){var best=m[0],bs=-1;for(var k=0;k<m.length;k++){var i=m[k],p=tk[cur][i],np=p<0?0:p+dv,s=np+Math.random();
-  if(np===56)s+=100;else if(np>50)s+=30;if(p<0)s+=50;if(np<=50&&SAFE.indexOf((START[cur]+np)%52)>=0)s+=15;if(np<=50&&hits(cur,np))s+=80;
+  if(np===56)s+=1000;else if(np>50)s+=120;if(p<0)s+=60;if(np<=50&&SAFE.indexOf((START[cur]+np)%52)>=0)s+=25;if(np<=50&&hits(cur,np))s+=420;if(np<=50&&threatened(cur,np))s-=95;
   if(s>bs){bs=s;best=i}}return best}
 async function roll(){
   if(phase!=="roll"||busy||paused)return;var op=opToken;busy=true;
