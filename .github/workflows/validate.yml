@@ -33,6 +33,7 @@ jobs:
           test -s service-worker.js
           test -s assets/icon-192.png
           test -s assets/icon-512.png
+          test -s assets/three.module.js
       - name: Validate Android wrapper
         run: |
           grep -q "applicationId 'com.adikr.ludowars'" android/app/build.gradle
