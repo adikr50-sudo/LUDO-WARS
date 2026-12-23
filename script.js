@@ -181,7 +181,9 @@ function drawWarrior(x,cx0,cy0,z,c,active){
 
 function renderHeroPreview(){
   var canvas=$("heroes");if(!canvas)return;
-  var g=canvas.getContext("2d");g.clearRect(0,0,canvas.width,canvas.height);
+  var d=Math.min(2,window.devicePixelRatio||1),w=480,h=142;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+  var g=canvas.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
   var names=L==="hi"?["लाल","हरा","नीला","पीला"]:["RED","GREEN","BLUE","YELLOW"];
   for(var c=0;c<4;c++){
     drawWarrior(g,60+c*120,64,48,c,false);
@@ -190,7 +192,7 @@ function renderHeroPreview(){
   }
 }
 
-function rs(){var z=Math.max(80,Math.floor(Math.min(bw.clientWidth,bw.clientHeight))),d=window.devicePixelRatio||1;
+function rs(){var z=Math.max(80,Math.floor(Math.min(bw.clientWidth,bw.clientHeight))),d=Math.min(2,window.devicePixelRatio||1);
   cv.style.width=cv.style.height=z+"px";cv.width=cv.height=Math.floor((z-8)*d)}
 cv.addEventListener("pointerdown",function(ev){
   if(phase!=="move"||!human(cur)||busy||paused)return;
