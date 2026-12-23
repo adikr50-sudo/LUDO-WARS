@@ -290,6 +290,9 @@ function svSt(){try{localStorage.setItem("lw_st",JSON.stringify(ST))}catch(e){}}
 function svGame(){try{if(phase==="over")localStorage.removeItem("lw_g");else localStorage.setItem("lw_g",JSON.stringify({N:N,MODE:MODE,act:act,tk:tk,cur:cur,phase:phase==="anim"?"move":phase,dv:dv,sixes:sixes}))}catch(e){}}
 function ldGame(){try{var g=JSON.parse(localStorage.getItem("lw_g"));if(LudoRules.isValidSnapshot(g))return g;localStorage.removeItem("lw_g")}catch(e){try{localStorage.removeItem("lw_g")}catch(ignore){}}return null}
 var AC=null;
+var arenaBgm=null;
+function startArenaBgm(){if(!ST.sound)return;try{if(!arenaBgm){arenaBgm=new Audio("assets/arena-theme.wav");arenaBgm.loop=true;arenaBgm.volume=0.24}var p=arenaBgm.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function stopArenaBgm(){if(arenaBgm)arenaBgm.pause()}
 function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   var P={tick:[[700,.04,"square",.05]],step:[[420,.06,"triangle",.12]],click:[[600,.05,"square",.06]],cap:[[260,.10,"sawtooth",.15],[140,.18,"triangle",.15],[520,.07,"square",.1],[760,.10,"triangle",.1],[620,.09,"triangle",.10],[820,.10,"triangle",.10],[590,.09,"triangle",.10],[790,.12,"triangle",.10]],
   roll:[[420,.045,"square",.06],[560,.045,"square",.07],[720,.06,"triangle",.08],[520,.07,"triangle",.07]],
@@ -303,7 +306,7 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
 var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=[],attackFX=null,impactFX=null;
 var introPlayed=false;
-function playOpeningSound(){if(introPlayed||!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended"){AC.resume().then(function(){if(!introPlayed&&ST.sound){introPlayed=true;sfx("intro")}}).catch(function(){});return}introPlayed=true;sfx("intro")}catch(e){}}
+function playOpeningSound(){if(introPlayed||!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended"){AC.resume().then(function(){if(!introPlayed&&ST.sound){introPlayed=true;sfx("intro");startArenaBgm()}}).catch(function(){});return}introPlayed=true;sfx("intro");startArenaBgm()}catch(e){}}
 // Browsers block autoplay until a user gesture; play the opening sting on first allowed interaction.
 window.addEventListener("pointerdown",playOpeningSound,{once:true,capture:true});
 window.addEventListener("keydown",playOpeningSound,{once:true,capture:true});
@@ -351,7 +354,7 @@ $("hm").onclick=showHome;$("nb").onclick=showHome;
 $("sb").onclick=function(){$("sm").classList.add("on")};$("sx").onclick=function(){$("sm").classList.remove("on")};
 $("helpbtn").onclick=function(){$("help").classList.add("on")};$("helpclose").onclick=function(){$("help").classList.remove("on")};
 $("lb").onclick=function(){L=L==="en"?"hi":"en";try{localStorage.setItem("lw",L)}catch(e){}lang()};
-function tgl(){ST.sound=!ST.sound;svSt();lang();if(ST.sound)sfx("click")}
+function tgl(){ST.sound=!ST.sound;svSt();lang();if(ST.sound){sfx("click");if(introPlayed)startArenaBgm()}else stopArenaBgm()}
 $("snd").onclick=tgl;$("mb").onclick=tgl;
 $("rst").onclick=function(){ST.played=ST.won=ST.lost=0;svSt();try{localStorage.removeItem("lw_g")}catch(e){}$("cont").classList.add("hide");stats()};
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("inst").classList.remove("hide")});
