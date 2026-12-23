@@ -1,5 +1,5 @@
-var CACHE = "ludo-wars-v50";
-var FILES = ["./", "index.html", "style.css", "script.js", "manifest.json", "game-rules.js",
+var CACHE = "ludo-wars-v51";
+var FILES = ["./", "index.html", "style.css", "script.js", "manifest.json", "game-rules.js", "3d-scene.js",
   "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", function (e) {
