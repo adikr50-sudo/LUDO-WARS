@@ -46,3 +46,7 @@ header button{padding:6px 10px;font-size:15px}
 /* Pause control */
 #pb{padding:6px 9px;font-size:14px;white-space:nowrap}
 #pm{z-index:12}
+
+/* Live four-warrior roster preview */
+#heroes{display:block;width:min(100%,440px);height:auto;aspect-ratio:480/142;margin:0 auto 5px;overflow:visible}
+#home{gap:3px}
