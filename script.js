@@ -143,6 +143,28 @@ function drawWarrior(x,cx0,cy0,z,c,active){
   x.moveTo(z*.16,z*.095);x.quadraticCurveTo(z*.12,z*.18,-z*.045,z*.205);x.stroke();
   x.strokeStyle="#D99570";x.lineWidth=z*.012;x.beginPath();
   x.moveTo(-z*.08,z*.165);x.quadraticCurveTo(0,z*.19,z*.08,z*.165);x.stroke();
+  /* Team weapons: same first-reference boy; only a small cartoon prop differs by team. */
+  x.save();x.lineCap="round";x.lineJoin="round";
+  if(c===0){
+    /* Red: short wooden spear with a bright, blunt fantasy tip */
+    x.strokeStyle="#69452B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.205,z*.20);x.lineTo(z*.34,-z*.37);x.stroke();
+    x.fillStyle="#D9DDE2";x.strokeStyle="#8C929B";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.34,-z*.43);x.lineTo(z*.285,-z*.32);x.lineTo(z*.395,-z*.34);x.closePath();x.fill();x.stroke();
+    x.fillStyle="#B98542";x.beginPath();x.arc(z*.205,z*.20,z*.045,0,Math.PI*2);x.fill();
+  }else if(c===1){
+    /* Green: short rounded fantasy sword */
+    x.strokeStyle="#6D472C";x.lineWidth=z*.045;x.beginPath();x.moveTo(z*.22,z*.17);x.lineTo(z*.31,z*.06);x.stroke();
+    x.strokeStyle="#D9E7EE";x.lineWidth=z*.055;x.beginPath();x.moveTo(z*.31,z*.06);x.lineTo(z*.39,-z*.30);x.stroke();
+    x.strokeStyle="#FFFFFF";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.32,z*.015);x.lineTo(z*.38,-z*.25);x.stroke();
+    x.strokeStyle="#C99A4B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.255,z*.105);x.lineTo(z*.36,z*.15);x.stroke();
+  }else if(c===2){
+    /* Blue: clearly fictional toy blaster, no realistic firearm details */
+    x.fillStyle="#344A63";x.strokeStyle="#172B43";x.lineWidth=z*.012;
+    x.beginPath();x.roundRect(z*.20,-z*.015,z*.22,z*.105,z*.025);x.fill();x.stroke();
+    x.fillStyle="#6EC5FF";x.fillRect(z*.34,-z*.045,z*.10,z*.045);
+    x.fillStyle="#2878E5";x.beginPath();x.moveTo(z*.25,z*.075);x.lineTo(z*.32,z*.075);x.lineTo(z*.30,z*.18);x.lineTo(z*.25,z*.18);x.closePath();x.fill();
+    x.fillStyle="#E9D36B";x.beginPath();x.arc(z*.405,z*.035,z*.018,0,Math.PI*2);x.fill();
+  }
+  x.restore();
   /* Team colour remains a subtle ground marker only */
   if(active){x.shadowColor=COL[c];x.shadowBlur=z*.20;x.strokeStyle=COL[c];x.lineWidth=z*.025;x.beginPath();x.arc(0,z*.445,z*.29,0,Math.PI*2);x.stroke()}
   x.restore();
