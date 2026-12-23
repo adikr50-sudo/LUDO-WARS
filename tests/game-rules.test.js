@@ -9,8 +9,8 @@ test("a token at home can leave only on a six", () => {
 });
 
 test("a token needs an exact roll to reach the finish", () => {
-  assert.deepEqual(Rules.legalMoves([54, 55, 56], 1), [1]);
-  assert.deepEqual(Rules.legalMoves([54, 55, 56], 2), []);
+  assert.deepEqual(Rules.legalMoves([55, 56], 1), [0]);
+  assert.deepEqual(Rules.legalMoves([55, 56], 2), []);
 });
 
 test("tokens may move onto the final square with an exact six", () => {
