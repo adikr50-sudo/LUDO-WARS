@@ -164,10 +164,10 @@ function roundedRectPath(ctx,x,y,w,h,r){
 }
 function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   /* Four individually designed chibi warriors; red preserves the original reference look. */
-  var skin=["#E9AE83","#B97854","#C98762","#F0BE91"][c];
-  var hair=["#30211D","#241B18","#17191E","#38251F"][c];
-  var shirt=["#34312E","#246B48","#244D83","#9A6A20"][c];
-  var pants=["#3A2922","#263A30","#202A3A","#59432C"][c];
+  var skin="#E9AE83";
+  var hair="#30211D";
+  var shirt=COL[c];
+  var pants=["#741126","#075B31","#123F91","#94600A"][c];
   var shoe="#171615";
   x.save();x.translate(cx0,cy0);var stride=walkPhase||0;if(stride){x.rotate(stride*.075);x.translate(0,-Math.abs(stride)*z*.025)}
   x.fillStyle="rgba(25,20,18,.20)";x.beginPath();x.ellipse(0,z*.47,z*.29,z*.07,0,0,Math.PI*2);x.fill();
@@ -181,41 +181,33 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   x.save();x.translate(z*.085,z*.12);x.rotate(-legSwing);
   x.fillStyle=pants;x.beginPath();x.moveTo(-z*.065,0);x.lineTo(z*.065,0);x.lineTo(z*.07,z*.27);x.lineTo(-z*.025,z*.32);x.lineTo(-z*.075,z*.27);x.closePath();x.fill();
   x.fillStyle=shoe;x.beginPath();x.ellipse(z*.005,z*.30-legLift,z*.105,z*.052,.10,0,Math.PI*2);x.fill();x.restore();
-  /* Team-specific outfit shapes */
+  /* Identical shirt cut and body details for all four players; only the team colour changes. */
   x.fillStyle=shirt;x.beginPath();
-  if(c===0){x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.23,z*.34);x.quadraticCurveTo(0,z*.39,-z*.23,z*.34);x.closePath()}
-  else if(c===1){x.moveTo(-z*.17,-z*.02);x.lineTo(z*.17,-z*.02);x.lineTo(z*.22,z*.34);x.lineTo(-z*.22,z*.34);x.closePath()}
-  else if(c===2){x.moveTo(-z*.18,-z*.02);x.lineTo(z*.18,-z*.02);x.lineTo(z*.25,z*.34);x.lineTo(-z*.25,z*.34);x.closePath()}
-  else{x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.20,z*.34);x.lineTo(-z*.20,z*.34);x.closePath()}
-  var armourGrad=x.createLinearGradient(-z*.22,-z*.02,z*.22,z*.34);armourGrad.addColorStop(0,"rgba(255,255,255,.42)");armourGrad.addColorStop(.45,shirt);armourGrad.addColorStop(1,"rgba(0,0,0,.28)");
+  x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.23,z*.34);
+  x.quadraticCurveTo(0,z*.39,-z*.23,z*.34);x.closePath();
+  var armourGrad=x.createLinearGradient(-z*.22,-z*.02,z*.22,z*.34);
+  armourGrad.addColorStop(0,"rgba(255,255,255,.42)");armourGrad.addColorStop(.45,shirt);armourGrad.addColorStop(1,"rgba(0,0,0,.28)");
   x.fillStyle=armourGrad;x.fill();
-  /* Raised shoulder guards and sculpted chest armour */
-  x.fillStyle="rgba(255,255,255,.20)";x.beginPath();x.ellipse(-z*.17,z*.015,z*.075,z*.055,-.35,0,Math.PI*2);x.ellipse(z*.17,z*.015,z*.075,z*.055,.35,0,Math.PI*2);x.fill();
-  x.fillStyle="rgba(0,0,0,.20)";x.beginPath();x.ellipse(-z*.12,z*.31,z*.055,z*.035,0,0,Math.PI*2);x.ellipse(z*.12,z*.31,z*.055,z*.035,0,0,Math.PI*2);x.fill();
-  if(c===0){x.fillStyle="#B88A45";x.strokeStyle="#F0D38B";x.lineWidth=z*.018;x.beginPath();x.moveTo(0,z*.045);x.lineTo(z*.105,z*.105);x.lineTo(z*.075,z*.235);x.lineTo(0,z*.285);x.lineTo(-z*.075,z*.235);x.lineTo(-z*.105,z*.105);x.closePath();x.fill();x.stroke();x.fillStyle="#34312E";x.fillRect(-z*.018,z*.10,z*.036,z*.10)}
-  else if(c===1){x.strokeStyle="#D7E9D9";x.lineWidth=z*.035;x.beginPath();x.moveTo(-z*.13,z*.04);x.lineTo(z*.13,z*.27);x.moveTo(z*.13,z*.04);x.lineTo(-z*.13,z*.27);x.stroke();x.fillStyle="#E3C46C";x.beginPath();x.arc(0,z*.16,z*.045,0,Math.PI*2);x.fill()}
-  else if(c===2){x.fillStyle="#193A60";x.strokeStyle="#79D5FF";x.lineWidth=z*.018;roundedRectPath(x,-z*.13,z*.055,z*.26,z*.20,z*.045);x.fill();x.stroke();x.fillStyle="#7EE1FF";x.fillRect(-z*.09,z*.12,z*.18,z*.025)}
-  else{x.strokeStyle="#E9C778";x.lineWidth=z*.045;x.beginPath();x.moveTo(-z*.13,z*.08);x.lineTo(z*.13,z*.25);x.stroke();x.fillStyle="#F6D98D";x.beginPath();x.arc(0,z*.16,z*.055,0,Math.PI*2);x.fill();x.fillStyle="#6A4828";x.fillRect(-z*.17,z*.28,z*.34,z*.035)}
-  /* Distinct costume details */
-  if(c===1){x.strokeStyle="#D7E9D9";x.lineWidth=z*.025;x.beginPath();x.moveTo(-z*.12,z*.02);x.lineTo(0,z*.29);x.lineTo(z*.12,z*.02);x.stroke();x.fillStyle="#D5B15B";x.fillRect(-z*.035,z*.05,z*.07,z*.08)}
-  if(c===2){x.fillStyle="#6EC5FF";x.fillRect(-z*.19,z*.04,z*.045,z*.22);x.fillRect(z*.145,z*.04,z*.045,z*.22);x.strokeStyle="#A7DDF8";x.lineWidth=z*.018;x.beginPath();x.moveTo(-z*.10,z*.02);x.lineTo(z*.10,z*.02);x.stroke()}
-  if(c===3){x.strokeStyle="#E8C77A";x.lineWidth=z*.025;x.beginPath();x.moveTo(-z*.12,z*.06);x.lineTo(z*.12,z*.06);x.moveTo(-z*.10,z*.25);x.lineTo(z*.10,z*.25);x.stroke();x.fillStyle="#E8C77A";x.fillRect(-z*.035,z*.08,z*.07,z*.10)}
+  x.fillStyle="rgba(255,255,255,.20)";x.beginPath();
+  x.ellipse(-z*.17,z*.015,z*.075,z*.055,-.35,0,Math.PI*2);
+  x.ellipse(z*.17,z*.015,z*.075,z*.055,.35,0,Math.PI*2);x.fill();
+  x.fillStyle="rgba(0,0,0,.20)";x.beginPath();
+  x.ellipse(-z*.12,z*.31,z*.055,z*.035,0,0,Math.PI*2);
+  x.ellipse(z*.12,z*.31,z*.055,z*.035,0,0,Math.PI*2);x.fill();
+  x.fillStyle="rgba(255,255,255,.72)";x.fillRect(-z*.13,z*.11,z*.26,z*.025);
+  x.fillStyle="#E8C77A";x.fillRect(-z*.045,z*.15,z*.09,z*.07);
   /* Head, neck and ears */
   var faceGrad=x.createLinearGradient(-z*.18,-z*.36,z*.18,z*.10);faceGrad.addColorStop(0,"#FFF0DA");faceGrad.addColorStop(.48,skin);faceGrad.addColorStop(1,"rgba(54,29,22,.42)");
   x.fillStyle=faceGrad;x.fillRect(-z*.055,-z*.235,z*.11,z*.12);
   x.beginPath();x.ellipse(-z*.178,-z*.13,z*.055,z*.09,0,0,Math.PI*2);x.ellipse(z*.178,-z*.13,z*.055,z*.09,0,0,Math.PI*2);x.ellipse(0,-z*.205,z*.205,z*.245,0,0,Math.PI*2);x.fill();
   x.fillStyle="rgba(255,255,255,.20)";x.beginPath();x.ellipse(-z*.075,-z*.285,z*.075,z*.045,-.35,0,Math.PI*2);x.fill();
-  /* Hair silhouettes: spiky red, swept green, high-fade blue, side-part yellow */
+  /* Same black spiky hairstyle on every warrior. */
   x.fillStyle=hair;x.beginPath();
-  if(c===0){x.moveTo(-z*.20,-z*.18);x.lineTo(-z*.21,-z*.31);x.lineTo(-z*.15,-z*.27);x.lineTo(-z*.12,-z*.37);x.lineTo(-z*.06,-z*.30);x.lineTo(0,-z*.39);x.lineTo(z*.06,-z*.30);x.lineTo(z*.13,-z*.36);x.lineTo(z*.15,-z*.28);x.lineTo(z*.21,-z*.32);x.lineTo(z*.20,-z*.16)}
-  else if(c===1){x.moveTo(-z*.20,-z*.17);x.quadraticCurveTo(-z*.27,-z*.40,-z*.08,-z*.34);x.quadraticCurveTo(z*.10,-z*.43,z*.20,-z*.22);x.quadraticCurveTo(z*.07,-z*.29,-z*.03,-z*.25);x.quadraticCurveTo(-z*.13,-z*.21,-z*.20,-z*.17)}
-  else if(c===2){x.moveTo(-z*.20,-z*.17);x.lineTo(-z*.20,-z*.30);x.lineTo(-z*.12,-z*.28);x.lineTo(-z*.07,-z*.42);x.lineTo(z*.01,-z*.31);x.lineTo(z*.10,-z*.39);x.lineTo(z*.16,-z*.28);x.lineTo(z*.21,-z*.31);x.lineTo(z*.20,-z*.16)}
-  else{x.moveTo(-z*.20,-z*.17);x.quadraticCurveTo(-z*.22,-z*.36,-z*.04,-z*.35);x.quadraticCurveTo(z*.12,-z*.42,z*.20,-z*.24);x.lineTo(z*.08,-z*.26);x.quadraticCurveTo(-z*.04,-z*.23,-z*.20,-z*.17)}
-  x.closePath();x.fill();
-  if(c===1){x.strokeStyle="#54A879";x.lineWidth=z*.035;x.beginPath();x.moveTo(-z*.18,-z*.29);x.quadraticCurveTo(0,-z*.37,z*.18,-z*.25);x.stroke()}
-  if(c===2){x.fillStyle="#8EDBFF";x.strokeStyle="#26384B";x.lineWidth=z*.018;roundedRectPath(x,-z*.14,-z*.30,z*.28,z*.07,z*.025);x.fill();x.stroke()}
-  if(c===3){x.fillStyle=hair;x.beginPath();x.ellipse(z*.19,-z*.19,z*.09,z*.15,.25,0,Math.PI*2);x.fill();x.strokeStyle="#D7A83C";x.lineWidth=z*.025;x.beginPath();x.arc(z*.13,-z*.29,z*.045,0,Math.PI*2);x.stroke()}
-  /* Angry brows, expressive eyes, nose and determined mouth */
+  x.moveTo(-z*.20,-z*.18);x.lineTo(-z*.21,-z*.31);x.lineTo(-z*.15,-z*.27);
+  x.lineTo(-z*.12,-z*.37);x.lineTo(-z*.06,-z*.30);x.lineTo(0,-z*.39);
+  x.lineTo(z*.06,-z*.30);x.lineTo(z*.13,-z*.36);x.lineTo(z*.15,-z*.28);
+  x.lineTo(z*.21,-z*.32);x.lineTo(z*.20,-z*.16);x.closePath();x.fill();
+  /* Angry brows, expressive eyes, nose and determined mouth */, expressive eyes, nose and determined mouth */
   x.strokeStyle="#241915";x.lineWidth=z*.035;x.lineCap="round";x.beginPath();x.moveTo(-z*.145,-z*.225);x.lineTo(-z*.045,-z*.195);x.moveTo(z*.145,-z*.225);x.lineTo(z*.045,-z*.195);x.stroke();
   x.fillStyle="#FFF7EA";x.beginPath();x.ellipse(-z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.ellipse(z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.fill();
   x.fillStyle="#241915";x.beginPath();x.arc(-z*.07,-z*.15,z*.034,0,Math.PI*2);x.arc(z*.07,-z*.15,z*.034,0,Math.PI*2);x.fill();
