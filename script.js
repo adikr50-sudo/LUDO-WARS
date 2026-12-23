@@ -355,7 +355,7 @@ window.addEventListener("resize",function(){rs();renderHeroPreview()});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})});
 window.LW3DActive=true;
 window.LW3D={
- getState:function(){return {tokens:tk,current:cur,dice:dv,phase:phase,paused:paused,human:human(cur),activeMove:activeMove,active:act.slice()};},
+ getState:function(){return {tokens:tk,current:cur,dice:dv,phase:phase,paused:paused,human:human(cur),activeMove:activeMove,captureFX:captureFX,winner:lastWin,active:act.slice()};},
  pick:function(player,token){if(phase!=="move"||paused||busy||!human(cur)||player!==cur)return;var moves=opts(cur,dv);if(moves.indexOf(token)>=0)move(token);},
  roll:function(){if(phase==="roll"&&!paused&&human(cur))roll();}
 };
