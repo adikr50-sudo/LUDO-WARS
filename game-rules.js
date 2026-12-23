@@ -14,7 +14,29 @@
   function isSafeSquare(square, safeSquares) {
     return Array.isArray(safeSquares) && safeSquares.indexOf(square) !== -1;
   }
-  var api = { legalMoves: legalMoves, landingSquare: landingSquare, isSafeSquare: isSafeSquare };
+  function captureCandidates(tokens, starts, activePlayers, movingPlayer, progress, safeSquares) {
+    if (!Array.isArray(tokens) || !Array.isArray(starts) || !Array.isArray(activePlayers) ||
+        !Number.isInteger(movingPlayer) || !Number.isInteger(progress) || progress < 0 || progress > 50 ||
+        typeof starts[movingPlayer] !== "number") return [];
+    var landing = landingSquare(starts[movingPlayer], progress);
+    if (isSafeSquare(landing, safeSquares)) return [];
+    var victims = [];
+    activePlayers.forEach(function (player) {
+      if (player === movingPlayer || !Array.isArray(tokens[player]) || typeof starts[player] !== "number") return;
+      tokens[player].forEach(function (piece, tokenIndex) {
+        if (piece >= 0 && piece <= 50 && landingSquare(starts[player], piece) === landing) {
+          victims.push({ player: player, token: tokenIndex });
+        }
+      });
+    });
+    return victims;
+  }
+  var api = {
+    legalMoves: legalMoves,
+    landingSquare: landingSquare,
+    isSafeSquare: isSafeSquare,
+    captureCandidates: captureCandidates
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LudoRules = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
