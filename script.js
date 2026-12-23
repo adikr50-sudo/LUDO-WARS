@@ -28,9 +28,9 @@ function ui(){$("ind").style.background=COL[cur];
   die.style.opacity=phase==="roll"&&human(cur)?1:.55;
   if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.style.borderColor=COL[c];b.style.color=COL[c]})}
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
-function opts(c,d){var r=[];for(var i=0;i<4;i++){var p=tk[c][i];if(p<0?d===6:p+d<=56)r.push(i)}return r}
-function hits(c,np){var a=(START[c]+np)%52;if(SAFE.indexOf(a)>=0)return false;
-  for(var k=0;k<act.length;k++){var o=act[k];if(o===c)continue;for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&(START[o]+q)%52===a)return true}}return false}
+function opts(c,d){return LudoRules.legalMoves(tk[c],d)}
+function hits(c,np){var a=LudoRules.landingSquare(START[c],np);if(LudoRules.isSafeSquare(a,SAFE))return false;
+  for(var k=0;k<act.length;k++){var o=act[k];if(o===c)continue;for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&LudoRules.landingSquare(START[o],q)===a)return true}}return false}
 function pick(m){var best=m[0],bs=-1;for(var k=0;k<m.length;k++){var i=m[k],p=tk[cur][i],np=p<0?0:p+dv,s=np+Math.random();
   if(np===56)s+=100;else if(np>50)s+=30;if(p<0)s+=50;if(np<=50&&SAFE.indexOf((START[cur]+np)%52)>=0)s+=15;if(np<=50&&hits(cur,np))s+=80;
   if(s>bs){bs=s;best=i}}return best}
@@ -50,7 +50,7 @@ async function move(i){
   phase="anim";busy=true;var c=cur,cap=false;
   if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(paused){busy=false;svGame();return}}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(paused){busy=false;svGame();return}}}
   var p=tk[c][i];
-  if(p<=50){var a=(START[c]+p)%52;if(SAFE.indexOf(a)<0)for(var u=0;u<act.length;u++){var o=act[u];if(o===c)continue;
+  if(p<=50){var a=LudoRules.landingSquare(START[c],p);if(!LudoRules.isSafeSquare(a,SAFE))for(var u=0;u<act.length;u++){var o=act[u];if(o===c)continue;
     for(var j=0;j<4;j++){var q=tk[o][j];if(q>=0&&q<=50&&(START[o]+q)%52===a){var victim=posOf(o,q,j);captureFX={c:o,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[o][j]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);sfx("home")}}}}
   busy=false;
   if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
