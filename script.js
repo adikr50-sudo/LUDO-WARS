@@ -24,7 +24,7 @@ function human(c){return MODE==="local"||c===0}
 function sl(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function next(){sixes=0;cur=act[(act.indexOf(cur)+1)%act.length];begin()}
 function ui(){$("ind").style.background=COL[cur];
-  msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):phase==="roll"&&human(cur)?t("roll"):!human(cur)?t("aiTurn"):"");msg.setAttribute("aria-label",msg.textContent);msg.setAttribute("aria-live","polite");die.setAttribute("aria-label",phase==="roll"&&human(cur)?"Roll dice":"Dice unavailable");
+  msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):phase==="roll"?(human(cur)?t("roll"):t("aiTurn")):!human(cur)?t("aiTurn"):t("turn"));msg.setAttribute("aria-label",msg.textContent);msg.setAttribute("aria-live","polite");die.setAttribute("aria-label",phase==="roll"&&human(cur)?"Roll dice":"Dice unavailable");
   die.style.opacity=phase==="roll"&&human(cur)?1:.55;
   if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.setAttribute("aria-pressed",c===cur?"true":"false");b.setAttribute("aria-label",CN[L][c]+(c===cur?", current turn":"")+(b.disabled?", unavailable":""));b.style.borderColor=COL[c];b.style.color=COL[c]})}
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
