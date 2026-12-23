@@ -58,3 +58,8 @@ header button{padding:6px 10px;font-size:15px}
 button{min-height:42px;touch-action:manipulation}
 .dice-player{min-height:46px}
 @media(max-height:620px){#home{gap:1px;padding-top:6px;padding-bottom:6px}#home h1{font-size:clamp(32px,9vh,48px);margin:2px 0 0}#heroes{max-height:100px}#tag{margin:2px 0 5px;font-size:14px}#home b{margin-top:4px}.big{padding:9px;margin-top:4px;font-size:17px}#stats{padding-top:5px;font-size:12px}}
+
+/* Keyboard and assistive-technology support */
+button:focus-visible,#die:focus-visible{outline:4px solid #E7AD35;outline-offset:3px;box-shadow:0 0 0 2px #18263B}
+button:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){button{transition:none;scroll-behavior:auto}}
