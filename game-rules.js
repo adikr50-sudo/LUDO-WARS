@@ -4,6 +4,7 @@
     if (!Array.isArray(tokens) || !Number.isInteger(dice) || dice < 1 || dice > 6) return [];
     var moves = [];
     tokens.forEach(function (progress, index) {
+      if (!Number.isInteger(progress)) return;
       if (progress === -1 ? dice === 6 : progress >= 0 && progress < 56 && progress + dice <= 56) moves.push(index);
     });
     return moves;
