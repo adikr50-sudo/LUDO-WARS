@@ -17,6 +17,7 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check script.js
+          node --check service-worker.js
       - name: Validate manifest JSON
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest.json valid')"
       - name: Check required game files
@@ -32,10 +33,10 @@ jobs:
           const fs = require('fs');
           const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
           const sw = fs.readFileSync('service-worker.js', 'utf8');
-          const match = sw.match(/var FILES = (\\[[\\s\\S]*?\\]);/);
+          const match = sw.match(/var FILES = (\[[\s\S]*?\]);/);
           if (!match) throw new Error('Service worker FILES list not found');
           const cached = JSON.parse(match[1]);
-          const referenced = [...cached, ...manifest.icons.map(icon => icon.src.replace(/^\\.\\//, ''))];
+          const referenced = [...cached, ...manifest.icons.map(icon => icon.src.replace(/^\.\//, ''))];
           for (const file of new Set(referenced)) {
             if (!fs.existsSync(file)) throw new Error('Missing PWA asset: ' + file);
           }
