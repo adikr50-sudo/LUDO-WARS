@@ -25,7 +25,7 @@
     activePlayers.forEach(function (player) {
       if (player === movingPlayer || !Array.isArray(tokens[player]) || typeof starts[player] !== "number") return;
       tokens[player].forEach(function (piece, tokenIndex) {
-        if (piece >= 0 && piece <= 50 && landingSquare(starts[player], piece) === landing) {
+        if (Number.isInteger(piece) && piece >= 0 && piece <= 50 && landingSquare(starts[player], piece) === landing) {
           victims.push({ player: player, token: tokenIndex });
         }
       });
