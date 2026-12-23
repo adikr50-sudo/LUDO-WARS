@@ -123,3 +123,71 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
  #app .dice-player{min-height:48px}
  #app .dice-player .pip{width:24px;height:24px;font-size:19px}
 }
+
+
+/* LUDO WARS — complete visual overhaul v40 */
+:root{--arena:#081522;--panel:#12263a;--gold:#f0bd63;--mint:#48d7bd;--cream:#f7f1e5}
+html,body{background:var(--arena);color:#f8f5ed}
+#home{position:relative;isolation:isolate;max-width:none;width:100%;height:100dvh;min-height:100dvh;padding:clamp(18px,4vh,38px) clamp(18px,6vw,54px) calc(18px + env(safe-area-inset-bottom));gap:clamp(7px,1.6vh,14px);align-items:center;justify-content:center;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#254963 0%,#10263a 42%,#07121f 100%);border:0}
+#home:before{content:"";position:absolute;inset:12px;border:1px solid rgba(240,189,99,.28);border-radius:24px;pointer-events:none;z-index:-1}
+#home:after{content:"";position:absolute;inset:20px;background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(72,215,189,.025) 25px 26px);pointer-events:none;z-index:-1}
+#home .brand-mark{width:clamp(58px,12vw,82px);height:clamp(58px,12vw,82px);font-size:clamp(32px,7vw,46px);border:2px solid var(--gold);border-radius:22px 22px 22px 7px;background:linear-gradient(145deg,#24445c,#0b1b2b);box-shadow:0 0 0 6px rgba(240,189,99,.08),0 12px 26px rgba(0,0,0,.38);color:var(--gold)}
+#home h1{font-size:clamp(44px,12vw,82px);font-weight:1000;letter-spacing:clamp(2px,1vw,7px);line-height:.95;margin:8px 0 0;background:linear-gradient(180deg,#fff8e9 12%,#f0bd63 85%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 24px rgba(0,0,0,.25)}
+#home .brand-sub{font-size:clamp(10px,2.6vw,13px);letter-spacing:clamp(3px,1vw,6px);color:#7ce7d4;margin:0 0 3px}
+#home .quad{width:min(56vw,260px);height:7px;border:0;border-radius:99px;margin:2px auto 0;box-shadow:0 0 18px rgba(72,215,189,.24)}
+#home #heroes{width:min(100%,560px);max-height:24vh;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+#home #tag{text-align:center;color:#e8dfce;font-size:clamp(13px,3.6vw,17px);margin:0 0 2px}
+#home>b{width:min(100%,560px);font-size:13px;letter-spacing:.7px;color:#e9c987;text-transform:uppercase;margin:4px 0 0;text-shadow:none}
+#home .row{width:min(100%,560px);gap:10px;margin:0}
+#home .row button{flex:1;min-height:48px;border:1px solid rgba(240,189,99,.5);border-radius:14px;background:linear-gradient(155deg,#1c3850,#102338);color:#f7f1e5;box-shadow:0 5px 0 #06101a, inset 0 1px rgba(255,255,255,.09);font-size:16px}
+#home .row button.sel{background:linear-gradient(155deg,#f7d58e,#d99542);border-color:#ffe3a6;color:#2b1c0d;outline:2px solid rgba(240,189,99,.45);outline-offset:2px}
+#home .big{width:min(100%,560px);min-height:48px;margin:0;border-radius:14px;border:1px solid rgba(240,189,99,.45);background:linear-gradient(155deg,#1b3850,#102337);color:#f7f1e5;font-size:15px;box-shadow:0 5px 0 #06101a}
+#home #play{min-height:58px;margin-top:3px;border:1px solid #ffe1a1;background:linear-gradient(180deg,#ffe0a0,#d99542);color:#25170d;font-size:22px;letter-spacing:1.5px;font-weight:1000;box-shadow:0 6px 0 #815322,0 12px 24px rgba(0,0,0,.24)}
+#home #stats{width:min(100%,560px);margin:4px 0 0;padding:10px 8px;border:1px solid rgba(72,215,189,.25);border-radius:12px;background:rgba(4,14,24,.38);color:#d8e7e3;font-size:12px}
+#app{position:relative;max-width:none;width:100%;height:100dvh;padding:0;gap:0;background:radial-gradient(ellipse at 50% 40%,#1e4054 0%,#0b1b2b 65%,#06111d 100%);color:#f7f1e5}
+#app header{height:54px;min-height:54px;padding:6px 12px;border:0;border-bottom:1px solid rgba(240,189,99,.45);border-radius:0;background:linear-gradient(90deg,#071522,#17364b 50%,#071522);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#app header h1{font-size:clamp(16px,4.5vw,22px);letter-spacing:2px;color:#f5d18e;text-shadow:none}
+#app .header-mark{border-color:var(--gold);color:var(--gold);background:#132c40}
+#app header button{border:1px solid rgba(72,215,189,.4);border-radius:10px;background:#17364a;color:#eaf5f1;box-shadow:0 3px 0 #06111d}
+#app #bw{flex:1 1 auto;min-height:0;width:100%;padding:clamp(4px,1.2vw,12px);background:radial-gradient(ellipse at center,rgba(72,215,189,.08),transparent 68%)}
+#app #bw canvas{border:clamp(3px,.7vw,6px) solid #d5a95e;border-radius:13px;background:#f7f1e5;box-shadow:0 0 0 2px #3a7e7c,0 12px 30px rgba(0,0,0,.42)}
+#app #panel{width:100%;flex:none;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:7px 9px;padding:9px 10px calc(10px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(240,189,99,.42);border-radius:0;background:linear-gradient(180deg,#17364b,#091725);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+#app #ind{width:23px;height:23px;grid-column:1;grid-row:1;border:2px solid #fff;box-shadow:0 0 0 3px rgba(240,189,99,.22)}
+#app #msg{grid-column:2;grid-row:1;align-self:center;text-align:left;color:#f7e7c6;font-size:13px;letter-spacing:.2px}
+#app #dicebar{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%}
+#app .dice-player{position:relative;min-width:0;min-height:66px;padding:6px 2px;border:1px solid rgba(255,255,255,.3);border-radius:13px;background:linear-gradient(155deg,#fffdf7,#e7e0d2);color:#182a39;box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 1px 0 #fff;font-size:clamp(9px,2.6vw,12px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#app .dice-player .pip{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(16,34,48,.18);border-radius:8px;background:linear-gradient(145deg,#fff,#e9e4d9);color:#17283a;font-size:24px;line-height:1;box-shadow:0 2px 4px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+#app .dice-player.active{transform:translateY(-3px);outline:2px solid #ffe0a0;outline-offset:2px;background:linear-gradient(155deg,#fff4d7,#e9bf70);box-shadow:0 7px 0 #8b612b,0 0 18px rgba(240,189,99,.22)}
+#app .dice-player:disabled{opacity:.54;filter:saturate(.68)}
+#app #die{display:none!important}
+.ov{background:rgba(3,10,18,.82);backdrop-filter:blur(9px);padding:18px}
+.ov .bx{width:min(100%,420px);max-width:420px;padding:22px;border:1px solid rgba(240,189,99,.72);border-radius:22px;background:linear-gradient(150deg,#1b3a50,#0c1c2b);color:#f7f1e5;box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.08)}
+.ov .bx h2{color:#f4ce88;font-size:23px;letter-spacing:.5px}
+.ov .bx button{width:100%;min-height:48px;margin-top:10px;border:1px solid rgba(72,215,189,.38);border-radius:13px;background:linear-gradient(155deg,#23465b,#122b3e);color:#f6f1e7;box-shadow:0 4px 0 #06111d}
+.ov .bx button.p{background:linear-gradient(180deg,#ffe0a0,#d99542);color:#2b1a0b;border-color:#ffe5b3}
+#rules{color:#e5e9e5}
+#app #dicebar .dice-player:nth-child(1){border-bottom:4px solid #e76f61}
+#app #dicebar .dice-player:nth-child(2){border-bottom:4px solid #31bfa7}
+#app #dicebar .dice-player:nth-child(3){border-bottom:4px solid #6f91d9}
+#app #dicebar .dice-player:nth-child(4){border-bottom:4px solid #d99b45}
+@media(orientation:landscape) and (max-height:600px){
+ #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,28vw);grid-template-rows:46px minmax(0,1fr)}
+ #app header{grid-column:1/-1;grid-row:1;height:46px;min-height:46px}
+ #app #bw{grid-column:1;grid-row:2;height:100%;width:100%}
+ #app #panel{grid-column:2;grid-row:2;height:100%;align-content:center;grid-template-columns:30px 1fr;grid-template-rows:auto auto;padding:12px 8px}
+ #app #dicebar{grid-template-columns:1fr 1fr}
+ #app .dice-player{min-height:62px}
+}
+@media(max-height:590px) and (orientation:portrait){
+ #home{gap:5px;padding-top:8px;padding-bottom:8px}
+ #home .brand-mark{width:44px;height:44px;font-size:25px}
+ #home h1{font-size:clamp(36px,9vh,54px)}
+ #home #heroes{max-height:18vh}
+ #home .big{min-height:40px;padding:8px}
+ #app header{height:42px;min-height:42px}
+ #app #panel{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom));gap:4px}
+ #app .dice-player{min-height:50px}
+ #app .dice-player .pip{width:25px;height:25px;font-size:19px}
+}
+@media(max-width:360px){#app #panel{padding-left:6px;padding-right:6px;gap:5px}#app #dicebar{gap:4px}#app .dice-player{min-height:58px;font-size:9px}}
+@media(prefers-reduced-motion:no-preference){#home #play{animation:warGlow 2.8s ease-in-out infinite alternate}@keyframes warGlow{from{filter:brightness(1)}to{filter:brightness(1.12);box-shadow:0 6px 0 #815322,0 0 24px rgba(240,189,99,.24)}}}
