@@ -1,8 +1,8 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import {COLORS,START,SAFE} from "./game-rules.js";
-const TRACK=Array.from({length:52},(_,i)=>{const a=i/52*Math.PI*2-Math.PI/2;return [Math.cos(a)*6.25,Math.sin(a)*6.25];});
+const TRACK=Array.from({length:52},(_,i)=>{if(i<13)return [-6+i,-6];if(i<26)return [7,-6+(i-13)];if(i<39)return [7-(i-26),7];return [-6,7-(i-39)];});
 const YARDS=[[-8,-8],[8,-8],[-8,8],[8,8]];
-const LANES=Array.from({length:4},(_,p)=>Array.from({length:6},(_,i)=>{const a=p*Math.PI/2-Math.PI/2,r=5.1-i*.82;return [Math.cos(a)*r,Math.sin(a)*r];}));
+const LANES=[Array.from({length:6},(_,i)=>[0,-5+i]),Array.from({length:6},(_,i)=>[5-i,0]),Array.from({length:6},(_,i)=>[0,5-i]),Array.from({length:6},(_,i)=>[-5+i,0])];
 const material=(c,r=.4,m=.2)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 export function createArena(host,callbacks){
  const scene=new THREE.Scene();scene.background=new THREE.Color("#0b1723");scene.fog=new THREE.Fog("#0b1723",25,45);
@@ -21,7 +21,7 @@ export function createArena(host,callbacks){
  for(const [axis,sign,val] of [["z",1,1],["z",-1,6],["x",1,2],["x",-1,5],["y",1,3],["y",-1,4]])dots[val].forEach(([a,b])=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.105,14,10),pip);if(axis==="z")d.position.set(a*.38,b*.38,sign*.86);if(axis==="x")d.position.set(sign*.86,b*.38,a*.38);if(axis==="y")d.position.set(a*.38,sign*.86,b*.38);die.add(d);});
  let state={tokens:Array.from({length:4},()=>[-1,-1,-1,-1]),current:0,phase:"roll",legal:[]},disposed=false,raf=0;
  function pos(c,p,i){if(p<0){const y=YARDS[c];return [y[0]+(i%2?1.18:-1.18),y[1]+(i>1?1.18:-1.18)];}if(p>=51)return LANES[c][Math.min(5,p-51)];return TRACK[(START[c]+p)%52];}
- function sync(){warriors.forEach((row,c)=>row.forEach((g,i)=>{const p=state.tokens[c][i],q=pos(c,p,i);g.position.set(q[0],.42,q[1]);const selected=c===state.current&&state.legal.includes(i)&&state.phase==="move";g.scale.setScalar(selected?1.14:1);g.userData.halo.material=selected?gold:gold;g.userData.halo.scale.setScalar(selected?1.45:1);g.rotation.y=selected?Math.sin(performance.now()*.006)*.12:0;}));die.position.y=1.1+Math.sin(performance.now()*.002)*.045;die.rotation.set(.12,.25,0);}
+ function sync(){warriors.forEach((row,c)=>row.forEach((g,i)=>{const p=state.tokens[c][i],q=pos(c,p,i);g.position.set(q[0],.42,q[1]);const selected=c===state.current&&state.legal.includes(i)&&state.phase==="move";g.scale.setScalar(selected?1.14:1);g.userData.halo.material=selected?gold:gold;g.userData.halo.scale.setScalar(selected?1.45:1);g.rotation.y=selected?Math.sin(performance.now()*.006)*.12:0;}));die.position.y=1.1+Math.sin(performance.now()*.002)*.045;if(state.phase==="roll"&&!state.paused){const t=performance.now()*.009;die.rotation.set(Math.sin(t)*.32,Math.cos(t*.83)*.42,Math.sin(t*.67)*.28);}else die.rotation.set(.12,.25,0);}
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
  renderer.domElement.addEventListener("pointerdown",e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(warriors.flatMap(g=>g),true)[0];if(!hit)return;let root=hit.object;while(root.parent&&root.parent!==tiles)root=root.parent;for(let c=0;c<4;c++){const i=warriors[c].indexOf(root);if(i>=0){if(c===state.current)callbacks.onToken(i);return;}}});
  function resize(){const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.72?40:35;camera.position.set(0,w/h<.72?26:23,w/h<.72?28:26);camera.lookAt(0,.2,0);camera.updateProjectionMatrix();}
