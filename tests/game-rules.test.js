@@ -146,6 +146,6 @@ test("AI threat analysis detects an opponent one to six steps away", () => {
 
 test("AI threat analysis respects safe squares and base exits", () => {
   const tokens = [[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
-  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 0, 0, []), true);
-  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 0, 0, [0]), false);
+  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 0, 13, []), true);
+  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 0, 13, [13]), false);
 });
