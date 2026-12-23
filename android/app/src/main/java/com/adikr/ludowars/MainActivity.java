@@ -23,7 +23,8 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
         setContentView(webView);
-        webView.loadUrl("https://adikr50-sudo.github.io/LUDO-WARS/");
+        webView.getSettings().setAllowFileAccess(true);
+        webView.loadUrl("file:///android_asset/www/index.html");
     }
     @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK && webView != null) {
