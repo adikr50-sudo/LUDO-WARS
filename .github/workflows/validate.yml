@@ -26,3 +26,18 @@ jobs:
           test -s script.js
           test -s manifest.json
           test -s service-worker.js
+      - name: Verify PWA precache and manifest assets
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          const sw = fs.readFileSync('service-worker.js', 'utf8');
+          const match = sw.match(/var FILES = (\\[[\\s\\S]*?\\]);/);
+          if (!match) throw new Error('Service worker FILES list not found');
+          const cached = JSON.parse(match[1]);
+          const referenced = [...cached, ...manifest.icons.map(icon => icon.src.replace(/^\\.\\//, ''))];
+          for (const file of new Set(referenced)) {
+            if (!fs.existsSync(file)) throw new Error('Missing PWA asset: ' + file);
+          }
+          console.log('All manifest and precache assets exist');
+          NODE
