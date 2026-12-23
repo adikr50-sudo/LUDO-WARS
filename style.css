@@ -403,3 +403,9 @@ html,body{background:var(--arena);color:#f8f5ed}
 /* v49 — enforce true 72%-of-short-side square board; never use intrinsic canvas size */
 #app #bw{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;overflow:hidden!important}
 #app #cv{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:var(--board-size)!important;height:var(--board-size)!important;max-width:var(--board-size)!important;max-height:var(--board-size)!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;box-sizing:border-box!important}
+
+
+/* TRUE 3D ARENA — Three.js scene replaces the former 2D board */
+#app #bw{position:relative;isolation:isolate;overflow:hidden;padding:0;background:radial-gradient(ellipse at 50% 42%,#1a3549 0%,#071421 78%)}
+#app #bw canvas#arena3d{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;border:0;border-radius:0;background:#081522;box-shadow:none;touch-action:none}
+#app #bw canvas#cv{display:none!important}
