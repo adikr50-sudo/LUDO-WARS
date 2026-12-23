@@ -143,7 +143,7 @@ function drawWarrior(x,cx0,cy0,z,c,active){
   else{x.moveTo(-z*.20,-z*.17);x.quadraticCurveTo(-z*.22,-z*.36,-z*.04,-z*.35);x.quadraticCurveTo(z*.12,-z*.42,z*.20,-z*.24);x.lineTo(z*.08,-z*.26);x.quadraticCurveTo(-z*.04,-z*.23,-z*.20,-z*.17)}
   x.closePath();x.fill();
   if(c===1){x.strokeStyle="#54A879";x.lineWidth=z*.035;x.beginPath();x.moveTo(-z*.18,-z*.29);x.quadraticCurveTo(0,-z*.37,z*.18,-z*.25);x.stroke()}
-  if(c===2){x.fillStyle="#8EDBFF";x.strokeStyle="#26384B";x.lineWidth=z*.018;x.beginPath();x.roundRect(-z*.14,-z*.30,z*.28,z*.07,z*.025);x.fill();x.stroke()}
+  if(c===2){x.fillStyle="#8EDBFF";x.strokeStyle="#26384B";x.lineWidth=z*.018;roundedRectPath(x,-z*.14,-z*.30,z*.28,z*.07,z*.025);x.fill();x.stroke()}
   if(c===3){x.fillStyle=hair;x.beginPath();x.ellipse(z*.19,-z*.19,z*.09,z*.15,.25,0,Math.PI*2);x.fill();x.strokeStyle="#D7A83C";x.lineWidth=z*.025;x.beginPath();x.arc(z*.13,-z*.29,z*.045,0,Math.PI*2);x.stroke()}
   /* Angry brows, expressive eyes, nose and determined mouth */
   x.strokeStyle="#241915";x.lineWidth=z*.035;x.lineCap="round";x.beginPath();x.moveTo(-z*.145,-z*.225);x.lineTo(-z*.045,-z*.195);x.moveTo(z*.145,-z*.225);x.lineTo(z*.045,-z*.195);x.stroke();
@@ -165,7 +165,7 @@ function drawWarrior(x,cx0,cy0,z,c,active){
     x.strokeStyle="#E1EDF2";x.lineWidth=z*.055;x.beginPath();x.moveTo(z*.32,z*.04);x.lineTo(z*.42,-z*.36);x.stroke();
     x.strokeStyle="#C9A04D";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.25,z*.10);x.lineTo(z*.38,z*.14);x.stroke();
   }else if(c===2){
-    x.fillStyle="#344A63";x.strokeStyle="#172B43";x.lineWidth=z*.012;x.beginPath();x.roundRect(z*.24,z*.075,z*.23,z*.10,z*.025);x.fill();x.stroke();
+    x.fillStyle="#344A63";x.strokeStyle="#172B43";x.lineWidth=z*.012;roundedRectPath(x,z*.24,z*.075,z*.23,z*.10,z*.025);x.fill();x.stroke();
     x.fillStyle="#6EC5FF";x.fillRect(z*.40,z*.06,z*.10,z*.05);x.fillStyle="#E9D36B";x.beginPath();x.arc(z*.43,z*.12,z*.018,0,Math.PI*2);x.fill();
   }else{
     x.strokeStyle="#70492D";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.30,-z*.35);x.quadraticCurveTo(z*.52,-z*.20,z*.46,-z*.04);x.quadraticCurveTo(z*.52,z*.13,z*.30,z*.23);x.stroke();
