@@ -50,3 +50,11 @@ header button{padding:6px 10px;font-size:15px}
 /* Live four-warrior roster preview */
 #heroes{display:block;width:min(100%,440px);height:auto;aspect-ratio:480/142;margin:0 auto 5px;overflow:visible}
 #home{gap:3px}
+
+
+/* Mobile safe-area and touch-friendly controls */
+#app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+#home{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+button{min-height:42px;touch-action:manipulation}
+.dice-player{min-height:46px}
+@media(max-height:620px){#home{gap:1px;padding-top:6px;padding-bottom:6px}#home h1{font-size:clamp(32px,9vh,48px);margin:2px 0 0}#heroes{max-height:100px}#tag{margin:2px 0 5px;font-size:14px}#home b{margin-top:4px}.big{padding:9px;margin-top:4px;font-size:17px}#stats{padding-top:5px;font-size:12px}}
