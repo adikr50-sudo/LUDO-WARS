@@ -1,6 +1,6 @@
 "use strict";
-var S={en:{home:"Home",tag:"Classic Ludo, premium style",players:"Players",opp:"Mode",ai:"vs Computer",local:"Pass & Play",play:"Play",cont:"Continue game",settings:"Settings",close:"Close",sound:"Sound",on:"On",off:"Off",reset:"Reset progress",lang:"Language",install:"Install app",played:"Played",wonl:"Won",lostl:"Lost",turn:"{n}: your turn",pick:"{n}: tap a glowing token",roll:"{n}: roll the dice",nomove:"No move possible",cap:"Captured! Roll again",won:"{n} wins!",six:"Three 6s in a row, turn lost",youwin:"You win!",lose:"You lose! {n} wins",again:"Play Again"},
-hi:{home:"होम",tag:"क्लासिक लूडो, प्रीमियम अंदाज़",players:"खिलाड़ी",opp:"मोड",ai:"कंप्यूटर के साथ",local:"बारी-बारी (एक फ़ोन)",play:"खेलें",cont:"गेम जारी रखें",settings:"सेटिंग्स",close:"बंद करें",sound:"आवाज़",on:"चालू",off:"बंद",reset:"प्रोग्रेस रीसेट",lang:"भाषा",install:"ऐप इंस्टॉल करें",played:"खेले",wonl:"जीते",lostl:"हारे",turn:"{n}: आपकी बारी",pick:"{n}: चमकती गोटी चुनें",roll:"{n}: पासा फेंकें",nomove:"कोई चाल संभव नहीं",cap:"गोटी कटी! फिर फेंकें",won:"{n} जीता!",six:"लगातार तीन 6, बारी गई",youwin:"आप जीते!",lose:"आप हारे! {n} जीता",again:"फिर खेलें"}};
+var S={en:{home:"Home",pause:"Pause",paused:"Game paused",resume:"Resume",tag:"Classic Ludo, premium style",players:"Players",opp:"Mode",ai:"vs Computer",local:"Pass & Play",play:"Play",cont:"Continue game",settings:"Settings",close:"Close",sound:"Sound",on:"On",off:"Off",reset:"Reset progress",lang:"Language",install:"Install app",played:"Played",wonl:"Won",lostl:"Lost",turn:"{n}: your turn",pick:"{n}: tap a glowing token",roll:"{n}: roll the dice",nomove:"No move possible",cap:"Captured! Roll again",won:"{n} wins!",six:"Three 6s in a row, turn lost",youwin:"You win!",lose:"You lose! {n} wins",again:"Play Again"},
+hi:{home:"होम",pause:"रोकें",paused:"गेम रुका हुआ है",resume:"जारी रखें",tag:"क्लासिक लूडो, प्रीमियम अंदाज़",players:"खिलाड़ी",opp:"मोड",ai:"कंप्यूटर के साथ",local:"बारी-बारी (एक फ़ोन)",play:"खेलें",cont:"गेम जारी रखें",settings:"सेटिंग्स",close:"बंद करें",sound:"आवाज़",on:"चालू",off:"बंद",reset:"प्रोग्रेस रीसेट",lang:"भाषा",install:"ऐप इंस्टॉल करें",played:"खेले",wonl:"जीते",lostl:"हारे",turn:"{n}: आपकी बारी",pick:"{n}: चमकती गोटी चुनें",roll:"{n}: पासा फेंकें",nomove:"कोई चाल संभव नहीं",cap:"गोटी कटी! फिर फेंकें",won:"{n} जीता!",six:"लगातार तीन 6, बारी गई",youwin:"आप जीते!",lose:"आप हारे! {n} जीता",again:"फिर खेलें"}};
 var L="en";try{L=localStorage.getItem("lw")||"en"}catch(e){}
 var CN={en:["Red","Green","Blue","Yellow"],hi:["लाल","हरा","नीला","पीला"]};
 var COL=["#E53935","#27AE60","#2878E5","#F5C542"];
@@ -138,8 +138,10 @@ function newGame(){act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
 function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=MODE==="ai"?(lose?t("lose",c):t("youwin")):t("won",c);$("mt").style.color=lose?"#E53935":"#27AE60";$("modal").classList.add("on")}
 function stats(){$("stats").textContent=t("played")+": "+ST.played+"  ·  "+t("wonl")+": "+ST.won+"  ·  "+t("lostl")+": "+ST.lost}
-function showHome(){paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
-function showGame(){paused=false;gameOn=true;$("home").classList.add("hide");$("app").classList.remove("hide");rs()}
+function showHome(){paused=true;gameOn=false;svGame();$("modal").classList.remove("on");$("pm").classList.remove("on");$("home").classList.remove("hide");$("app").classList.add("hide");$("cont").classList.toggle("hide",!ldGame());stats()}
+function showGame(){paused=false;gameOn=true;$("pm").classList.remove("on");$("home").classList.add("hide");$("app").classList.remove("hide");rs()}
+function pauseGame(){if(!gameOn||phase==="over")return;paused=true;gameOn=false;svGame();$("pm").classList.add("on")}
+function resumeGame(){if(!$("pm").classList.contains("on"))return;$("pm").classList.remove("on");showGame();begin()}
 
 /* ===== menu + language ===== */
 function sync(){document.querySelectorAll("[data-n]").forEach(function(b){b.classList.toggle("sel",+b.dataset.n===N)});
@@ -154,6 +156,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 $("play").onclick=function(){ST.n=N;ST.mode=MODE;svSt();showGame();newGame()};
 $("cont").onclick=function(){var g=ldGame();if(!g)return;N=g.N;MODE=g.MODE;act=g.act;tk=g.tk;cur=g.cur;sixes=0;busy=false;note="";showGame();begin()};
 $("go").onclick=function(){$("modal").classList.remove("on");newGame()};
+$("pb").onclick=pauseGame;$("resume").onclick=resumeGame;$("phome").onclick=showHome;
 $("hm").onclick=showHome;$("nb").onclick=showHome;
 $("sb").onclick=function(){$("sm").classList.add("on")};$("sx").onclick=function(){$("sm").classList.remove("on")};
 $("lb").onclick=function(){L=L==="en"?"hi":"en";try{localStorage.setItem("lw",L)}catch(e){}lang()};
