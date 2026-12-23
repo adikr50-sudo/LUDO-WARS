@@ -256,6 +256,17 @@ $("play").onclick=function(){ST.n=N;ST.mode=MODE;svSt();showGame();newGame()};
 $("cont").onclick=function(){var g=ldGame();if(!g)return;N=g.N;MODE=g.MODE;act=g.act;tk=g.tk;cur=g.cur;sixes=Number.isInteger(g.sixes)?g.sixes:0;dv=Number.isInteger(g.dv)?g.dv:0;phase=g.phase==="move"&&Number.isInteger(g.dv)&&g.dv>=1&&g.dv<=6&&opts(cur,g.dv).length?"move":"roll";busy=false;note="";showGame();setDie(phase==="move"?dv:0);ui();if(phase==="roll"&&!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},500)}else if(phase==="move"&&!human(cur)){var scheduledMove=opToken;setTimeout(function(){if(scheduledMove===opToken&&!paused&&phase==="move")move(pick(opts(cur,dv)))},500)}};
 $("go").onclick=function(){$("modal").classList.remove("on");newGame()};
 $("pb").onclick=pauseGame;$("resume").onclick=resumeGame;$("phome").onclick=showHome;
+document.addEventListener("keydown",function(ev){
+  if(ev.key!=="Escape"&&ev.key!=="Backspace")return;
+  if($("sm").classList.contains("on")){$("sx").click();ev.preventDefault();return}
+  if($("modal").classList.contains("on")){$("hm").click();ev.preventDefault();return}
+  if($("pm").classList.contains("on")){$("phome").click();ev.preventDefault();return}
+  if(gameOn&&phase!=="over"){pauseGame();ev.preventDefault()}
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&gameOn&&phase!=="over")pauseGame();
+});
+
 $("hm").onclick=showHome;$("nb").onclick=showHome;
 $("sb").onclick=function(){$("sm").classList.add("on")};$("sx").onclick=function(){$("sm").classList.remove("on")};
 $("lb").onclick=function(){L=L==="en"?"hi":"en";try{localStorage.setItem("lw",L)}catch(e){}lang()};
