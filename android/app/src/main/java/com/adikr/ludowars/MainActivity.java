@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
     @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK && webView != null) {
             webView.evaluateJavascript(
-              "if(document.getElementById('sm')&&document.getElementById('sm').classList.contains('on'))document.getElementById('sx').click();else if(document.getElementById('modal')&&document.getElementById('modal').classList.contains('on'))document.getElementById('hm').click();else if(document.getElementById('pm')&&document.getElementById('pm').classList.contains('on'))document.getElementById('phome').click();else if(!document.getElementById('app').classList.contains('hide'))document.getElementById('pb').click();else if(document.getElementById('home').classList.contains('hide'))document.getElementById('nb').click()",
+              "if(document.getElementById('sm')&&document.getElementById('sm').classList.contains('on'))document.getElementById('sx').click();else if(document.getElementById('help')&&document.getElementById('help').classList.contains('on'))document.getElementById('helpclose').click();else if(document.getElementById('modal')&&document.getElementById('modal').classList.contains('on'))document.getElementById('hm').click();else if(document.getElementById('pm')&&document.getElementById('pm').classList.contains('on'))document.getElementById('phome').click();else if(!document.getElementById('app').classList.contains('hide'))document.getElementById('pb').click();else if(document.getElementById('home').classList.contains('hide'))document.getElementById('nb').click()",
               null);
             return true;
         }
