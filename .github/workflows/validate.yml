@@ -19,6 +19,7 @@ jobs:
         run: |
           node --check game-rules.js
           node --check script.js
+          node --input-type=module --check < 3d-scene.js
           node --check service-worker.js
       - name: Run Ludo rules tests
         run: node --test tests/*.test.js
@@ -29,6 +30,7 @@ jobs:
           test -s index.html
           test -s style.css
           test -s script.js
+          test -s 3d-scene.js
           test -s game-rules.js
           test -s tests/game-rules.test.js
           test -s manifest.json
