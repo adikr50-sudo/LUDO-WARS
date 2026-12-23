@@ -89,11 +89,11 @@ function posOf(c,p,i){
   if(p<=55){var h=HC[c][p-51];return[h[1]+.5,h[0]+.5]}
   var d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
 function draw(){if(!gameOn){requestAnimationFrame(draw);return}
-  var s=cv.width/15,x=cx;x.fillStyle="#F3F5F8";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#263B56";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
+  var s=cv.width/15,x=cx;x.fillStyle="#F7F1E5";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#17364B";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
   YARD.forEach(function(o,k){var on=act.indexOf(k)>=0,px=o[0]*s,py=o[1]*s;x.globalAlpha=on?1:.24;
     var yard=x.createLinearGradient(px,py,px+6*s,py+6*s);yard.addColorStop(0,COL[k]);yard.addColorStop(1,"#FFFFFF");x.fillStyle=yard;x.fillRect(px,py,6*s,6*s);
     x.strokeStyle=COL[k];x.lineWidth=Math.max(2,s*.075);x.strokeRect(px+s*.12,py+s*.12,5.76*s,5.76*s);
-    x.fillStyle="#FFFFFF";x.fillRect(px+s,py+s,4*s,4*s);x.strokeStyle="rgba(24,38,59,.18)";x.lineWidth=Math.max(1,s*.025);x.strokeRect(px+s,py+s,4*s,4*s);
+    x.fillStyle="#FFFDF7";x.fillRect(px+s,py+s,4*s,4*s);x.strokeStyle="rgba(23,54,75,.20)";x.lineWidth=Math.max(1,s*.025);x.strokeRect(px+s,py+s,4*s,4*s);
     for(var i=0;i<4;i++){var hx=(o[0]+(i%2?4:2))*s,hy=(o[1]+(i>1?4:2))*s;
       x.fillStyle="rgba(24,38,59,.10)";x.beginPath();x.arc(hx,hy+s*.035,s*.43,0,Math.PI*2);x.fill();
       var slot=x.createRadialGradient(hx-s*.10,hy-s*.12,s*.04,hx,hy,s*.39);slot.addColorStop(0,"#FFFFFF");slot.addColorStop(1,"#E9EEF5");x.fillStyle=slot;x.beginPath();x.arc(hx,hy,s*.38,0,Math.PI*2);x.fill();
@@ -105,14 +105,14 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   x.lineWidth=1;x.strokeStyle="#18263B";x.font="bold "+(s*.55)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";
   T.forEach(function(q,k){var si=START.indexOf(k),px=q[1]*s,py=q[0]*s;
     if(si>=0){var grad=x.createLinearGradient(px,py,px+s,py+s);grad.addColorStop(0,COL[si]);grad.addColorStop(1,"#FFFFFF");x.fillStyle=grad}
-    else{x.fillStyle=(k%2===0)?"#FFFFFF":"#F1F5FA"}
-    x.fillRect(px,py,s,s);x.strokeStyle="#B8C4D3";x.lineWidth=Math.max(1,s*.018);x.strokeRect(px,py,s,s);
+    else{x.fillStyle=(k%2===0)?"#FFFDF8":"#EFE7D8"}
+    x.fillRect(px,py,s,s);x.strokeStyle="#C9BDA8";x.lineWidth=Math.max(1,s*.018);x.strokeRect(px,py,s,s);
     if(SAFE.indexOf(k)>=0){x.fillStyle=si>=0?"#FFFFFF":"#D49A22";x.font="bold "+(s*.52)+"px sans-serif";x.fillText("★",px+s*.5,py+s*.54)}
     if(si>=0){x.beginPath();x.arc(px+s*.5,py+s*.5,s*.12,0,Math.PI*2);x.fillStyle="rgba(255,255,255,.65)";x.fill()}
   });
   HC.forEach(function(a,k){a.forEach(function(q){x.fillStyle=COL[k];x.fillRect(q[1]*s,q[0]*s,s,s);x.strokeRect(q[1]*s,q[0]*s,s,s)})});
   [[[6,6],[6,9]],[[6,6],[9,6]],[[9,6],[9,9]],[[6,9],[9,9]]].forEach(function(e,k){x.fillStyle=COL[k];x.beginPath();x.moveTo(e[0][0]*s,e[0][1]*s);x.lineTo(e[1][0]*s,e[1][1]*s);x.lineTo(7.5*s,7.5*s);x.fill();x.stroke()});
-  x.save();var crest=x.createRadialGradient(7.5*s,7.5*s,s*.04,7.5*s,7.5*s,s*.43);crest.addColorStop(0,"#FFFDF5");crest.addColorStop(.72,"#F4D58C");crest.addColorStop(1,"#C28A2D");x.fillStyle=crest;x.beginPath();x.arc(7.5*s,7.5*s,s*.43,0,Math.PI*2);x.fill();x.strokeStyle="#8B6428";x.lineWidth=s*.045;x.stroke();x.fillStyle="#263B56";x.font="bold "+(s*.42)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("★",7.5*s,7.5*s);x.restore();
+  x.save();var crest=x.createRadialGradient(7.5*s,7.5*s,s*.04,7.5*s,7.5*s,s*.43);crest.addColorStop(0,"#FFF9E9");crest.addColorStop(.72,"#F0C878");crest.addColorStop(1,"#B87932");x.fillStyle=crest;x.beginPath();x.arc(7.5*s,7.5*s,s*.43,0,Math.PI*2);x.fill();x.strokeStyle="#8B6428";x.lineWidth=s*.045;x.stroke();x.fillStyle="#263B56";x.font="bold "+(s*.42)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("★",7.5*s,7.5*s);x.restore();
   var mv=phase==="move"&&human(cur)?opts(cur,dv):[],g={},list=[];
   act.forEach(function(c){for(var i=0;i<4;i++){
     var p=tk[c][i],q=posOf(c,p,i);
