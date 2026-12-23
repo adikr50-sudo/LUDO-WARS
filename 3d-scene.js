@@ -197,14 +197,24 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     st.tokens.forEach((row,c)=>row.forEach((p,i)=>{
       const g=warriors[c][i],q=positionOf(c,p,i);
       const active=st.activeMove&&st.activeMove.player===c&&st.activeMove.token===i;
-      let x=q[0],z=q[1],walking=false;
+      let x=q[0],z=q[1],walking=false,tilt=0,baseY=p<0?.54:.19;
       if(active){
         const a=positionOf(c,st.activeMove.from,i),b=positionOf(c,st.activeMove.to,i);
         const f=Math.min(1,(performance.now()-st.activeMove.started)/st.activeMove.duration);
         const e=f*f*(3-2*f);x=a[0]+(b[0]-a[0])*e;z=a[1]+(b[1]-a[1])*e;walking=true;
       }
+      const capture=(st.captureFX||[]).find(f=>f.c===c&&f.i===i&&Date.now()<f.until);
+      if(capture){
+        const age=Date.now()-capture.started,from=[capture.x-7.5,capture.y-7.5],home=[capture.home[0]-7.5,capture.home[1]-7.5];
+        if(age<1780){x=from[0];z=from[1];tilt=age<430?Math.sin(age/430*Math.PI*5)*.24:age<1050?Math.PI*.5*(1-(age-430)/620):.08*Math.sin(age/90);}
+        else {const f=Math.min(1,(age-1780)/1500),e=f*f*(3-2*f);x=from[0]+(home[0]-from[0])*e;z=from[1]+(home[1]-from[1])*e;walking=true;tilt=.08*Math.sin(Date.now()/95);}
+        baseY=.19;
+      }
       const stack=row.filter(v=>v===p).length;
-      g.position.set(x,(p<0?.54:.19)+Math.sin(performance.now()*.006+c+i)*.025,z);
+      const victory=st.phase==="over"&&st.winner===c;
+      const bounce=victory?Math.abs(Math.sin(performance.now()*.009+i))*.34:0;
+      g.position.set(x,baseY+bounce+Math.sin(performance.now()*.006+c+i)*.018,z);
+      g.rotation.z=tilt;
       g.rotation.y=walking?Math.sin(performance.now()*.018)*.22:0;
       g.userData.legs.forEach((leg,n)=>{leg.rotation.x=walking?Math.sin(performance.now()*.025+n*Math.PI)*.55:0;});
       g.visible=true;
