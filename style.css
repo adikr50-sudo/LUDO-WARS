@@ -63,3 +63,5 @@ button{min-height:42px;touch-action:manipulation}
 button:focus-visible,#die:focus-visible{outline:4px solid #E7AD35;outline-offset:3px;box-shadow:0 0 0 2px #18263B}
 button:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){button{transition:none;scroll-behavior:auto}}
+
+#rules{padding-left:22px;line-height:1.5;font-size:14px}#rules li{margin:8px 0}#help .bx{max-height:85vh;overflow:auto}
