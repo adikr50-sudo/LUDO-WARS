@@ -1,4 +1,4 @@
-name: Validate CROWN CLASH
+name: Validate LUDO LEGENDS
 on:
   push:
     branches: [main]
