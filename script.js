@@ -64,7 +64,7 @@ function posOf(c,p,i){
   if(p<=55){var h=HC[c][p-51];return[h[1]+.5,h[0]+.5]}
   var d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
 function draw(){if(!gameOn){requestAnimationFrame(draw);return}
-  var s=cv.width/15,x=cx;x.fillStyle="#FFF8E9";x.fillRect(0,0,cv.width,cv.width);
+  var s=cv.width/15,x=cx;x.fillStyle="#FFFFFF";x.fillRect(0,0,cv.width,cv.width);
   YARD.forEach(function(o,k){var on=act.indexOf(k)>=0;x.globalAlpha=on?1:.25;x.fillStyle=COL[k];x.fillRect(o[0]*s,o[1]*s,6*s,6*s);
     x.fillStyle="#fff";x.fillRect((o[0]+1)*s,(o[1]+1)*s,4*s,4*s);
     for(var i=0;i<4;i++){x.beginPath();x.arc((o[0]+(i%2?4:2))*s,(o[1]+(i>1?4:2))*s,s*.4,0,7);x.strokeStyle=COL[k];x.lineWidth=2;x.stroke()}
@@ -82,18 +82,23 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
     if(e.m){x.beginPath();x.arc(px*s,py*s,s*pulse,0,7);x.strokeStyle="#E7AD35";x.lineWidth=s*.12;x.stroke()}
     drawWarrior(x,px*s,py*s,s*.78,e.c,e.m);
   });
-  if(Date.now()<knockoutUntil){x.save();x.fillStyle="rgba(255,255,255,.92)";x.fillRect(cv.width*.15,cv.height*.38,cv.width*.7,cv.height*.22);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.92+.12*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.restore()}
+  if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
   requestAnimationFrame(draw)}
 function drawWarrior(x,cx0,cy0,z,c,active){
   x.save();x.translate(cx0,cy0);var k=COL[c];
   x.shadowColor="rgba(0,0,0,.22)";x.shadowBlur=z*.12;x.shadowOffsetY=z*.07;
   x.fillStyle="#202938";x.beginPath();x.roundRect(-z*.20,z*.22,z*.16,z*.25,z*.05);x.roundRect(z*.04,z*.22,z*.16,z*.25,z*.05);x.fill();
   x.fillStyle="#111827";x.beginPath();x.ellipse(-z*.12,z*.48,z*.14,z*.07,0,0,Math.PI*2);x.ellipse(z*.12,z*.48,z*.14,z*.07,0,0,Math.PI*2);x.fill();
-  x.fillStyle=k;x.beginPath();x.moveTo(-z*.23,-z*.04);x.lineTo(z*.23,-z*.04);x.lineTo(z*.28,z*.29);x.lineTo(-z*.28,z*.29);x.closePath();x.fill();
+  var coat=["#7A624B","#246B55","#245A91","#A77B18"][c];
+  x.fillStyle=coat;x.beginPath();x.moveTo(-z*.23,-z*.04);x.lineTo(z*.23,-z*.04);x.lineTo(z*.28,z*.29);x.lineTo(-z*.28,z*.29);x.closePath();x.fill();
   x.fillStyle="#253044";x.beginPath();x.moveTo(-z*.10,-z*.03);x.lineTo(z*.10,-z*.03);x.lineTo(z*.07,z*.26);x.lineTo(-z*.07,z*.26);x.fill();
   x.strokeStyle=k;x.lineWidth=z*.13;x.lineCap="round";x.beginPath();x.moveTo(-z*.20,z*.02);x.lineTo(-z*.34,z*.18);x.moveTo(z*.20,z*.02);x.lineTo(z*.34,z*.16);x.stroke();
   x.fillStyle="#F2C6A0";x.beginPath();x.arc(0,-z*.22,z*.19,0,Math.PI*2);x.fill();
-  x.fillStyle="#30251F";x.beginPath();x.arc(0,-z*.27,z*.20,Math.PI,Math.PI*2);x.lineTo(z*.16,-z*.20);x.quadraticCurveTo(0,-z*.31,-z*.17,-z*.18);x.closePath();x.fill();
+  var hair=["#30251F","#171717","#5B3424","#241C39"][c];
+  x.fillStyle=hair;x.beginPath();x.arc(0,-z*.27,z*.20,Math.PI,Math.PI*2);x.lineTo(z*.16,-z*.20);x.quadraticCurveTo(0,-z*.31,-z*.17,-z*.18);x.closePath();x.fill();
+  if(c===1){x.fillStyle="#E8C66A";x.fillRect(-z*.15,-z*.39,z*.30,z*.045)}
+  if(c===2){x.strokeStyle="#D9E8F5";x.lineWidth=z*.025;x.beginPath();x.arc(0,-z*.22,z*.21,Math.PI,Math.PI*2);x.stroke()}
+  if(c===3){x.fillStyle="#F3D36B";x.beginPath();x.moveTo(-z*.12,-z*.39);x.lineTo(-z*.06,-z*.51);x.lineTo(0,-z*.39);x.lineTo(z*.06,-z*.51);x.lineTo(z*.12,-z*.39);x.fill()}
   x.fillStyle="#1F2937";x.fillRect(-z*.14,-z*.24,z*.11,z*.055);x.fillRect(z*.03,-z*.24,z*.11,z*.055);
   x.strokeStyle="#7A342A";x.lineWidth=z*.018;x.beginPath();x.arc(0,-z*.14,z*.045,.15,Math.PI-.15);x.stroke();
   x.fillStyle="#fff";x.beginPath();x.arc(0,z*.08,z*.055,0,Math.PI*2);x.fill();x.fillStyle=k;x.beginPath();x.arc(0,z*.08,z*.04,0,Math.PI*2);x.fill();
