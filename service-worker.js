@@ -1,4 +1,4 @@
-var CACHE = "ludo-wars-v1";
+var CACHE = "ludo-wars-v2";
 var FILES = ["./", "index.html", "style.css", "script.js", "manifest.json",
   "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/favicon.png"];
 
