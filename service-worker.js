@@ -1,6 +1,6 @@
 var CACHE = "crown-clash-v4";
 var FILES = ["./", "index.html", "style.css", "script.js", "manifest.json",
-  "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/favicon.png"];
+  "assets/icon-192.png", "assets/icon-512.png", ];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
