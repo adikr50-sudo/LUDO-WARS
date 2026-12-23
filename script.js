@@ -59,6 +59,7 @@ async function move(i){
     }
   }
   activeMove=null;var p=tk[c][i];
+  if(p===56){sfx("happy")}else if(p<=50&&SAFE.indexOf((START[c]+p)%52)>=0){sfx("happy")}
   if(p<=50){
     var victims=LudoRules.captureCandidates(tk,START,act,c,p,SAFE);
     if(victims.length){
@@ -73,7 +74,7 @@ async function move(i){
       });
       knockoutText=L==="hi"?"हार! वापस घर जाओ":"CAPTURED!";
       knockoutUntil=Date.now()+1100;
-      sfx("home");
+      sfx("cry");
       await sl(3300);if(op!==opToken)return;
     }
   }
@@ -149,7 +150,7 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   if(impactFX&&Date.now()<impactFX.until){var ip=impactFX,age=(Date.now()-ip.started)/760,fade=1-age,rad=s*(.18+age*.92);x.save();x.translate(ip.x*s,ip.y*s);x.globalAlpha=fade;x.strokeStyle=ip.color;x.lineWidth=s*(.10*(1-age)+.025);x.beginPath();x.arc(0,0,rad,0,Math.PI*2);x.stroke();x.strokeStyle="#F4B942";x.lineWidth=s*.045;x.beginPath();x.arc(0,0,rad*.62,0,Math.PI*2);x.stroke();for(var z=0;z<10;z++){var ang=z*Math.PI/5+age*.7,dist=rad*(.72+(z%3)*.12),len=s*(.12*(1-age)+.025);x.beginPath();x.moveTo(Math.cos(ang)*dist,Math.sin(ang)*dist);x.lineTo(Math.cos(ang)*(dist+len),Math.sin(ang)*(dist+len));x.stroke()}x.fillStyle="#F4B942";x.beginPath();x.arc(0,0,s*(.10*(1-age)+.015),0,Math.PI*2);x.fill();x.restore()}
   list.forEach(function(e){if(captureFX&&captureFX.some(function(f){return f.c===e.c&&f.i===e.i})&&now<captureFX.find(function(f){return f.c===e.c&&f.i===e.i}).until)return;if(attackFX&&Date.now()<attackFX.until&&e.c===attackFX.c&&e.i===attackFX.token)return;var n=g[e.key],k=seen[e.key]=(seen[e.key]||0)+1,px=e.q[0]+(n>1?(k-1-(n-1)/2)*.28:0),py=e.q[1],r=n>1?.27:.34;
     if(e.m){x.beginPath();x.arc(px*s,py*s,s*pulse,0,7);x.strokeStyle="#E7AD35";x.lineWidth=s*.12;x.stroke()}
-    var walking=activeMove&&activeMove.player===e.c&&activeMove.token===e.i;var walkPhase=walking?Math.sin(now/48):0;var idleBob=walking?Math.abs(walkPhase)*s*.045:Math.sin(now/330+e.c*1.7+e.i*.9)*s*.018;drawWarrior(x,px*s,py*s+idleBob,s*1.02,e.c,e.m,"normal",walkPhase);
+    var walking=activeMove&&activeMove.player===e.c&&activeMove.token===e.i;var celebrating=phase==="over"&&e.c===lastWin;var walkPhase=walking?Math.sin(now/48):celebrating?Math.sin(now/72)*1.35:0;var idleBob=walking?Math.abs(walkPhase)*s*.045:celebrating?Math.abs(Math.sin(now/72))*s*.10:Math.sin(now/330+e.c*1.7+e.i*.9)*s*.018;drawWarrior(x,px*s,py*s+idleBob,s*(celebrating?1.08:1.02),e.c,e.m,celebrating?"happy":"normal",walkPhase);
   });
   if(attackFX&&Date.now()<attackFX.until){var ap=attackFX,progress=(Date.now()-ap.started)/620,dir=ap.c===0?1:ap.c===1?-1:ap.c===2?1:-1;x.save();x.translate(ap.x*s+Math.sin(progress*Math.PI)*dir*s*.42,ap.y*s-Math.sin(progress*Math.PI)*s*.10);x.rotate((1-progress)*dir*.16);drawWarrior(x,0,0,s*.78,ap.c,true);x.restore()}
   if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#263B56";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
@@ -170,9 +171,15 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   x.save();x.translate(cx0,cy0);var stride=walkPhase||0;if(stride){x.rotate(stride*.075);x.translate(0,-Math.abs(stride)*z*.025)}
   x.fillStyle="rgba(25,20,18,.20)";x.beginPath();x.ellipse(0,z*.47,z*.29,z*.07,0,0,Math.PI*2);x.fill();
   x.fillStyle=COL[c];x.beginPath();x.ellipse(0,z*.445,z*.27,z*.065,0,0,Math.PI*2);x.fill();
-  /* Legs and boots */
-  x.fillStyle=pants;x.beginPath();x.moveTo(-z*.16,z*.12);x.lineTo(z*.16,z*.12);x.lineTo(z*.17,z*.39);x.lineTo(z*.07,z*.43);x.lineTo(0,z*.40);x.lineTo(-z*.07,z*.43);x.lineTo(-z*.17,z*.39);x.closePath();x.fill();
-  x.fillStyle=shoe;x.beginPath();x.ellipse(-z*.12,z*.435+Math.max(0,stride)*z*.045,z*.11,z*.052,-.06,0,Math.PI*2);x.ellipse(z*.12,z*.435+Math.max(0,-stride)*z*.045,z*.11,z*.052,.06,0,Math.PI*2);x.fill();
+  /* Independently animated legs and boots: alternating stride while walking. */
+  var legSwing=stride*.17,legLift=Math.abs(stride)*.035;
+  x.fillStyle=pants;
+  x.save();x.translate(-z*.085,z*.12);x.rotate(legSwing);
+  x.beginPath();x.moveTo(-z*.065,0);x.lineTo(z*.065,0);x.lineTo(z*.075,z*.27);x.lineTo(z*.025,z*.32);x.lineTo(-z*.07,z*.27);x.closePath();x.fill();
+  x.fillStyle=shoe;x.beginPath();x.ellipse(-z*.005,z*.30-legLift,z*.105,z*.052,-.10,0,Math.PI*2);x.fill();x.restore();
+  x.save();x.translate(z*.085,z*.12);x.rotate(-legSwing);
+  x.fillStyle=pants;x.beginPath();x.moveTo(-z*.065,0);x.lineTo(z*.065,0);x.lineTo(z*.07,z*.27);x.lineTo(-z*.025,z*.32);x.lineTo(-z*.075,z*.27);x.closePath();x.fill();
+  x.fillStyle=shoe;x.beginPath();x.ellipse(z*.005,z*.30-legLift,z*.105,z*.052,.10,0,Math.PI*2);x.fill();x.restore();
   /* Team-specific outfit shapes */
   x.fillStyle=shirt;x.beginPath();
   if(c===0){x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.23,z*.34);x.quadraticCurveTo(0,z*.39,-z*.23,z*.34);x.closePath()}
@@ -212,11 +219,20 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   x.fillStyle="#FFF7EA";x.beginPath();x.ellipse(-z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.ellipse(z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.fill();
   x.fillStyle="#241915";x.beginPath();x.arc(-z*.07,-z*.15,z*.034,0,Math.PI*2);x.arc(z*.07,-z*.15,z*.034,0,Math.PI*2);x.fill();
   x.fillStyle="#fff";x.beginPath();x.arc(-z*.08,-z*.17,z*.012,0,Math.PI*2);x.arc(z*.06,-z*.17,z*.012,0,Math.PI*2);x.fill();
-  x.strokeStyle="#713E32";x.lineWidth=z*.014;x.beginPath();if(mood==="cry"||mood==="sad"){x.moveTo(-z*.075,z*.005);x.quadraticCurveTo(0,-z*.075,z*.075,z*.005)}else{x.moveTo(-z*.07,-z*.005);x.quadraticCurveTo(0,-z*.045,z*.07,-z*.005)}x.stroke();
+  x.strokeStyle="#713E32";x.lineWidth=z*.018;x.beginPath();
+  if(mood==="cry"||mood==="sad"){x.moveTo(-z*.075,z*.005);x.quadraticCurveTo(0,-z*.075,z*.075,z*.005)}
+  else if(mood==="happy"){x.moveTo(-z*.075,-z*.005);x.quadraticCurveTo(0,z*.095,z*.075,-z*.005)}
+  else{x.moveTo(-z*.07,-z*.005);x.quadraticCurveTo(0,-z*.045,z*.07,-z*.005)}x.stroke();
   /* Arms: one hand grips the weapon, the other rests across the chest */
   x.strokeStyle=skin;x.lineWidth=z*.075;x.lineCap="round";x.beginPath();
-  x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.10-stride*z*.045,z*.16,z*.10-stride*z*.045,z*.18);
-  x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.22+stride*z*.045,z*.13,z*.27+stride*z*.045,z*.16);x.stroke();
+  if(mood==="happy"){
+    var cheer=Math.sin(Date.now()/95)*z*.035;
+    x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.31,-z*.12+cheer,-z*.25,-z*.36+cheer);
+    x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.31,-z*.12-cheer,z*.25,-z*.36-cheer);
+  }else{
+    x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.10-stride*z*.045,z*.16,z*.10-stride*z*.045,z*.18);
+    x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.22+stride*z*.045,z*.13,z*.27+stride*z*.045,z*.16);
+  }x.stroke();
   /* Weapon held in the right hand, unique to each team */
   x.save();x.lineCap="round";x.lineJoin="round";
   if(c===0){
@@ -276,6 +292,8 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
   var P={tick:[[700,.04,"square",.05]],step:[[420,.06,"triangle",.12]],click:[[600,.05,"square",.06]],cap:[[260,.10,"sawtooth",.15],[140,.18,"triangle",.15],[520,.07,"square",.1],[760,.10,"triangle",.1],[620,.09,"triangle",.10],[820,.10,"triangle",.10],[590,.09,"triangle",.10],[790,.12,"triangle",.10]],
   spear:[[240,.07,"triangle",.10],[680,.09,"triangle",.10],[180,.12,"square",.08]],sword:[[920,.06,"triangle",.09],[560,.10,"sine",.10],[220,.12,"triangle",.10]],blaster:[[190,.08,"sawtooth",.08],[440,.07,"square",.08],[130,.14,"triangle",.10]],arrow:[[880,.05,"triangle",.08],[620,.07,"sine",.08],[260,.12,"triangle",.10]],home:[[520,.07,"triangle",.08],[390,.10,"triangle",.10],[260,.16,"sine",.08]],
   laugh:[[620,.08,"square",.06],[780,.08,"square",.07],[560,.10,"square",.07],[760,.08,"square",.07],[520,.12,"triangle",.06],[700,.08,"square",.07],[480,.14,"triangle",.06]],
+  happy:[[523,.09,"triangle",.10],[659,.09,"triangle",.10],[784,.14,"sine",.10],[988,.18,"sine",.08]],
+  cry:[[440,.16,"sine",.08],[370,.20,"sine",.09],[294,.24,"triangle",.08],[247,.30,"sine",.07]],
   win:[[523,.15],[659,.15],[784,.15],[1047,.35]],lose:[[330,.2],[262,.2],[196,.4]]}[k]||[],t0=AC.currentTime,gap=k==="cap"?.1:.16;
   P.forEach(function(n,i){var o=AC.createOscillator(),g=AC.createGain(),s=t0+i*gap;o.type=n[2]||"triangle";o.frequency.value=n[0];
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
