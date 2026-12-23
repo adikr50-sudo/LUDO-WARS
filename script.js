@@ -157,15 +157,32 @@ function drawWarrior(x,cx0,cy0,z,c,active){
     x.strokeStyle="#FFFFFF";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.32,z*.015);x.lineTo(z*.38,-z*.25);x.stroke();
     x.strokeStyle="#C99A4B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.255,z*.105);x.lineTo(z*.36,z*.15);x.stroke();
   }else if(c===3){
-    /* Yellow: small stylised wooden bow and arrow */
-    x.strokeStyle="#81552D";x.lineWidth=z*.035;x.beginPath();
-    x.moveTo(z*.285,-z*.30);x.quadraticCurveTo(z*.48,-z*.06,z*.285,z*.20);x.stroke();
-    x.strokeStyle="#F2E8D5";x.lineWidth=z*.009;x.beginPath();
-    x.moveTo(z*.285,-z*.30);x.lineTo(z*.285,z*.20);x.stroke();
-    x.strokeStyle="#A87942";x.lineWidth=z*.022;x.beginPath();
-    x.moveTo(z*.18,-z*.07);x.lineTo(z*.43,-z*.07);x.stroke();
-    x.fillStyle="#D9DDE2";x.beginPath();x.moveTo(z*.46,-z*.07);x.lineTo(z*.405,-z*.105);x.lineTo(z*.405,-z*.035);x.closePath();x.fill();
-    x.strokeStyle="#B98542";x.lineWidth=z*.018;x.beginPath();x.moveTo(z*.18,-z*.12);x.lineTo(z*.18,-z*.02);x.stroke();
+    /* Yellow: detailed realistic-style traditional recurve bow and nocked arrow,
+       kept small and stylised to fit the unchanged chibi character. */
+    x.strokeStyle="#5B3923";x.lineWidth=z*.043;x.lineCap="round";x.beginPath();
+    x.moveTo(z*.29,-z*.31);x.quadraticCurveTo(z*.47,-z*.20,z*.465,-z*.055);
+    x.quadraticCurveTo(z*.47,z*.105,z*.29,z*.205);x.stroke();
+    x.strokeStyle="#A97843";x.lineWidth=z*.018;x.beginPath();
+    x.moveTo(z*.29,-z*.31);x.quadraticCurveTo(z*.405,-z*.19,z*.405,-z*.055);
+    x.quadraticCurveTo(z*.405,z*.10,z*.29,z*.205);x.stroke();
+    /* Bowstring */
+    x.strokeStyle="#E8DCC6";x.lineWidth=z*.009;x.beginPath();
+    x.moveTo(z*.29,-z*.31);x.lineTo(z*.29,z*.205);x.stroke();
+    /* Wrapped grip */
+    x.strokeStyle="#C49A62";x.lineWidth=z*.052;x.beginPath();
+    x.moveTo(z*.29,-z*.075);x.lineTo(z*.29,z*.015);x.stroke();
+    x.strokeStyle="#65452D";x.lineWidth=z*.009;x.beginPath();
+    for(var wi=0;wi<4;wi++){var wy=-z*.07+wi*z*.022;x.moveTo(z*.265,wy);x.lineTo(z*.315,wy+z*.012)}x.stroke();
+    /* Arrow shaft, nocked on the string, with metal point and feather fletching */
+    x.strokeStyle="#9B7043";x.lineWidth=z*.014;x.beginPath();
+    x.moveTo(z*.275,-z*.055);x.lineTo(z*.49,-z*.055);x.stroke();
+    x.fillStyle="#BFC7CE";x.strokeStyle="#737D87";x.lineWidth=z*.008;
+    x.beginPath();x.moveTo(z*.515,-z*.055);x.lineTo(z*.475,-z*.078);x.lineTo(z*.475,-z*.032);x.closePath();x.fill();x.stroke();
+    x.fillStyle="#F0E7D8";x.beginPath();
+    x.moveTo(z*.285,-z*.055);x.lineTo(z*.235,-z*.09);x.lineTo(z*.25,-z*.045);
+    x.lineTo(z*.235,-z*.02);x.closePath();x.fill();
+    x.strokeStyle="#D8C7A8";x.lineWidth=z*.008;x.beginPath();
+    x.moveTo(z*.275,-z*.055);x.lineTo(z*.29,-z*.055);x.stroke();
   }else if(c===2){
     /* Blue: clearly fictional toy blaster, no realistic firearm details */
     x.fillStyle="#344A63";x.strokeStyle="#172B43";x.lineWidth=z*.012;
