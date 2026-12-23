@@ -4,7 +4,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   const host = document.getElementById("bw");
   const legacy = document.getElementById("cv");
   if (!host || !window.LW3D) return;
-  legacy.style.display = "none";
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#081522");
   scene.fog = new THREE.Fog("#081522", 25, 48);
@@ -21,6 +20,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   renderer.domElement.id = "arena3d";
   renderer.domElement.setAttribute("aria-label", "Interactive 3D Ludo Wars board");
   host.appendChild(renderer.domElement);
+  window.LW3DActive = true;
+  legacy.style.display = "none";
 
   scene.add(new THREE.HemisphereLight(0xb8d8f3, 0x182333, 2.05));
   const key = new THREE.DirectionalLight(0xffe2b0, 3.2);
