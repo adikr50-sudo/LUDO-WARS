@@ -42,3 +42,7 @@ header button{padding:6px 10px;font-size:15px}
 .dice-player:disabled{opacity:.38;filter:grayscale(.5)}
 .dice-player.active{outline:3px solid var(--go);outline-offset:1px}
 #app,html,body,#home{background:#fff}
+
+/* Pause control */
+#pb{padding:6px 9px;font-size:14px;white-space:nowrap}
+#pm{z-index:12}
