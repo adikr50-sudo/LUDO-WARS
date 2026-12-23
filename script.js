@@ -47,7 +47,7 @@ async function roll(){
 }
 async function move(i){
   var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;
-  if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken)return}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken)return}}
+  if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken){if(tk===moveState)tk[c][i]=moveStart;busy=false;svGame();return}}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken){if(tk===moveState)tk[c][i]=moveStart;busy=false;svGame();return}return}}
   var p=tk[c][i];
   if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[v.player][v.token]=-1;cap=true;sfx("cap");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
