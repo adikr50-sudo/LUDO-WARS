@@ -280,7 +280,7 @@ cv.addEventListener("pointerdown",function(ev){
   m.forEach(function(i){var q=posOf(cur,tk[cur][i],i),d=Math.hypot(q[0]-u,q[1]-v);if(d<bd){bd=d;best=i}});
   if(best>=0)move(best)});
 die.setAttribute("role","button");die.setAttribute("tabindex","0");die.addEventListener("pointerdown",function(){if(human(cur)&&!paused)roll()});die.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&human(cur)&&!paused){ev.preventDefault();roll()}});
-if(dicebar){for(var pc=0;pc<4;pc++){var db=document.createElement("button");db.className="dice-player";db.dataset.player=pc;db.innerHTML="<span class='pip'>⚄</span><span>"+CN.en[pc]+"</span>";db.addEventListener("click",function(){if(+this.dataset.player===cur)roll()});dicebar.appendChild(db)}}
+if(dicebar){for(var pc=0;pc<4;pc++){var db=document.createElement("button");db.className="dice-player";db.dataset.player=pc;db.innerHTML="<span class='pip'>"+dieFace(5)+"</span><span>"+CN.en[pc]+"</span>";db.addEventListener("click",function(){if(+this.dataset.player===cur)roll()});dicebar.appendChild(db)}}
 
 /* ===== storage / sound / screens ===== */
 var ST={n:4,mode:"ai",played:0,won:0,lost:0,sound:true};
