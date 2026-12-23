@@ -36,3 +36,5 @@ Every push to `main` runs the Android debug build. When it succeeds, open the re
 
 ## Updating
 The service-worker cache version is maintained in `service-worker.js`; increment it when shipping new web assets.
+
+Latest arena update: four signature weapons, subtle warrior idle motion, sound cues, and a tappable 3D arena die. Android build and validation run on each main-branch push.
