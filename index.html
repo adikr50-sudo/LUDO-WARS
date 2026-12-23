@@ -4,63 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LUDO WARS</title>
-<meta name="theme-color" content="#081522">
+<meta name="theme-color" content="#090817">
 <meta name="description" content="LUDO WARS: a colorful human-warrior Ludo game for 2 or 4 players, with Hindi and English.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="home">
-  <div class="brand-mark" aria-hidden="true">⚔</div>
-  <h1>LUDO WARS</h1>
-  <div class="brand-sub">WARRIOR EDITION</div>
-  <div class="quad"><i style="background:#E53935"></i><i style="background:#27AE60"></i><i style="background:#2878E5"></i><i style="background:#F5C542"></i></div>
-  <canvas id="heroes" width="480" height="142" aria-label="Four unique Ludo warriors"></canvas>
-  <div id="tag" data-i="tag"></div>
-  <b data-i="players"></b>
-  <div class="row"><button data-n="2">2</button><button data-n="4">4</button></div>
-  <b data-i="opp"></b>
-  <div class="row"><button data-m="ai" data-i="ai"></button><button data-m="local" data-i="local"></button></div>
-  <button id="play" class="p big" data-i="play"></button>
-  <button id="cont" class="big hide" data-i="cont"></button>
-  <button id="sb" class="big" data-i="settings"></button>
-  <button id="helpbtn" class="big" data-i="help"></button>
-  <button id="inst" class="big hide" data-i="install"></button>
-  <div id="stats"></div>
+<div id="home" class="launch-screen">
+  <div class="launch-top"><div class="launch-brand"><span class="brand-mark" aria-hidden="true">⚔</span><span><strong>LUDO WARS</strong><small>THE WARRIOR ARENA</small></span></div><span class="launch-edition">MOBILE EDITION</span></div>
+  <section class="launch-hero">
+    <div class="launch-kicker"><i></i> FOUR WARRIORS. ONE VICTORY. <i></i></div>
+    <h1>ENTER THE<br><em>ARENA</em></h1>
+    <div class="launch-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-glow"></div><canvas id="heroes" width="480" height="142" aria-label="Four unique Ludo warriors"></canvas><span class="art-label art-left">SPEAR</span><span class="art-label art-right">BLADE · BOW · BLASTER</span></div>
+    <div id="tag" data-i="tag"></div>
+  </section>
+  <section class="launch-setup" aria-label="Game setup">
+    <div class="setup-heading"><span>01 / MATCH SETUP</span><span>CHOOSE YOUR BATTLE</span></div>
+    <div class="setup-grid">
+      <div class="setup-card"><b data-i="players"></b><div class="row player-choices"><button data-n="2">2</button><button data-n="4">4</button></div></div>
+      <div class="setup-card"><b data-i="opp"></b><div class="row mode-choices"><button data-m="ai" data-i="ai"></button><button data-m="local" data-i="local"></button></div></div>
+    </div>
+  </section>
+  <section class="launch-actions">
+    <button id="play" class="p big" data-i="play"></button>
+    <button id="cont" class="big hide" data-i="cont"></button>
+    <div class="utility-actions"><button id="sb" class="utility-btn">⚙ <span data-i="settings"></span></button><button id="helpbtn" class="utility-btn">ⓘ <span data-i="help"></span></button><button id="inst" class="utility-btn hide">⇩ <span data-i="install"></span></button></div>
+    <div id="stats"></div>
+  </section>
+  <div class="launch-corner corner-one"></div><div class="launch-corner corner-two"></div>
 </div>
 <div id="app" class="hide">
   <header><span class="header-mark" aria-hidden="true">⚔</span><h1>LUDO WARS</h1><button id="pb" data-i="pause"></button><button id="mb"></button><button id="nb" data-i="home"></button></header>
   <div id="bw"><canvas id="cv" role="img" aria-label="Ludo game board with four player paths"></canvas></div>
   <div id="panel"><div id="ind"></div><div id="msg" role="status" aria-live="polite"></div><div id="dicebar" role="group" aria-label="Player dice controls"></div><div id="die" title="Roll" class="hide" role="button" tabindex="0" aria-label="Roll dice"></div></div>
 </div>
-<div id="modal" class="ov"><div class="bx">
-  <h2 id="mt"></h2>
-  <button id="go" class="p big" data-i="again"></button>
-  <button id="hm" class="big" data-i="home"></button>
-</div></div>
-<div id="pm" class="ov"><div class="bx">
-  <h2 id="pt" data-i="paused"></h2>
-  <button id="resume" class="p big" data-i="resume"></button>
-  <button id="prst" class="big" data-i="restart"></button>
-  <button id="psettings" class="big" data-i="settings"></button>
-  <button id="phome" class="big" data-i="home"></button>
-</div></div>
-<div id="help" class="ov"><div class="bx">
-  <h2 data-i="help"></h2>
-  <ul id="rules">
-    <li data-i="rule1"></li><li data-i="rule2"></li><li data-i="rule3"></li>
-    <li data-i="rule4"></li><li data-i="rule5"></li><li data-i="rule6"></li>
-  </ul>
-  <button id="helpclose" class="p big" data-i="close"></button>
-</div></div>
-<div id="sm" class="ov"><div class="bx">
-  <h2 data-i="settings"></h2>
-  <button id="lb" class="big"></button>
-  <button id="snd" class="big"></button>
-  <button id="rst" class="big" data-i="reset"></button>
-  <button id="sx" class="p big" data-i="close"></button>
-</div></div>
+<div id="modal" class="ov"><div class="bx"><h2 id="mt"></h2><button id="go" class="p big" data-i="again"></button><button id="hm" class="big" data-i="home"></button></div></div>
+<div id="pm" class="ov"><div class="bx"><h2 id="pt" data-i="paused"></h2><button id="resume" class="p big" data-i="resume"></button><button id="prst" class="big" data-i="restart"></button><button id="psettings" class="big" data-i="settings"></button><button id="phome" class="big" data-i="home"></button></div></div>
+<div id="help" class="ov"><div class="bx"><h2 data-i="help"></h2><ul id="rules"><li data-i="rule1"></li><li data-i="rule2"></li><li data-i="rule3"></li><li data-i="rule4"></li><li data-i="rule5"></li><li data-i="rule6"></li></ul><button id="helpclose" class="p big" data-i="close"></button></div></div>
+<div id="sm" class="ov"><div class="bx"><h2 data-i="settings"></h2><button id="lb" class="big"></button><button id="snd" class="big"></button><button id="rst" class="big" data-i="reset"></button><button id="sx" class="p big" data-i="close"></button></div></div>
 <script src="game-rules.js"></script>
 <script src="script.js"></script>
 </body>
