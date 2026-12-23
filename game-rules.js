@@ -41,8 +41,22 @@
     });
     return victims;
   }
+  function activePlayers(count) {
+    if (count === 2) return [0, 2];
+    if (count === 4) return [0, 1, 2, 3];
+    return [];
+  }
+  function hasWon(tokens) {
+    return Array.isArray(tokens) && tokens.length === 4 && tokens.every(function (p) { return p === 56; });
+  }
+  function shouldLoseTurnForThreeSixes(sixes) { return Number.isInteger(sixes) && sixes >= 3; }
+  function shouldRetainTurn(dice, captured, finished) { return dice === 6 || captured === true || finished === true; }
   var api = {
     legalMoves: legalMoves,
+    activePlayers: activePlayers,
+    hasWon: hasWon,
+    shouldLoseTurnForThreeSixes: shouldLoseTurnForThreeSixes,
+    shouldRetainTurn: shouldRetainTurn,
     landingSquare: landingSquare,
     isSafeSquare: isSafeSquare,
     captureCandidates: captureCandidates
