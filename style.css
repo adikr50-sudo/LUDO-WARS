@@ -1,4 +1,4 @@
-:root{--iv:#FFF8E9;--bl:#173F80;--go:#E7AD35;--nv:#18263B}
+:root{--iv:#FFFFFF;--bl:#173F80;--go:#E7AD35;--nv:#18263B}
 *{box-sizing:border-box;border-radius:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--iv);color:var(--nv);font-family:"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 #app{max-width:600px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;padding:8px;gap:8px}
@@ -32,3 +32,13 @@ canvas{display:block;border:4px solid var(--bl);background:#fff;touch-action:man
 #stats{margin-top:auto;border-top:4px solid var(--go);padding-top:10px;text-align:center;font-weight:700;font-size:15px}
 header button{padding:6px 10px;font-size:15px}
 #home h1{flex:none}
+
+/* Human-warrior build */
+#panel{gap:7px;padding:6px;flex-wrap:wrap}
+#msg{min-width:90px;font-size:14px}
+#dicebar{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:5px;flex:1;min-width:100%}
+.dice-player{padding:5px 2px;font-size:11px;line-height:1.15;border-width:2px;box-shadow:0 2px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:3px;min-height:42px}
+.dice-player .pip{font-size:18px}
+.dice-player:disabled{opacity:.38;filter:grayscale(.5)}
+.dice-player.active{outline:3px solid var(--go);outline-offset:1px}
+#app,html,body,#home{background:#fff}
