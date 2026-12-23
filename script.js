@@ -86,131 +86,73 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
   requestAnimationFrame(draw)}
 function drawWarrior(x,cx0,cy0,z,c,active){
-  /* The user's first reference is the canonical pawn design for every team:
-     angry chibi boy, short spiky dark hair, folded arms, plain charcoal T-shirt,
-     dark brown trousers and black shoes. Team identity is shown by the base ring,
-     never by changing the character's face, hair or clothes. */
-  var skin=c===2?"#C98762":c===3?"#F0BE91":"#E9AE83",hair=c===1?"#241B18":c===2?"#17191E":c===3?"#38251F":"#30211D",shirt="#34312E",pants="#3A2922",shoe="#171615";
+  /* Four individually designed chibi warriors; red preserves the original reference look. */
+  var skin=["#E9AE83","#B97854","#C98762","#F0BE91"][c];
+  var hair=["#30211D","#241B18","#17191E","#38251F"][c];
+  var shirt=["#34312E","#246B48","#244D83","#9A6A20"][c];
+  var pants=["#3A2922","#263A30","#202A3A","#59432C"][c];
+  var shoe="#171615";
   x.save();x.translate(cx0,cy0);
-  /* Soft ground shadow and team-colour base */
-  x.fillStyle="rgba(25,20,18,.18)";x.beginPath();x.ellipse(0,z*.47,z*.27,z*.065,0,0,Math.PI*2);x.fill();
-  x.fillStyle=COL[c];x.globalAlpha=.92;x.beginPath();x.ellipse(0,z*.445,z*.255,z*.055,0,0,Math.PI*2);x.fill();x.globalAlpha=1;
-  /* Legs: dark brown trousers */
-  x.fillStyle=pants;x.beginPath();
-  x.moveTo(-z*.18,z*.12);x.lineTo(z*.18,z*.12);x.lineTo(z*.17,z*.39);
-  x.quadraticCurveTo(z*.15,z*.44,z*.08,z*.43);x.lineTo(z*.015,z*.42);
-  x.lineTo(-z*.015,z*.42);x.lineTo(-z*.08,z*.43);
-  x.quadraticCurveTo(-z*.16,z*.44,-z*.17,z*.39);x.closePath();x.fill();
-  x.strokeStyle="#241914";x.lineWidth=z*.012;x.beginPath();x.moveTo(0,z*.18);x.lineTo(0,z*.40);x.stroke();
-  /* Black shoes */
-  x.fillStyle=shoe;x.beginPath();x.ellipse(-z*.12,z*.435,z*.105,z*.052,-.06,0,Math.PI*2);x.ellipse(z*.12,z*.435,z*.105,z*.052,.06,0,Math.PI*2);x.fill();
-  x.fillStyle="#49413B";x.beginPath();x.ellipse(-z*.12,z*.416,z*.073,z*.012,0,0,Math.PI*2);x.ellipse(z*.12,z*.416,z*.073,z*.012,0,0,Math.PI*2);x.fill();
-  /* Neck */
+  x.fillStyle="rgba(25,20,18,.20)";x.beginPath();x.ellipse(0,z*.47,z*.29,z*.07,0,0,Math.PI*2);x.fill();
+  x.fillStyle=COL[c];x.beginPath();x.ellipse(0,z*.445,z*.27,z*.065,0,0,Math.PI*2);x.fill();
+  /* Legs and boots */
+  x.fillStyle=pants;x.beginPath();x.moveTo(-z*.16,z*.12);x.lineTo(z*.16,z*.12);x.lineTo(z*.17,z*.39);x.lineTo(z*.07,z*.43);x.lineTo(0,z*.40);x.lineTo(-z*.07,z*.43);x.lineTo(-z*.17,z*.39);x.closePath();x.fill();
+  x.fillStyle=shoe;x.beginPath();x.ellipse(-z*.12,z*.435,z*.11,z*.052,-.06,0,Math.PI*2);x.ellipse(z*.12,z*.435,z*.11,z*.052,.06,0,Math.PI*2);x.fill();
+  /* Team-specific outfit shapes */
+  x.fillStyle=shirt;x.beginPath();
+  if(c===0){x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.23,z*.34);x.quadraticCurveTo(0,z*.39,-z*.23,z*.34);x.closePath()}
+  else if(c===1){x.moveTo(-z*.17,-z*.02);x.lineTo(z*.17,-z*.02);x.lineTo(z*.22,z*.34);x.lineTo(-z*.22,z*.34);x.closePath()}
+  else if(c===2){x.moveTo(-z*.18,-z*.02);x.lineTo(z*.18,-z*.02);x.lineTo(z*.25,z*.34);x.lineTo(-z*.25,z*.34);x.closePath()}
+  else{x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.20,z*.34);x.lineTo(-z*.20,z*.34);x.closePath()}
+  x.fill();
+  /* Distinct costume details */
+  if(c===1){x.strokeStyle="#D7E9D9";x.lineWidth=z*.025;x.beginPath();x.moveTo(-z*.12,z*.02);x.lineTo(0,z*.29);x.lineTo(z*.12,z*.02);x.stroke();x.fillStyle="#D5B15B";x.fillRect(-z*.035,z*.05,z*.07,z*.08)}
+  if(c===2){x.fillStyle="#6EC5FF";x.fillRect(-z*.19,z*.04,z*.045,z*.22);x.fillRect(z*.145,z*.04,z*.045,z*.22);x.strokeStyle="#A7DDF8";x.lineWidth=z*.018;x.beginPath();x.moveTo(-z*.10,z*.02);x.lineTo(z*.10,z*.02);x.stroke()}
+  if(c===3){x.strokeStyle="#E8C77A";x.lineWidth=z*.025;x.beginPath();x.moveTo(-z*.12,z*.06);x.lineTo(z*.12,z*.06);x.moveTo(-z*.10,z*.25);x.lineTo(z*.10,z*.25);x.stroke();x.fillStyle="#E8C77A";x.fillRect(-z*.035,z*.08,z*.07,z*.10)}
+  /* Head, neck and ears */
   x.fillStyle=skin;x.fillRect(-z*.055,-z*.235,z*.11,z*.12);
-  /* Head and ears: same round, oversized chibi proportions */
-  x.fillStyle=skin;x.beginPath();x.ellipse(-z*.178,-z*.13,z*.055,z*.09,-.08,0,Math.PI*2);x.ellipse(z*.178,-z*.13,z*.055,z*.09,.08,0,Math.PI*2);x.fill();
-  x.beginPath();x.ellipse(0,-z*.205,z*.205,z*.245,0,0,Math.PI*2);x.fill();
-  /* Four distinct hair silhouettes; red keeps the first-reference spiky cut. */
+  x.beginPath();x.ellipse(-z*.178,-z*.13,z*.055,z*.09,0,0,Math.PI*2);x.ellipse(z*.178,-z*.13,z*.055,z*.09,0,0,Math.PI*2);x.ellipse(0,-z*.205,z*.205,z*.245,0,0,Math.PI*2);x.fill();
+  /* Hair silhouettes: spiky red, swept green, high-fade blue, side-part yellow */
   x.fillStyle=hair;x.beginPath();
-  if(c===0){
-    x.moveTo(-z*.195,-z*.19);x.lineTo(-z*.205,-z*.31);x.lineTo(-z*.16,-z*.265);x.lineTo(-z*.13,-z*.36);
-    x.lineTo(-z*.075,-z*.30);x.lineTo(-z*.015,-z*.385);x.lineTo(z*.015,-z*.315);x.lineTo(z*.095,-z*.365);
-    x.lineTo(z*.105,-z*.30);x.lineTo(z*.18,-z*.33);x.lineTo(z*.205,-z*.20);
-  }else if(c===1){
-    x.moveTo(-z*.20,-z*.18);x.quadraticCurveTo(-z*.25,-z*.37,-z*.08,-z*.34);
-    x.quadraticCurveTo(z*.02,-z*.43,z*.12,-z*.32);x.quadraticCurveTo(z*.25,-z*.34,z*.20,-z*.14);
-    x.quadraticCurveTo(z*.08,-z*.28,-z*.02,-z*.25);x.quadraticCurveTo(-z*.12,-z*.20,-z*.20,-z*.18);
-  }else if(c===2){
-    x.moveTo(-z*.20,-z*.18);x.lineTo(-z*.22,-z*.32);x.lineTo(-z*.15,-z*.30);x.lineTo(-z*.12,-z*.40);
-    x.lineTo(-z*.04,-z*.32);x.lineTo(z*.02,-z*.43);x.lineTo(z*.07,-z*.31);x.lineTo(z*.16,-z*.39);
-    x.lineTo(z*.19,-z*.27);x.lineTo(z*.21,-z*.17);x.quadraticCurveTo(0,-z*.30,-z*.20,-z*.18);
-  }else{
-    x.moveTo(-z*.20,-z*.18);x.quadraticCurveTo(-z*.22,-z*.36,-z*.06,-z*.34);
-    x.quadraticCurveTo(z*.12,-z*.39,z*.19,-z*.24);x.quadraticCurveTo(z*.10,-z*.28,0,-z*.27);
-    x.quadraticCurveTo(-z*.12,-z*.25,-z*.20,-z*.18);
-  }
+  if(c===0){x.moveTo(-z*.20,-z*.18);x.lineTo(-z*.21,-z*.31);x.lineTo(-z*.15,-z*.27);x.lineTo(-z*.12,-z*.37);x.lineTo(-z*.06,-z*.30);x.lineTo(0,-z*.39);x.lineTo(z*.06,-z*.30);x.lineTo(z*.13,-z*.36);x.lineTo(z*.15,-z*.28);x.lineTo(z*.21,-z*.32);x.lineTo(z*.20,-z*.16)}
+  else if(c===1){x.moveTo(-z*.20,-z*.17);x.quadraticCurveTo(-z*.27,-z*.40,-z*.08,-z*.34);x.quadraticCurveTo(z*.10,-z*.43,z*.20,-z*.22);x.quadraticCurveTo(z*.07,-z*.29,-z*.03,-z*.25);x.quadraticCurveTo(-z*.13,-z*.21,-z*.20,-z*.17)}
+  else if(c===2){x.moveTo(-z*.20,-z*.17);x.lineTo(-z*.20,-z*.30);x.lineTo(-z*.12,-z*.28);x.lineTo(-z*.07,-z*.42);x.lineTo(z*.01,-z*.31);x.lineTo(z*.10,-z*.39);x.lineTo(z*.16,-z*.28);x.lineTo(z*.21,-z*.31);x.lineTo(z*.20,-z*.16)}
+  else{x.moveTo(-z*.20,-z*.17);x.quadraticCurveTo(-z*.22,-z*.36,-z*.04,-z*.35);x.quadraticCurveTo(z*.12,-z*.42,z*.20,-z*.24);x.lineTo(z*.08,-z*.26);x.quadraticCurveTo(-z*.04,-z*.23,-z*.20,-z*.17)}
   x.closePath();x.fill();
-  if(c===1){x.strokeStyle="#3B8D63";x.lineWidth=z*.035;x.beginPath();x.moveTo(-z*.19,-z*.285);x.quadraticCurveTo(0,-z*.34,z*.19,-z*.27);x.stroke()}
-  if(c===2){x.fillStyle="#8EDBFF";x.strokeStyle="#26384B";x.lineWidth=z*.018;x.beginPath();x.roundRect(-z*.14,-z*.30,z*.28,z*.07,z*.025);x.fill();x.stroke();x.fillStyle="#172B43";x.fillRect(-z*.075,-z*.285,z*.05,z*.035);x.fillRect(z*.025,-z*.285,z*.05,z*.035)}
-  if(c===3){x.fillStyle=hair;x.beginPath();x.ellipse(z*.22,-z*.22,z*.09,z*.13,.3,0,Math.PI*2);x.fill();x.strokeStyle="#D7A83C";x.lineWidth=z*.025;x.beginPath();x.arc(z*.13,-z*.29,z*.045,0,Math.PI*2);x.stroke()}
-  /* Thick inward-slanting angry eyebrows */
-  x.strokeStyle="#241915";x.lineWidth=z*.035;x.lineCap="round";x.beginPath();
-  x.moveTo(-z*.145,-z*.225);x.lineTo(-z*.045,-z*.195);
-  x.moveTo(z*.145,-z*.225);x.lineTo(z*.045,-z*.195);x.stroke();
-  /* Large eyes, dark pupils and tiny highlights */
-  x.fillStyle="#FFF7EA";x.beginPath();x.ellipse(-z*.082,-z*.155,z*.064,z*.075,-.12,0,Math.PI*2);x.ellipse(z*.082,-z*.155,z*.064,z*.075,.12,0,Math.PI*2);x.fill();
-  x.fillStyle="#4A2B20";x.beginPath();x.ellipse(-z*.073,-z*.15,z*.043,z*.055,0,0,Math.PI*2);x.ellipse(z*.073,-z*.15,z*.043,z*.055,0,0,Math.PI*2);x.fill();
-  x.fillStyle="#111";x.beginPath();x.arc(-z*.07,-z*.15,z*.028,0,Math.PI*2);x.arc(z*.07,-z*.15,z*.028,0,Math.PI*2);x.fill();
-  x.fillStyle="#fff";x.beginPath();x.arc(-z*.085,-z*.17,z*.012,0,Math.PI*2);x.arc(z*.055,-z*.17,z*.012,0,Math.PI*2);x.fill();
-  /* Small nose and unmistakable grumpy frown */
-  x.fillStyle="#D98D6D";x.beginPath();x.ellipse(0,-z*.075,z*.043,z*.028,0,0,Math.PI*2);x.fill();
-  x.strokeStyle="#713E32";x.lineWidth=z*.012;x.beginPath();x.moveTo(-z*.075,-z*.005);x.quadraticCurveTo(0,-z*.075,z*.075,-z*.005);x.stroke();
-  /* Plain charcoal T-shirt torso */
-  x.fillStyle=shirt;x.beginPath();x.moveTo(-z*.16,-z*.015);
-  x.quadraticCurveTo(-z*.24,z*.015,-z*.245,z*.13);x.lineTo(-z*.22,z*.34);
-  x.quadraticCurveTo(0,z*.38,z*.22,z*.34);x.lineTo(z*.245,z*.13);
-  x.quadraticCurveTo(z*.24,z*.015,z*.16,-z*.015);
-  x.quadraticCurveTo(0,z*.025,-z*.16,-z*.015);x.closePath();x.fill();
-  /* Short sleeves */
-  x.fillStyle="#292725";x.beginPath();x.moveTo(-z*.16,0);x.lineTo(-z*.245,z*.055);x.lineTo(-z*.22,z*.17);x.lineTo(-z*.13,z*.15);x.closePath();x.fill();
-  x.beginPath();x.moveTo(z*.16,0);x.lineTo(z*.245,z*.055);x.lineTo(z*.22,z*.17);x.lineTo(z*.13,z*.15);x.closePath();x.fill();
-  /* Arms crossed over chest, matching the first reference pose */
-  x.strokeStyle=skin;x.lineWidth=z*.105;x.lineCap="round";x.beginPath();
-  x.moveTo(-z*.16,z*.095);x.quadraticCurveTo(-z*.12,z*.18,z*.045,z*.205);
-  x.moveTo(z*.16,z*.095);x.quadraticCurveTo(z*.12,z*.18,-z*.045,z*.205);x.stroke();
-  x.strokeStyle="#D99570";x.lineWidth=z*.012;x.beginPath();
-  x.moveTo(-z*.08,z*.165);x.quadraticCurveTo(0,z*.19,z*.08,z*.165);x.stroke();
-  /* Team weapons: same first-reference boy; only a small cartoon prop differs by team. */
+  if(c===1){x.strokeStyle="#54A879";x.lineWidth=z*.035;x.beginPath();x.moveTo(-z*.18,-z*.29);x.quadraticCurveTo(0,-z*.37,z*.18,-z*.25);x.stroke()}
+  if(c===2){x.fillStyle="#8EDBFF";x.strokeStyle="#26384B";x.lineWidth=z*.018;x.beginPath();x.roundRect(-z*.14,-z*.30,z*.28,z*.07,z*.025);x.fill();x.stroke()}
+  if(c===3){x.fillStyle=hair;x.beginPath();x.ellipse(z*.19,-z*.19,z*.09,z*.15,.25,0,Math.PI*2);x.fill();x.strokeStyle="#D7A83C";x.lineWidth=z*.025;x.beginPath();x.arc(z*.13,-z*.29,z*.045,0,Math.PI*2);x.stroke()}
+  /* Angry brows, expressive eyes, nose and determined mouth */
+  x.strokeStyle="#241915";x.lineWidth=z*.035;x.lineCap="round";x.beginPath();x.moveTo(-z*.145,-z*.225);x.lineTo(-z*.045,-z*.195);x.moveTo(z*.145,-z*.225);x.lineTo(z*.045,-z*.195);x.stroke();
+  x.fillStyle="#FFF7EA";x.beginPath();x.ellipse(-z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.ellipse(z*.082,-z*.155,z*.064,z*.075,0,0,Math.PI*2);x.fill();
+  x.fillStyle="#241915";x.beginPath();x.arc(-z*.07,-z*.15,z*.034,0,Math.PI*2);x.arc(z*.07,-z*.15,z*.034,0,Math.PI*2);x.fill();
+  x.fillStyle="#fff";x.beginPath();x.arc(-z*.08,-z*.17,z*.012,0,Math.PI*2);x.arc(z*.06,-z*.17,z*.012,0,Math.PI*2);x.fill();
+  x.strokeStyle="#713E32";x.lineWidth=z*.014;x.beginPath();x.moveTo(-z*.07,-z*.005);x.quadraticCurveTo(0,-z*.045,z*.07,-z*.005);x.stroke();
+  /* Arms: one hand grips the weapon, the other rests across the chest */
+  x.strokeStyle=skin;x.lineWidth=z*.075;x.lineCap="round";x.beginPath();
+  x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.10,z*.16,z*.10,z*.18);
+  x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.22,z*.13,z*.27,z*.16);x.stroke();
+  /* Weapon held in the right hand, unique to each team */
   x.save();x.lineCap="round";x.lineJoin="round";
   if(c===0){
-    /* Red: short wooden spear with a bright, blunt fantasy tip */
-    x.strokeStyle="#69452B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.205,z*.20);x.lineTo(z*.34,-z*.37);x.stroke();
-    x.fillStyle="#D9DDE2";x.strokeStyle="#8C929B";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.34,-z*.43);x.lineTo(z*.285,-z*.32);x.lineTo(z*.395,-z*.34);x.closePath();x.fill();x.stroke();
-    x.fillStyle="#B98542";x.beginPath();x.arc(z*.205,z*.20,z*.045,0,Math.PI*2);x.fill();
+    x.strokeStyle="#70472B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.27,z*.16);x.lineTo(z*.34,-z*.40);x.stroke();
+    x.fillStyle="#DCE2E8";x.strokeStyle="#8A929C";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.34,-z*.46);x.lineTo(z*.29,-z*.34);x.lineTo(z*.39,-z*.36);x.closePath();x.fill();x.stroke();
   }else if(c===1){
-    /* Green: short rounded fantasy sword */
-    x.strokeStyle="#6D472C";x.lineWidth=z*.045;x.beginPath();x.moveTo(z*.22,z*.17);x.lineTo(z*.31,z*.06);x.stroke();
-    x.strokeStyle="#D9E7EE";x.lineWidth=z*.055;x.beginPath();x.moveTo(z*.31,z*.06);x.lineTo(z*.39,-z*.30);x.stroke();
-    x.strokeStyle="#FFFFFF";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.32,z*.015);x.lineTo(z*.38,-z*.25);x.stroke();
-    x.strokeStyle="#C99A4B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.255,z*.105);x.lineTo(z*.36,z*.15);x.stroke();
-  }else if(c===3){
-    /* Yellow: detailed realistic-style traditional recurve bow and nocked arrow,
-       kept small and stylised to fit the unchanged chibi character. */
-    x.strokeStyle="#5B3923";x.lineWidth=z*.043;x.lineCap="round";x.beginPath();
-    x.moveTo(z*.29,-z*.31);x.quadraticCurveTo(z*.47,-z*.20,z*.465,-z*.055);
-    x.quadraticCurveTo(z*.47,z*.105,z*.29,z*.205);x.stroke();
-    x.strokeStyle="#A97843";x.lineWidth=z*.018;x.beginPath();
-    x.moveTo(z*.29,-z*.31);x.quadraticCurveTo(z*.405,-z*.19,z*.405,-z*.055);
-    x.quadraticCurveTo(z*.405,z*.10,z*.29,z*.205);x.stroke();
-    /* Bowstring */
-    x.strokeStyle="#E8DCC6";x.lineWidth=z*.009;x.beginPath();
-    x.moveTo(z*.29,-z*.31);x.lineTo(z*.29,z*.205);x.stroke();
-    /* Wrapped grip */
-    x.strokeStyle="#C49A62";x.lineWidth=z*.052;x.beginPath();
-    x.moveTo(z*.29,-z*.075);x.lineTo(z*.29,z*.015);x.stroke();
-    x.strokeStyle="#65452D";x.lineWidth=z*.009;x.beginPath();
-    for(var wi=0;wi<4;wi++){var wy=-z*.07+wi*z*.022;x.moveTo(z*.265,wy);x.lineTo(z*.315,wy+z*.012)}x.stroke();
-    /* Arrow shaft, nocked on the string, with metal point and feather fletching */
-    x.strokeStyle="#9B7043";x.lineWidth=z*.014;x.beginPath();
-    x.moveTo(z*.275,-z*.055);x.lineTo(z*.49,-z*.055);x.stroke();
-    x.fillStyle="#BFC7CE";x.strokeStyle="#737D87";x.lineWidth=z*.008;
-    x.beginPath();x.moveTo(z*.515,-z*.055);x.lineTo(z*.475,-z*.078);x.lineTo(z*.475,-z*.032);x.closePath();x.fill();x.stroke();
-    x.fillStyle="#F0E7D8";x.beginPath();
-    x.moveTo(z*.285,-z*.055);x.lineTo(z*.235,-z*.09);x.lineTo(z*.25,-z*.045);
-    x.lineTo(z*.235,-z*.02);x.closePath();x.fill();
-    x.strokeStyle="#D8C7A8";x.lineWidth=z*.008;x.beginPath();
-    x.moveTo(z*.275,-z*.055);x.lineTo(z*.29,-z*.055);x.stroke();
+    x.strokeStyle="#754A2B";x.lineWidth=z*.05;x.beginPath();x.moveTo(z*.27,z*.16);x.lineTo(z*.32,z*.04);x.stroke();
+    x.strokeStyle="#E1EDF2";x.lineWidth=z*.055;x.beginPath();x.moveTo(z*.32,z*.04);x.lineTo(z*.42,-z*.36);x.stroke();
+    x.strokeStyle="#C9A04D";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.25,z*.10);x.lineTo(z*.38,z*.14);x.stroke();
   }else if(c===2){
-    /* Blue: clearly fictional toy blaster, no realistic firearm details */
-    x.fillStyle="#344A63";x.strokeStyle="#172B43";x.lineWidth=z*.012;
-    x.beginPath();x.roundRect(z*.20,-z*.015,z*.22,z*.105,z*.025);x.fill();x.stroke();
-    x.fillStyle="#6EC5FF";x.fillRect(z*.34,-z*.045,z*.10,z*.045);
-    x.fillStyle="#2878E5";x.beginPath();x.moveTo(z*.25,z*.075);x.lineTo(z*.32,z*.075);x.lineTo(z*.30,z*.18);x.lineTo(z*.25,z*.18);x.closePath();x.fill();
-    x.fillStyle="#E9D36B";x.beginPath();x.arc(z*.405,z*.035,z*.018,0,Math.PI*2);x.fill();
+    x.fillStyle="#344A63";x.strokeStyle="#172B43";x.lineWidth=z*.012;x.beginPath();x.roundRect(z*.24,z*.075,z*.23,z*.10,z*.025);x.fill();x.stroke();
+    x.fillStyle="#6EC5FF";x.fillRect(z*.40,z*.06,z*.10,z*.05);x.fillStyle="#E9D36B";x.beginPath();x.arc(z*.43,z*.12,z*.018,0,Math.PI*2);x.fill();
+  }else{
+    x.strokeStyle="#70492D";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.30,-z*.35);x.quadraticCurveTo(z*.52,-z*.20,z*.46,-z*.04);x.quadraticCurveTo(z*.52,z*.13,z*.30,z*.23);x.stroke();
+    x.strokeStyle="#D7B078";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.30,-z*.35);x.lineTo(z*.30,z*.23);x.stroke();
+    x.strokeStyle="#E9DDC9";x.lineWidth=z*.009;x.beginPath();x.moveTo(z*.30,-z*.35);x.lineTo(z*.30,z*.23);x.stroke();
+    x.strokeStyle="#A87945";x.lineWidth=z*.014;x.beginPath();x.moveTo(z*.27,-z*.05);x.lineTo(z*.51,-z*.05);x.stroke();
+    x.fillStyle="#D7E0E7";x.beginPath();x.moveTo(z*.53,-z*.05);x.lineTo(z*.48,-z*.075);x.lineTo(z*.48,-z*.025);x.closePath();x.fill();
   }
   x.restore();
-  /* Team colour remains a subtle ground marker only */
-  if(active){x.shadowColor=COL[c];x.shadowBlur=z*.20;x.strokeStyle=COL[c];x.lineWidth=z*.025;x.beginPath();x.arc(0,z*.445,z*.29,0,Math.PI*2);x.stroke()}
+  if(active){x.shadowColor=COL[c];x.shadowBlur=z*.22;x.strokeStyle=COL[c];x.lineWidth=z*.025;x.beginPath();x.arc(0,z*.445,z*.30,0,Math.PI*2);x.stroke()}
   x.restore();
 }
 function rs(){var z=Math.max(80,Math.floor(Math.min(bw.clientWidth,bw.clientHeight))),d=window.devicePixelRatio||1;
