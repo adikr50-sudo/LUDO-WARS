@@ -85,6 +85,12 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   if(attackFX&&Date.now()<attackFX.until){var ap=attackFX,progress=(Date.now()-ap.started)/620,dir=ap.c===0?1:ap.c===1?-1:ap.c===2?1:-1;x.save();x.translate(ap.x*s+Math.sin(progress*Math.PI)*dir*s*.42,ap.y*s-Math.sin(progress*Math.PI)*s*.10);x.rotate((1-progress)*dir*.16);drawWarrior(x,0,0,s*.78,ap.c,true);x.restore()}
   if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
   requestAnimationFrame(draw)}
+function roundedRectPath(ctx,x,y,w,h,r){
+  r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
 function drawWarrior(x,cx0,cy0,z,c,active){
   /* Four individually designed chibi warriors; red preserves the original reference look. */
   var skin=["#E9AE83","#B97854","#C98762","#F0BE91"][c];
