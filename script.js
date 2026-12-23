@@ -24,9 +24,9 @@ function human(c){return MODE==="local"||c===0}
 function sl(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function next(){sixes=0;cur=act[(act.indexOf(cur)+1)%act.length];begin()}
 function ui(){$("ind").style.background=COL[cur];
-  msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):t(phase==="roll"&&human(cur)?"roll":"turn"));
+  msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):t(phase==="roll"&&human(cur)?"roll":"turn"));msg.setAttribute("aria-label",msg.textContent);msg.setAttribute("aria-live","polite");die.setAttribute("aria-label",phase==="roll"&&human(cur)?"Roll dice":"Dice unavailable");
   die.style.opacity=phase==="roll"&&human(cur)?1:.55;
-  if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.style.borderColor=COL[c];b.style.color=COL[c]})}
+  if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.setAttribute("aria-pressed",c===cur?"true":"false");b.setAttribute("aria-label",CN[L][c]+(c===cur?", current turn":"")+(b.disabled?", unavailable":""));b.style.borderColor=COL[c];b.style.color=COL[c]})}
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
 function opts(c,d){return LudoRules.legalMoves(tk[c],d)}
 function hits(c,np){return LudoRules.captureCandidates(tk,START,act,c,np,SAFE).length>0}
@@ -199,7 +199,7 @@ cv.addEventListener("pointerdown",function(ev){
   var r=cv.getBoundingClientRect(),u=(ev.clientX-r.left-4)/(r.width-8)*15,v=(ev.clientY-r.top-4)/(r.height-8)*15,m=opts(cur,dv),best=-1,bd=.7;
   m.forEach(function(i){var q=posOf(cur,tk[cur][i],i),d=Math.hypot(q[0]-u,q[1]-v);if(d<bd){bd=d;best=i}});
   if(best>=0)move(best)});
-die.addEventListener("pointerdown",function(){if(human(cur)&&!paused)roll()});
+die.setAttribute("role","button");die.setAttribute("tabindex","0");die.addEventListener("pointerdown",function(){if(human(cur)&&!paused)roll()});die.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&human(cur)&&!paused){ev.preventDefault();roll()}});
 if(dicebar){for(var pc=0;pc<4;pc++){var db=document.createElement("button");db.className="dice-player";db.dataset.player=pc;db.innerHTML="<span class='pip'>⚄</span><span>"+CN.en[pc]+"</span>";db.addEventListener("click",function(){if(+this.dataset.player===cur)roll()});dicebar.appendChild(db)}}
 
 /* ===== storage / sound / screens ===== */
