@@ -167,12 +167,12 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   var shirt=["#34312E","#246B48","#244D83","#9A6A20"][c];
   var pants=["#3A2922","#263A30","#202A3A","#59432C"][c];
   var shoe="#171615";
-  x.save();x.translate(cx0,cy0);if(walkPhase){x.rotate(walkPhase*.055);x.translate(0,-Math.abs(walkPhase)*z*.018)}
+  x.save();x.translate(cx0,cy0);var stride=walkPhase||0;if(stride){x.rotate(stride*.075);x.translate(0,-Math.abs(stride)*z*.025)}
   x.fillStyle="rgba(25,20,18,.20)";x.beginPath();x.ellipse(0,z*.47,z*.29,z*.07,0,0,Math.PI*2);x.fill();
   x.fillStyle=COL[c];x.beginPath();x.ellipse(0,z*.445,z*.27,z*.065,0,0,Math.PI*2);x.fill();
   /* Legs and boots */
   x.fillStyle=pants;x.beginPath();x.moveTo(-z*.16,z*.12);x.lineTo(z*.16,z*.12);x.lineTo(z*.17,z*.39);x.lineTo(z*.07,z*.43);x.lineTo(0,z*.40);x.lineTo(-z*.07,z*.43);x.lineTo(-z*.17,z*.39);x.closePath();x.fill();
-  x.fillStyle=shoe;x.beginPath();x.ellipse(-z*.12,z*.435,z*.11,z*.052,-.06,0,Math.PI*2);x.ellipse(z*.12,z*.435,z*.11,z*.052,.06,0,Math.PI*2);x.fill();
+  x.fillStyle=shoe;x.beginPath();x.ellipse(-z*.12,z*.435+Math.max(0,stride)*z*.045,z*.11,z*.052,-.06,0,Math.PI*2);x.ellipse(z*.12,z*.435+Math.max(0,-stride)*z*.045,z*.11,z*.052,.06,0,Math.PI*2);x.fill();
   /* Team-specific outfit shapes */
   x.fillStyle=shirt;x.beginPath();
   if(c===0){x.moveTo(-z*.16,-z*.02);x.lineTo(z*.16,-z*.02);x.lineTo(z*.23,z*.34);x.quadraticCurveTo(0,z*.39,-z*.23,z*.34);x.closePath()}
@@ -215,8 +215,8 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
   x.strokeStyle="#713E32";x.lineWidth=z*.014;x.beginPath();if(mood==="cry"||mood==="sad"){x.moveTo(-z*.075,z*.005);x.quadraticCurveTo(0,-z*.075,z*.075,z*.005)}else{x.moveTo(-z*.07,-z*.005);x.quadraticCurveTo(0,-z*.045,z*.07,-z*.005)}x.stroke();
   /* Arms: one hand grips the weapon, the other rests across the chest */
   x.strokeStyle=skin;x.lineWidth=z*.075;x.lineCap="round";x.beginPath();
-  x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.10,z*.16,z*.10,z*.18);
-  x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.22,z*.13,z*.27,z*.16);x.stroke();
+  x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.10-stride*z*.045,z*.16,z*.10-stride*z*.045,z*.18);
+  x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.22+stride*z*.045,z*.13,z*.27+stride*z*.045,z*.16);x.stroke();
   /* Weapon held in the right hand, unique to each team */
   x.save();x.lineCap="round";x.lineJoin="round";
   if(c===0){
