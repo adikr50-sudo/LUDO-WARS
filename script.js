@@ -49,7 +49,7 @@ async function move(i){
   var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;activeMove={op:op,state:moveState,player:c,token:i,start:moveStart};
   if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken)return}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken)return}}
   activeMove=null;var p=tk[c][i];
-  if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};tk[v.player][v.token]=-1;cap=true;sfx(c===0?"spear":c===1?"sword":c===2?"blaster":"arrow");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
+  if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};var attacker=posOf(c,p,i);attackFX={c:c,token:i,x:attacker[0],y:attacker[1],started:Date.now(),until:Date.now()+620};tk[v.player][v.token]=-1;cap=true;sfx(c===0?"spear":c===1?"sword":c===2?"blaster":"arrow");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
   if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
   if(tk[c].every(function(x){return x===56})){win(c);return}
@@ -78,10 +78,11 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   act.forEach(function(c){for(var i=0;i<4;i++){var p=tk[c][i],q=posOf(c,p,i),key=q[0]+","+q[1];g[key]=(g[key]||0)+1;list.push({c:c,i:i,q:q,key:key,m:c===cur&&mv.indexOf(i)>=0})}});
   var seen={},pulse=.42+.04*Math.sin(Date.now()/150);
   if(captureFX&&Date.now()<captureFX.until){var elapsed=Date.now()-captureFX.started,left=(captureFX.until-Date.now())/1750,progress=1-left,ang=progress*Math.PI*6,bounce=Math.sin(progress*Math.PI*5)*s*.16;x.save();x.translate(captureFX.x*s,captureFX.y*s-bounce);x.rotate(ang);x.globalAlpha=Math.min(1,left*2);x.scale(Math.max(.18,1-progress*.72),Math.max(.18,1-progress*.72));drawWarrior(x,0,0,s*.9,captureFX.c,false);x.restore()}
-  list.forEach(function(e){var n=g[e.key],k=seen[e.key]=(seen[e.key]||0)+1,px=e.q[0]+(n>1?(k-1-(n-1)/2)*.28:0),py=e.q[1],r=n>1?.27:.34;
+  list.forEach(function(e){if(attackFX&&Date.now()<attackFX.until&&e.c===attackFX.c&&e.i===attackFX.token)return;var n=g[e.key],k=seen[e.key]=(seen[e.key]||0)+1,px=e.q[0]+(n>1?(k-1-(n-1)/2)*.28:0),py=e.q[1],r=n>1?.27:.34;
     if(e.m){x.beginPath();x.arc(px*s,py*s,s*pulse,0,7);x.strokeStyle="#E7AD35";x.lineWidth=s*.12;x.stroke()}
     drawWarrior(x,px*s,py*s,s*.78,e.c,e.m);
   });
+  if(attackFX&&Date.now()<attackFX.until){var ap=attackFX,progress=(Date.now()-ap.started)/620,dir=ap.c===0?1:ap.c===1?-1:ap.c===2?1:-1;x.save();x.translate(ap.x*s+Math.sin(progress*Math.PI)*dir*s*.42,ap.y*s-Math.sin(progress*Math.PI)*s*.10);x.rotate((1-progress)*dir*.16);drawWarrior(x,0,0,s*.78,ap.c,true);x.restore()}
   if(Date.now()<knockoutUntil){var u=(knockoutUntil-Date.now())/1500;x.save();x.globalAlpha=Math.min(1,u*2);x.fillStyle="rgba(255,255,255,.94)";x.fillRect(cv.width*.10,cv.height*.36,cv.width*.80,cv.height*.25);x.fillStyle="#173F80";x.textAlign="center";x.font="bold "+(s*(.82+.16*Math.sin(Date.now()/65)))+"px sans-serif";x.fillText(knockoutText,cv.width/2,cv.height*.51);x.font="bold "+(s*.34)+"px sans-serif";x.fillText("OUCH! 😂 BOING!",cv.width/2,cv.height*.57);x.restore()}
   requestAnimationFrame(draw)}
 function drawWarrior(x,cx0,cy0,z,c,active){
@@ -89,7 +90,7 @@ function drawWarrior(x,cx0,cy0,z,c,active){
      angry chibi boy, short spiky dark hair, folded arms, plain charcoal T-shirt,
      dark brown trousers and black shoes. Team identity is shown by the base ring,
      never by changing the character's face, hair or clothes. */
-  var skin="#E9AE83",hair="#30211D",shirt="#34312E",pants="#3A2922",shoe="#171615";
+  var skin=c===2?"#C98762":c===3?"#F0BE91":"#E9AE83",hair=c===1?"#241B18":c===2?"#17191E":c===3?"#38251F":"#30211D",shirt="#34312E",pants="#3A2922",shoe="#171615";
   x.save();x.translate(cx0,cy0);
   /* Soft ground shadow and team-colour base */
   x.fillStyle="rgba(25,20,18,.18)";x.beginPath();x.ellipse(0,z*.47,z*.27,z*.065,0,0,Math.PI*2);x.fill();
@@ -109,13 +110,29 @@ function drawWarrior(x,cx0,cy0,z,c,active){
   /* Head and ears: same round, oversized chibi proportions */
   x.fillStyle=skin;x.beginPath();x.ellipse(-z*.178,-z*.13,z*.055,z*.09,-.08,0,Math.PI*2);x.ellipse(z*.178,-z*.13,z*.055,z*.09,.08,0,Math.PI*2);x.fill();
   x.beginPath();x.ellipse(0,-z*.205,z*.205,z*.245,0,0,Math.PI*2);x.fill();
-  /* Hair cap with short, messy spikes */
-  x.fillStyle=hair;x.beginPath();x.moveTo(-z*.195,-z*.19);
-  x.lineTo(-z*.205,-z*.31);x.lineTo(-z*.16,-z*.265);x.lineTo(-z*.13,-z*.36);
-  x.lineTo(-z*.075,-z*.30);x.lineTo(-z*.015,-z*.385);x.lineTo(z*.015,-z*.315);
-  x.lineTo(z*.095,-z*.365);x.lineTo(z*.105,-z*.30);x.lineTo(z*.18,-z*.33);
-  x.lineTo(z*.205,-z*.20);x.quadraticCurveTo(z*.12,-z*.31,0,-z*.285);
-  x.quadraticCurveTo(-z*.12,-z*.30,-z*.195,-z*.19);x.closePath();x.fill();
+  /* Four distinct hair silhouettes; red keeps the first-reference spiky cut. */
+  x.fillStyle=hair;x.beginPath();
+  if(c===0){
+    x.moveTo(-z*.195,-z*.19);x.lineTo(-z*.205,-z*.31);x.lineTo(-z*.16,-z*.265);x.lineTo(-z*.13,-z*.36);
+    x.lineTo(-z*.075,-z*.30);x.lineTo(-z*.015,-z*.385);x.lineTo(z*.015,-z*.315);x.lineTo(z*.095,-z*.365);
+    x.lineTo(z*.105,-z*.30);x.lineTo(z*.18,-z*.33);x.lineTo(z*.205,-z*.20);
+  }else if(c===1){
+    x.moveTo(-z*.20,-z*.18);x.quadraticCurveTo(-z*.25,-z*.37,-z*.08,-z*.34);
+    x.quadraticCurveTo(z*.02,-z*.43,z*.12,-z*.32);x.quadraticCurveTo(z*.25,-z*.34,z*.20,-z*.14);
+    x.quadraticCurveTo(z*.08,-z*.28,-z*.02,-z*.25);x.quadraticCurveTo(-z*.12,-z*.20,-z*.20,-z*.18);
+  }else if(c===2){
+    x.moveTo(-z*.20,-z*.18);x.lineTo(-z*.22,-z*.32);x.lineTo(-z*.15,-z*.30);x.lineTo(-z*.12,-z*.40);
+    x.lineTo(-z*.04,-z*.32);x.lineTo(z*.02,-z*.43);x.lineTo(z*.07,-z*.31);x.lineTo(z*.16,-z*.39);
+    x.lineTo(z*.19,-z*.27);x.lineTo(z*.21,-z*.17);x.quadraticCurveTo(0,-z*.30,-z*.20,-z*.18);
+  }else{
+    x.moveTo(-z*.20,-z*.18);x.quadraticCurveTo(-z*.22,-z*.36,-z*.06,-z*.34);
+    x.quadraticCurveTo(z*.12,-z*.39,z*.19,-z*.24);x.quadraticCurveTo(z*.10,-z*.28,0,-z*.27);
+    x.quadraticCurveTo(-z*.12,-z*.25,-z*.20,-z*.18);
+  }
+  x.closePath();x.fill();
+  if(c===1){x.strokeStyle="#3B8D63";x.lineWidth=z*.035;x.beginPath();x.moveTo(-z*.19,-z*.285);x.quadraticCurveTo(0,-z*.34,z*.19,-z*.27);x.stroke()}
+  if(c===2){x.fillStyle="#8EDBFF";x.strokeStyle="#26384B";x.lineWidth=z*.018;x.beginPath();x.roundRect(-z*.14,-z*.30,z*.28,z*.07,z*.025);x.fill();x.stroke();x.fillStyle="#172B43";x.fillRect(-z*.075,-z*.285,z*.05,z*.035);x.fillRect(z*.025,-z*.285,z*.05,z*.035)}
+  if(c===3){x.fillStyle=hair;x.beginPath();x.ellipse(z*.22,-z*.22,z*.09,z*.13,.3,0,Math.PI*2);x.fill();x.strokeStyle="#D7A83C";x.lineWidth=z*.025;x.beginPath();x.arc(z*.13,-z*.29,z*.045,0,Math.PI*2);x.stroke()}
   /* Thick inward-slanting angry eyebrows */
   x.strokeStyle="#241915";x.lineWidth=z*.035;x.lineCap="round";x.beginPath();
   x.moveTo(-z*.145,-z*.225);x.lineTo(-z*.045,-z*.195);
@@ -221,7 +238,7 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
   win:[[523,.15],[659,.15],[784,.15],[1047,.35]],lose:[[330,.2],[262,.2],[196,.4]]}[k]||[],t0=AC.currentTime,gap=k==="cap"?.1:.16;
   P.forEach(function(n,i){var o=AC.createOscillator(),g=AC.createGain(),s=t0+i*gap;o.type=n[2]||"triangle";o.frequency.value=n[0];
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
-var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=null;
+var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=null,attackFX=null;
 function begin(){phase="roll";dv=0;busy=false;setDie(0);svGame();ui();if(paused)return;if(!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},800)}}
 function newGame(){activeMove=null;opToken++;act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
