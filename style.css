@@ -78,3 +78,48 @@ header{border-color:#39c6b2}
 @media(min-width:480px){#home{border-left:1px solid rgba(57,198,178,.35);border-right:1px solid rgba(57,198,178,.35)}}
 
 #pm .bx button{min-height:46px}#pm .bx #resume{margin-top:14px}
+
+
+/* FULL-SCREEN ARENA REDESIGN — v39 */
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+#app{width:100%;max-width:none;height:100dvh;min-height:0;margin:0;padding:0;gap:0;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#243e5d 0%,#101827 72%);padding-bottom:env(safe-area-inset-bottom)}
+#app header{flex:none;min-height:48px;margin:0;padding:5px 10px;border:0;border-bottom:1px solid rgba(57,198,178,.65);border-radius:0;background:linear-gradient(90deg,#0a1423,#1b3049,#0a1423);box-shadow:0 3px 14px #07101d}
+#app header h1{font-size:clamp(17px,4.5vw,23px);letter-spacing:1.5px}
+#app #bw{flex:1 1 auto;min-height:0;width:100%;padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#app #bw canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:1;border:2px solid #39c6b2;border-radius:5px;box-shadow:0 0 0 2px rgba(230,163,74,.24),0 8px 26px rgba(0,0,0,.38)}
+#app #panel{flex:none;width:100%;margin:0;padding:7px 8px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(57,198,178,.65);border-radius:0;background:linear-gradient(180deg,#1b3049,#0b1525);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px 8px;box-shadow:0 -5px 18px rgba(0,0,0,.22)}
+#app #ind{width:15px;height:15px;grid-column:1;grid-row:1;align-self:center}
+#app #msg{grid-column:2;grid-row:1;text-align:right;font-size:12px;min-width:0}
+#app #dicebar{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0;width:100%}
+#app .dice-player{min-width:0;min-height:58px;padding:5px 2px;display:flex;flex-direction:column;gap:2px;justify-content:center;align-items:center;border:2px solid;border-radius:10px;background:linear-gradient(160deg,#fff,#dce5ee);box-shadow:0 3px 0 rgba(0,0,0,.32);font-size:clamp(9px,2.5vw,12px);font-weight:900;line-height:1.1;white-space:normal}
+#app .dice-player .pip{display:grid;place-items:center;width:30px;height:30px;border:2px solid currentColor;border-radius:7px;background:#fff;color:#17263d;font-size:24px;line-height:1;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+#app .dice-player.active{outline:2px solid #f4c56f;outline-offset:1px;transform:translateY(-2px);background:linear-gradient(160deg,#fff7df,#f3d59b)}
+#app .dice-player:disabled{opacity:.48;filter:saturate(.65)}
+#app #die{display:none!important}
+#app header button{min-height:34px;padding:4px 8px;font-size:12px}
+#home{width:100%;max-width:none;height:100dvh;margin:0;padding:clamp(14px,4vh,30px) clamp(16px,5vw,28px) calc(14px + env(safe-area-inset-bottom));justify-content:center;gap:8px;overflow-y:auto;border:0;background:radial-gradient(ellipse at 50% 18%,#29496c,#101827 72%)}
+#home h1{font-size:clamp(42px,12vw,76px);margin:5px 0 0}
+#home #heroes{width:min(100%,520px);max-height:22vh}
+#home .big{max-width:560px;align-self:center;min-height:48px}
+#home .row{width:min(100%,560px);align-self:center}
+#home #stats{width:min(100%,560px);align-self:center}
+@media(min-width:700px){
+ #app{padding-left:max(0px,calc((100vw - 980px)/2));padding-right:max(0px,calc((100vw - 980px)/2))}
+ #app #panel{padding-left:14px;padding-right:14px}
+ #app .dice-player{min-height:64px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #app{flex-direction:row;flex-wrap:wrap}
+ #app header{width:100%;height:38px;min-height:38px}
+ #app #bw{width:auto;flex:1 1 65%;height:calc(100% - 38px)}
+ #app #panel{width: min(31%,250px);height:calc(100% - 38px);align-content:center;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+ #app #ind,#app #msg{grid-row:1}
+ #app #dicebar{grid-template-columns:1fr 1fr;grid-column:1/-1}
+ #app .dice-player{min-height:62px}
+}
+@media(max-height:540px) and (orientation:portrait){
+ #app header{min-height:40px}
+ #app #panel{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom));gap:4px}
+ #app .dice-player{min-height:48px}
+ #app .dice-player .pip{width:24px;height:24px;font-size:19px}
+}
