@@ -91,7 +91,7 @@ function posOf(c,p,i){
   if(p<=55){var h=HC[c][p-51];return[h[1]+.5,h[0]+.5]}
   var d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
 function draw(){if(!gameOn){requestAnimationFrame(draw);return}
-  var s=cv.width/15,x=cx;x.setTransform(1,0,0,cv.height/cv.width,0,0);x.fillStyle="#F7F1E5";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#17364B";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
+  var s=cv.width/15,x=cx;x.setTransform(1,0,0,1,0,0);x.fillStyle="#F7F1E5";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#17364B";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
   YARD.forEach(function(o,k){var on=act.indexOf(k)>=0,px=o[0]*s,py=o[1]*s;x.globalAlpha=on?1:.24;
     var yard=x.createLinearGradient(px,py,px+6*s,py+6*s);yard.addColorStop(0,COL[k]);yard.addColorStop(1,"#FFFFFF");x.fillStyle=yard;x.fillRect(px,py,6*s,6*s);
     x.strokeStyle=COL[k];x.lineWidth=Math.max(2,s*.075);x.strokeRect(px+s*.12,py+s*.12,5.76*s,5.76*s);
@@ -273,10 +273,10 @@ function renderHeroPreview(){
   }
 }
 
-function rs(){var w=Math.max(160,window.innerWidth||document.documentElement.clientWidth),h=Math.max(160,window.innerHeight||document.documentElement.clientHeight),d=Math.min(2,window.devicePixelRatio||1);cv.style.width=w+"px";cv.style.height=h+"px";cv.width=Math.floor(w*d);cv.height=Math.floor(h*d)}
+function rs(){var w=Math.max(160,window.innerWidth||document.documentElement.clientWidth),h=Math.max(160,window.innerHeight||document.documentElement.clientHeight),d=Math.min(2,window.devicePixelRatio||1),land=w>h,usable=land?Math.min(h-90,w-220):Math.min(w-24,h-330),size=Math.max(160,Math.floor(usable));cv.style.width=size+"px";cv.style.height=size+"px";cv.width=Math.floor(size*d);cv.height=Math.floor(size*d)}
 cv.addEventListener("pointerdown",function(ev){
   if(phase!=="move"||!human(cur)||busy||paused)return;
-  var r=cv.getBoundingClientRect(),u=(ev.clientX-r.left-4)/(r.width-8)*15,v=(ev.clientY-r.top-4)/(r.height-8)*15,m=opts(cur,dv),best=-1,bd=.7;
+  var r=cv.getBoundingClientRect(),u=(ev.clientX-r.left)/r.width*15,v=(ev.clientY-r.top)/r.height*15,m=opts(cur,dv),best=-1,bd=.7;
   m.forEach(function(i){var q=posOf(cur,tk[cur][i],i),d=Math.hypot(q[0]-u,q[1]-v);if(d<bd){bd=d;best=i}});
   if(best>=0)move(best)});
 die.setAttribute("role","button");die.setAttribute("tabindex","0");die.addEventListener("pointerdown",function(){if(human(cur)&&!paused)roll()});die.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&human(cur)&&!paused){ev.preventDefault();roll()}});
