@@ -29,7 +29,7 @@
 <div id="app" class="hide">
   <header><h1>LUDO WARS</h1><button id="mb"></button><button id="nb" data-i="home"></button></header>
   <div id="bw"><canvas id="cv"></canvas></div>
-  <div id="panel"><div id="ind"></div><div id="msg"></div><div id="die" title="Roll"></div></div>
+  <div id="panel"><div id="ind"></div><div id="msg"></div><div id="dicebar" aria-label="Player dice controls"></div><div id="die" title="Roll" class="hide"></div></div>
 </div>
 <div id="modal" class="ov"><div class="bx">
   <h2 id="mt"></h2>
@@ -44,18 +44,6 @@
   <button id="sx" class="p big" data-i="close"></button>
 </div></div>
 <script src="script.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js")
-      .then(function () {
-        console.log("LUDO WARS Service Worker Registered");
-      })
-      .catch(function (error) {
-        console.error("Service Worker Error:", error);
-      });
-  });
-}
-</script>
+
 </body>
 </html>
