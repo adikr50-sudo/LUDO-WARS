@@ -50,3 +50,19 @@ test("a player cannot capture their own token", () => {
   const tokens = [[0, 0, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
   assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 0, []), []);
 });
+
+
+test("finished and malformed token positions are never legal moves", () => {
+  assert.deepEqual(Rules.legalMoves([56, 57, -2, 1.5], 6), []);
+});
+
+test("tokens at home and in the finish lane cannot be captured", () => {
+  const tokens = [[0, -1, -1, -1], [-1, 51, 56, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 0, []), []);
+});
+
+test("capture rejects malformed progress and player input", () => {
+  const tokens = [[0], [0], [], []];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 51, []), []);
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 9, 0, []), []);
+});
