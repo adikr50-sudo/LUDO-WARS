@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch local Three.js module
+        run: |
+          mkdir -p assets
+          curl -L --fail --retry 3 https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js -o assets/three.module.js
       - uses: actions/setup-node@v4
         with:
           node-version: 22
