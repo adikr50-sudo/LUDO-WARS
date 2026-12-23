@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LUDO WARS</title>
-<meta name="theme-color" content="#173F80">
+<meta name="theme-color" content="#101827">
 <meta name="description" content="LUDO WARS: a colorful human-warrior Ludo game for 2 or 4 players, with Hindi and English.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -12,7 +12,9 @@
 </head>
 <body>
 <div id="home">
+  <div class="brand-mark" aria-hidden="true">⚔</div>
   <h1>LUDO WARS</h1>
+  <div class="brand-sub">WARRIOR EDITION</div>
   <div class="quad"><i style="background:#E53935"></i><i style="background:#27AE60"></i><i style="background:#2878E5"></i><i style="background:#F5C542"></i></div>
   <canvas id="heroes" width="480" height="142" aria-label="Four unique Ludo warriors"></canvas>
   <div id="tag" data-i="tag"></div>
@@ -28,7 +30,7 @@
   <div id="stats"></div>
 </div>
 <div id="app" class="hide">
-  <header><h1>LUDO WARS</h1><button id="pb" data-i="pause"></button><button id="mb"></button><button id="nb" data-i="home"></button></header>
+  <header><span class="header-mark" aria-hidden="true">⚔</span><h1>LUDO WARS</h1><button id="pb" data-i="pause"></button><button id="mb"></button><button id="nb" data-i="home"></button></header>
   <div id="bw"><canvas id="cv" role="img" aria-label="Ludo game board with four player paths"></canvas></div>
   <div id="panel"><div id="ind"></div><div id="msg" role="status" aria-live="polite"></div><div id="dicebar" role="group" aria-label="Player dice controls"></div><div id="die" title="Roll" class="hide" role="button" tabindex="0" aria-label="Roll dice"></div></div>
 </div>
