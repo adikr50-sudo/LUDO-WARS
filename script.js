@@ -273,7 +273,7 @@ function renderHeroPreview(){
   }
 }
 
-function rs(){var w=Math.max(160,window.innerWidth||document.documentElement.clientWidth),h=Math.max(160,window.innerHeight||document.documentElement.clientHeight),d=Math.min(2,window.devicePixelRatio||1),land=w>h,usable=land?Math.min(h-130,w-260):Math.min(w-112,h-390),size=Math.max(160,Math.floor(usable));cv.style.width=size+"px";cv.style.height=size+"px";cv.width=Math.floor(size*d);cv.height=Math.floor(size*d)}
+function rs(){var w=Math.max(160,window.innerWidth||document.documentElement.clientWidth),h=Math.max(160,window.innerHeight||document.documentElement.clientHeight),d=Math.min(2,window.devicePixelRatio||1),size=Math.max(160,Math.floor(Math.min(w,h)*.72));cv.style.setProperty("--board-size",size+"px");cv.style.width=size+"px";cv.style.height=size+"px";cv.width=Math.floor(size*d);cv.height=Math.floor(size*d)}
 cv.addEventListener("pointerdown",function(ev){
   if(phase!=="move"||!human(cur)||busy||paused)return;
   var r=cv.getBoundingClientRect(),u=(ev.clientX-r.left)/r.width*15,v=(ev.clientY-r.top)/r.height*15,m=opts(cur,dv),best=-1,bd=.7;
