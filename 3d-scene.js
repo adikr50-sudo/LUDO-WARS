@@ -36,12 +36,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   const fx = new THREE.Group(); root.add(fx);
   const COLORS = [0xd91532,0x079447,0x145bd7,0xf0a000];
   const DARK = [0x741126,0x075b31,0x123f91,0x94600a];
-  const START=[0,13,26,39], SAFE=[0,8,13,21,26,34,39,47];
+  const START=[0,13,39,26], SAFE=[0,8,13,21,26,34,39,47];
   const T=[];
   function seg(r,c,dr,dc,n){for(let i=0;i<n;i++)T.push([r+dr*i,c+dc*i]);}
   seg(6,1,0,1,5);seg(5,6,-1,0,6);seg(0,7,0,1,2);seg(1,8,1,0,5);seg(6,9,0,1,6);seg(7,14,1,0,2);
   seg(8,13,0,-1,5);seg(9,8,1,0,6);seg(14,7,0,-1,2);seg(13,6,-1,0,5);seg(8,5,0,-1,6);seg(7,0,-1,0,2);
-  const HC=[[],[],[],[]];for(let i=0;i<5;i++){HC[0].push([7,1+i]);HC[1].push([1+i,7]);HC[2].push([7,13-i]);HC[3].push([13-i,7]);}
+  const HC=[[],[],[],[]];for(let i=0;i<5;i++){HC[0].push([7,1+i]);HC[1].push([1+i,7]);HC[2].push([13-i,7]);HC[3].push([7,13-i]);}
   const YARD=[[0,0],[0,9],[9,0],[9,9]];
   const mat=(color,roughness=.62,metalness=.04)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
   const box=(w,h,d,m,x,y,z,parent=board)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
@@ -85,7 +85,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   crest.position.set(0,.53,0);crest.rotation.y=Math.PI/6;board.add(crest);
   const star=new THREE.Mesh(new THREE.OctahedronGeometry(.48,0),gold);star.position.set(0,.92,0);star.scale.y=1.35;board.add(star);
   // Directional colored wedges across the home stretch.
-  const wedges=[[-1,0,0xd91532],[0,-1,0x079447],[1,0,0x145bd7],[0,1,0xf0a000]];
+  const wedges=[[-1,0,0xd91532],[0,-1,0x079447],[0,1,0x145bd7],[1,0,0xf0a000]];
   wedges.forEach(([dx,dz,col])=>{
     const geo=new THREE.BufferGeometry();
     const v=new Float32Array([dx*1.5,.28,dz*1.5,dx*4.4,.28,dz*4.4,0,.28,0]);
@@ -188,7 +188,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     if(p<0){const o=YARD[c];return [o[1]+(i%2?4:2)-7.5,o[0]+(i>1?4:2)-7.5];}
     if(p<=50){const q=T[(START[c]+p)%52];return [q[1]-7,q[0]-7];}
     if(p<=55){const q=HC[c][p-51];return [q[1]-7,q[0]-7];}
-    const d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return [d[1]?d[1]*.85+f:0,d[0]?d[0]*.85+f:0];
+    const d=[[-1,0],[0,-1],[0,1],[1,0]][c],f=(i-1.5)*.2;return [d[1]?d[1]*.85+f:0,d[0]?d[0]*.85+f:0];
   }
   function sync(){
     const st=window.LW3D.getState();if(!st)return;
