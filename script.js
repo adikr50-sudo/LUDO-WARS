@@ -58,7 +58,7 @@ async function move(i){
     }
   }
   activeMove=null;var p=tk[c][i];
-  if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};var attacker=posOf(c,p,i);attackFX={c:c,token:i,x:attacker[0],y:attacker[1],started:Date.now(),until:Date.now()+620};tk[v.player][v.token]=-1;cap=true;sfx(c===0?"spear":c===1?"sword":c===2?"blaster":"arrow");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
+  if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};impactFX={x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+760,color:COL[c]};var attacker=posOf(c,p,i);attackFX={c:c,token:i,x:attacker[0],y:attacker[1],started:Date.now(),until:Date.now()+620};tk[v.player][v.token]=-1;cap=true;sfx(c===0?"spear":c===1?"sword":c===2?"blaster":"arrow");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
   if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
   if(tk[c].every(function(x){return x===56})){win(c);return}
@@ -94,6 +94,7 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   }});
   var seen={},pulse=.42+.04*Math.sin(Date.now()/150);
   if(captureFX&&Date.now()<captureFX.until){var elapsed=Date.now()-captureFX.started,left=(captureFX.until-Date.now())/1750,progress=1-left,ang=progress*Math.PI*6,bounce=Math.sin(progress*Math.PI*5)*s*.16;x.save();x.translate(captureFX.x*s,captureFX.y*s-bounce);x.rotate(ang);x.globalAlpha=Math.min(1,left*2);x.scale(Math.max(.18,1-progress*.72),Math.max(.18,1-progress*.72));drawWarrior(x,0,0,s*.9,captureFX.c,false);x.restore()}
+  if(impactFX&&Date.now()<impactFX.until){var ip=impactFX,age=(Date.now()-ip.started)/760,fade=1-age,rad=s*(.18+age*.92);x.save();x.translate(ip.x*s,ip.y*s);x.globalAlpha=fade;x.strokeStyle=ip.color;x.lineWidth=s*(.10*(1-age)+.025);x.beginPath();x.arc(0,0,rad,0,Math.PI*2);x.stroke();x.strokeStyle="#F4B942";x.lineWidth=s*.045;x.beginPath();x.arc(0,0,rad*.62,0,Math.PI*2);x.stroke();for(var z=0;z<10;z++){var ang=z*Math.PI/5+age*.7,dist=rad*(.72+(z%3)*.12),len=s*(.12*(1-age)+.025);x.beginPath();x.moveTo(Math.cos(ang)*dist,Math.sin(ang)*dist);x.lineTo(Math.cos(ang)*(dist+len),Math.sin(ang)*(dist+len));x.stroke()}x.fillStyle="#F4B942";x.beginPath();x.arc(0,0,s*(.10*(1-age)+.015),0,Math.PI*2);x.fill();x.restore()}
   list.forEach(function(e){if(attackFX&&Date.now()<attackFX.until&&e.c===attackFX.c&&e.i===attackFX.token)return;var n=g[e.key],k=seen[e.key]=(seen[e.key]||0)+1,px=e.q[0]+(n>1?(k-1-(n-1)/2)*.28:0),py=e.q[1],r=n>1?.27:.34;
     if(e.m){x.beginPath();x.arc(px*s,py*s,s*pulse,0,7);x.strokeStyle="#E7AD35";x.lineWidth=s*.12;x.stroke()}
     var idleBob=Math.sin(Date.now()/330+e.c*1.7+e.i*.9)*s*.018;drawWarrior(x,px*s,py*s+idleBob,s*.78,e.c,e.m);
@@ -214,7 +215,7 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
   win:[[523,.15],[659,.15],[784,.15],[1047,.35]],lose:[[330,.2],[262,.2],[196,.4]]}[k]||[],t0=AC.currentTime,gap=k==="cap"?.1:.16;
   P.forEach(function(n,i){var o=AC.createOscillator(),g=AC.createGain(),s=t0+i*gap;o.type=n[2]||"triangle";o.frequency.value=n[0];
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
-var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=null,attackFX=null;
+var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=null,attackFX=null,impactFX=null;
 function begin(){phase="roll";dv=0;busy=false;setDie(0);svGame();ui();if(paused)return;if(!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},800)}}
 function newGame(){activeMove=null;opToken++;act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
