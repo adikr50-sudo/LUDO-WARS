@@ -90,3 +90,29 @@ test("capture safely ignores non-player entries", () => {
   const tokens = [[0, -1, -1, -1], [39, -1, -1, -1], [], []];
   assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1, 99, "2", null], 0, 0, []), [{ player: 1, token: 0 }]);
 });
+
+
+test("two-player mode uses opposite teams and four-player mode uses all teams", () => {
+  assert.deepEqual(Rules.activePlayers(2), [0, 2]);
+  assert.deepEqual(Rules.activePlayers(4), [0, 1, 2, 3]);
+  assert.deepEqual(Rules.activePlayers(3), []);
+});
+
+test("a player wins only after all four tokens reach the finish", () => {
+  assert.equal(Rules.hasWon([56, 56, 56, 56]), true);
+  assert.equal(Rules.hasWon([56, 56, 55, 56]), false);
+  assert.equal(Rules.hasWon([56, 56, 56]), false);
+});
+
+test("three consecutive sixes trigger a lost turn", () => {
+  assert.equal(Rules.shouldLoseTurnForThreeSixes(2), false);
+  assert.equal(Rules.shouldLoseTurnForThreeSixes(3), true);
+  assert.equal(Rules.shouldLoseTurnForThreeSixes(0), false);
+});
+
+test("six, capture, or finishing grants another turn", () => {
+  assert.equal(Rules.shouldRetainTurn(6, false, false), true);
+  assert.equal(Rules.shouldRetainTurn(3, true, false), true);
+  assert.equal(Rules.shouldRetainTurn(2, false, true), true);
+  assert.equal(Rules.shouldRetainTurn(4, false, false), false);
+});
