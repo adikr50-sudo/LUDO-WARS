@@ -31,3 +31,22 @@ test("invalid dice values produce no legal moves", () => {
   assert.deepEqual(Rules.legalMoves([-1, 0], 0), []);
   assert.deepEqual(Rules.legalMoves([-1, 0], 7), []);
 });
+
+test("capture candidates include opponents on the same unsafe square", () => {
+  const tokens = [[0, -1, -1, -1], [39, -1, -1, -1], [26, -1, -1, -1], [-1, -1, -1, -1]];
+  const starts = [0, 13, 26, 39];
+  assert.deepEqual(
+    Rules.captureCandidates(tokens, starts, [0, 1, 2, 3], 0, 0, [8, 13, 21]),
+    [{ player: 1, token: 0 }, { player: 2, token: 0 }]
+  );
+});
+
+test("safe squares prevent capture", () => {
+  const tokens = [[0, -1, -1, -1], [39, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 0, [0]), []);
+});
+
+test("a player cannot capture their own token", () => {
+  const tokens = [[0, 0, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 0, []), []);
+});
