@@ -9,7 +9,9 @@ A mobile-first, human-warrior themed Ludo game for 2 or 4 players. Built with HT
 - Separate dice controls for each player; only the active player can roll
 - Pause and resume during a match without losing the current dice/turn phase; interrupted token animations roll back safely
 - Capture tumble animation with separate synthesized impact, comic-laugh and return-home sound cues; mute setting included
-- Shared movement-rules module with automated tests for home exit, exact finish, safe cells, track wraparound, captures, 2/4-player team selection, victory, three-sixes penalty and extra turns
+- Shared movement-rules module with automated tests for home exit, exact finish, safe cells, track wraparound, captures, 2/4-player team selection, victory, three-sixes penalty, extra turns, save recovery and opponent threat analysis
+- Hindi/English How to Play guide, background auto-pause and keyboard/Android Back navigation
+- Computer opponent prioritizes wins and captures while avoiding squares threatened by nearby opponents
 - Progress saved locally; Continue game restores the current turn and pending dice roll, settings and stats
 - Android WebView wrapper with a custom LUDO WARS launcher icon, corrected Android Back navigation and automated debug-APK build workflow
 - Offline support after the first successful load; installable from a supported browser
