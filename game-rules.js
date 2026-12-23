@@ -51,12 +51,29 @@
   }
   function shouldLoseTurnForThreeSixes(sixes) { return Number.isInteger(sixes) && sixes >= 3; }
   function shouldRetainTurn(dice, captured, finished) { return dice === 6 || captured === true || finished === true; }
+  function isValidSnapshot(g) {
+    if (!g || typeof g !== "object" || (g.N !== 2 && g.N !== 4) ||
+        (g.MODE !== "ai" && g.MODE !== "local") || !Array.isArray(g.act) ||
+        !Array.isArray(g.tk) || g.tk.length !== 4 ||
+        !Array.isArray(g.act) || g.act.length !== g.N ||
+        !g.act.every(function (p, i) { return p === activePlayers(g.N)[i]; }) ||
+        !g.act.includes(g.cur) || !Number.isInteger(g.sixes) || g.sixes < 0 || g.sixes > 2 ||
+        (g.phase !== "roll" && g.phase !== "move") || !Number.isInteger(g.dv) || g.dv < 0 || g.dv > 6) return false;
+    if (!g.tk.every(function (row) {
+      return Array.isArray(row) && row.length === 4 &&
+        row.every(function (p) { return Number.isInteger(p) && p >= -1 && p <= 56; }) &&
+        !hasWon(row);
+    })) return false;
+    if (g.phase === "roll") return g.dv === 0;
+    return g.dv >= 1 && g.dv <= 6 && legalMoves(g.tk[g.cur], g.dv).length > 0;
+  }
   var api = {
     legalMoves: legalMoves,
     activePlayers: activePlayers,
     hasWon: hasWon,
     shouldLoseTurnForThreeSixes: shouldLoseTurnForThreeSixes,
     shouldRetainTurn: shouldRetainTurn,
+    isValidSnapshot: isValidSnapshot,
     landingSquare: landingSquare,
     isSafeSquare: isSafeSquare,
     captureCandidates: captureCandidates
