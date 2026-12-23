@@ -1,6 +1,6 @@
 "use strict";
-var S={en:{home:"Home",pause:"Pause",paused:"Game paused",resume:"Resume",tag:"Classic Ludo, premium style",players:"Players",opp:"Mode",ai:"vs Computer",local:"Pass & Play",play:"Play",cont:"Continue game",settings:"Settings",close:"Close",sound:"Sound",on:"On",off:"Off",reset:"Reset progress",lang:"Language",install:"Install app",played:"Played",wonl:"Won",lostl:"Lost",turn:"{n}: your turn",pick:"{n}: tap a glowing token",roll:"{n}: roll the dice",nomove:"No move possible",cap:"Captured! Roll again",won:"{n} wins!",six:"Three 6s in a row, turn lost",youwin:"You win!",lose:"You lose! {n} wins",again:"Play Again"},
-hi:{home:"होम",pause:"रोकें",paused:"गेम रुका हुआ है",resume:"जारी रखें",tag:"क्लासिक लूडो, प्रीमियम अंदाज़",players:"खिलाड़ी",opp:"मोड",ai:"कंप्यूटर के साथ",local:"बारी-बारी (एक फ़ोन)",play:"खेलें",cont:"गेम जारी रखें",settings:"सेटिंग्स",close:"बंद करें",sound:"आवाज़",on:"चालू",off:"बंद",reset:"प्रोग्रेस रीसेट",lang:"भाषा",install:"ऐप इंस्टॉल करें",played:"खेले",wonl:"जीते",lostl:"हारे",turn:"{n}: आपकी बारी",pick:"{n}: चमकती गोटी चुनें",roll:"{n}: पासा फेंकें",nomove:"कोई चाल संभव नहीं",cap:"गोटी कटी! फिर फेंकें",won:"{n} जीता!",six:"लगातार तीन 6, बारी गई",youwin:"आप जीते!",lose:"आप हारे! {n} जीता",again:"फिर खेलें"}};
+var S={en:{home:"Home",help:"How to Play",rule1:"Roll a 6 to bring a token out of your base.",rule2:"Move clockwise by the number shown on the dice.",rule3:"Land on an opponent on an unsafe square to send that token home.",rule4:"Star squares are safe; tokens there cannot be captured.",rule5:"You need an exact roll to reach the centre. First player to finish all four tokens wins.",rule6:"A 6, a capture, or finishing a token gives another turn. Three consecutive sixes lose your turn.",aiTurn:"{n}: computer turn",pause:"Pause",paused:"Game paused",resume:"Resume",tag:"Classic Ludo, premium style",players:"Players",opp:"Mode",ai:"vs Computer",local:"Pass & Play",play:"Play",cont:"Continue game",settings:"Settings",close:"Close",sound:"Sound",on:"On",off:"Off",reset:"Reset progress",lang:"Language",install:"Install app",played:"Played",wonl:"Won",lostl:"Lost",turn:"{n}: your turn",pick:"{n}: tap a glowing token",roll:"{n}: roll the dice",nomove:"No move possible",cap:"Captured! Roll again",won:"{n} wins!",six:"Three 6s in a row, turn lost",youwin:"You win!",lose:"You lose! {n} wins",again:"Play Again"},
+hi:{home:"होम",help:"कैसे खेलें",rule1:"गोटी को घर से निकालने के लिए 6 लाएँ।",rule2:"पासे पर आए अंक के अनुसार घड़ी की दिशा में चलें।",rule3:"सुरक्षित खाने के अलावा विरोधी की गोटी पर पहुँचने से उसकी गोटी घर लौटती है।",rule4:"★ वाले खाने सुरक्षित हैं; वहाँ गोटी नहीं कटती।",rule5:"बीच तक पहुँचने के लिए सही अंक चाहिए। चारों गोटियाँ पहुँचाने वाला पहले खिलाड़ी जीतता है।",rule6:"6 आने, विरोधी की गोटी काटने या गोटी पूरी करने पर एक और बारी मिलती है। लगातार तीन 6 आने पर बारी चली जाती है।",aiTurn:"{n}: कंप्यूटर की बारी",pause:"रोकें",paused:"गेम रुका हुआ है",resume:"जारी रखें",tag:"क्लासिक लूडो, प्रीमियम अंदाज़",players:"खिलाड़ी",opp:"मोड",ai:"कंप्यूटर के साथ",local:"बारी-बारी (एक फ़ोन)",play:"खेलें",cont:"गेम जारी रखें",settings:"सेटिंग्स",close:"बंद करें",sound:"आवाज़",on:"चालू",off:"बंद",reset:"प्रोग्रेस रीसेट",lang:"भाषा",install:"ऐप इंस्टॉल करें",played:"खेले",wonl:"जीते",lostl:"हारे",turn:"{n}: आपकी बारी",pick:"{n}: चमकती गोटी चुनें",roll:"{n}: पासा फेंकें",nomove:"कोई चाल संभव नहीं",cap:"गोटी कटी! फिर फेंकें",won:"{n} जीता!",six:"लगातार तीन 6, बारी गई",youwin:"आप जीते!",lose:"आप हारे! {n} जीता",again:"फिर खेलें"}};
 var L="en";try{L=localStorage.getItem("lw")||"en"}catch(e){}
 var CN={en:["Red","Green","Blue","Yellow"],hi:["लाल","हरा","नीला","पीला"]};
 var COL=["#E53935","#27AE60","#2878E5","#F5C542"];
@@ -24,7 +24,7 @@ function human(c){return MODE==="local"||c===0}
 function sl(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function next(){sixes=0;cur=act[(act.indexOf(cur)+1)%act.length];begin()}
 function ui(){$("ind").style.background=COL[cur];
-  msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):t(phase==="roll"&&human(cur)?"roll":"turn"));msg.setAttribute("aria-label",msg.textContent);msg.setAttribute("aria-live","polite");die.setAttribute("aria-label",phase==="roll"&&human(cur)?"Roll dice":"Dice unavailable");
+  msg.textContent=note||(phase==="move"&&human(cur)?t("pick"):phase==="roll"&&human(cur)?t("roll"):!human(cur)?t("aiTurn"):"");msg.setAttribute("aria-label",msg.textContent);msg.setAttribute("aria-live","polite");die.setAttribute("aria-label",phase==="roll"&&human(cur)?"Roll dice":"Dice unavailable");
   die.style.opacity=phase==="roll"&&human(cur)?1:.55;
   if(dicebar)dicebar.querySelectorAll("button").forEach(function(b){var c=+b.dataset.player;b.hidden=act.indexOf(c)<0;b.disabled=!(c===cur&&phase==="roll"&&human(cur)&&!busy&&!paused);b.classList.toggle("active",c===cur);b.setAttribute("aria-pressed",c===cur?"true":"false");b.setAttribute("aria-label",CN[L][c]+(c===cur?", current turn":"")+(b.disabled?", unavailable":""));b.style.borderColor=COL[c];b.style.color=COL[c]})}
 function flash(s){note=s;ui();setTimeout(function(){note="";ui()},1400)}
@@ -259,6 +259,7 @@ $("pb").onclick=pauseGame;$("resume").onclick=resumeGame;$("phome").onclick=show
 document.addEventListener("keydown",function(ev){
   if(ev.key!=="Escape"&&ev.key!=="Backspace")return;
   if($("sm").classList.contains("on")){$("sx").click();ev.preventDefault();return}
+  if($("help").classList.contains("on")){$("helpclose").click();ev.preventDefault();return}
   if($("modal").classList.contains("on")){$("hm").click();ev.preventDefault();return}
   if($("pm").classList.contains("on")){$("phome").click();ev.preventDefault();return}
   if(gameOn&&phase!=="over"){pauseGame();ev.preventDefault()}
@@ -269,6 +270,7 @@ document.addEventListener("visibilitychange",function(){
 
 $("hm").onclick=showHome;$("nb").onclick=showHome;
 $("sb").onclick=function(){$("sm").classList.add("on")};$("sx").onclick=function(){$("sm").classList.remove("on")};
+$("helpbtn").onclick=function(){$("help").classList.add("on")};$("helpclose").onclick=function(){$("help").classList.remove("on")};
 $("lb").onclick=function(){L=L==="en"?"hi":"en";try{localStorage.setItem("lw",L)}catch(e){}lang()};
 function tgl(){ST.sound=!ST.sound;svSt();lang();if(ST.sound)sfx("click")}
 $("snd").onclick=tgl;$("mb").onclick=tgl;
