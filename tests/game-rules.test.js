@@ -136,3 +136,16 @@ test("saved games reject corrupt token rows and already-won finished states", ()
   assert.equal(Rules.isValidSnapshot({...base, tk: [[-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]]}), false);
   assert.equal(Rules.isValidSnapshot({...base, phase: "anim"}), false);
 });
+
+
+test("AI threat analysis detects an opponent one to six steps away", () => {
+  const tokens = [[10,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 1, 0, []), true);
+  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 1, 7, []), false);
+});
+
+test("AI threat analysis respects safe squares and base exits", () => {
+  const tokens = [[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];
+  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 0, 0, []), true);
+  assert.equal(Rules.isThreatened(tokens, [0,13,26,39], [0,1,2,3], 0, 0, [0]), false);
+});
