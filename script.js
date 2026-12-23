@@ -39,7 +39,7 @@ async function roll(){
   if(op!==opToken)return;
   dv=1+Math.floor(Math.random()*6);setDie(dv);
   if(dv===6)sixes++;else sixes=0;
-  if(sixes===3){busy=false;flash(t("six"));await sl(1200);if(op!==opToken)return;return next()}
+  if(LudoRules.shouldLoseTurnForThreeSixes(sixes)){busy=false;flash(t("six"));await sl(1200);if(op!==opToken)return;return next()}
   var m=opts(cur,dv);busy=false;
   if(!m.length){flash(t("nomove"));await sl(1000);if(op!==opToken)return;return dv===6?begin():next()}
   phase="move";svGame();ui();
@@ -61,8 +61,8 @@ async function move(i){
   if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};impactFX={x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+760,color:COL[c]};var attacker=posOf(c,p,i);attackFX={c:c,token:i,x:attacker[0],y:attacker[1],started:Date.now(),until:Date.now()+620};tk[v.player][v.token]=-1;cap=true;sfx(c===0?"spear":c===1?"sword":c===2?"blaster":"arrow");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
   if(cap){knockoutText=L==="hi"?"😂 धड़ाम!":"😂 BONK!";knockoutUntil=Date.now()+1750;}
-  if(tk[c].every(function(x){return x===56})){win(c);return}
-  if(dv===6||cap||p===56){if(cap)flash(t("cap"));begin()}else next()
+  if(LudoRules.hasWon(tk[c])){win(c);return}
+  if(LudoRules.shouldRetainTurn(dv,cap,p===56)){if(cap)flash(t("cap"));begin()}else next()
 }
 
 /* drawing */
@@ -232,7 +232,7 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
 var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=null,attackFX=null,impactFX=null;
 function begin(){phase="roll";dv=0;busy=false;setDie(0);svGame();ui();if(paused)return;if(!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},800)}}
-function newGame(){activeMove=null;opToken++;act=N===2?[0,2]:[0,1,2,3];tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
+function newGame(){activeMove=null;opToken++;act=LudoRules.activePlayers(N);tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
 function showResult(){var c=lastWin,lose=MODE==="ai"&&c!==0;$("mt").textContent=MODE==="ai"?(lose?t("lose",c):t("youwin")):t("won",c);$("mt").style.color=lose?"#E53935":"#27AE60";$("modal").classList.add("on")}
 function stats(){$("stats").textContent=t("played")+": "+ST.played+"  ·  "+t("wonl")+": "+ST.won+"  ·  "+t("lostl")+": "+ST.lost}
