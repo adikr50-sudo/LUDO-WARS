@@ -22,11 +22,40 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Package offline game assets
+      - name: Package offline game assets and original arena soundtrack
         run: |
           mkdir -p android/app/src/main/assets/www/assets
           cp index.html style.css script.js game-rules.js manifest.json service-worker.js android/app/src/main/assets/www/
           cp assets/icon-192.png assets/icon-512.png android/app/src/main/assets/www/assets/
+          python3 -m pip install --quiet numpy
+          python3 - <<'PY'
+          import numpy as np, wave
+          sr=44100
+          duration=150
+          rng=np.random.default_rng(20261223)
+          notes=[110.00,130.81,146.83,164.81,196.00,220.00,261.63,293.66,329.63,392.00]
+          with wave.open('android/app/src/main/assets/www/assets/arena-theme.wav','wb') as out:
+              out.setnchannels(2); out.setsampwidth(2); out.setframerate(sr)
+              chunk=44100
+              for start in range(0,sr*duration,chunk):
+                  n=min(chunk,sr*duration-start)
+                  t=(np.arange(n,dtype=np.float64)+start)/sr
+                  beat=np.floor(t/2.5).astype(int)
+                  root=np.array([notes[(int(k)//4)%5] for k in beat])
+                  chord=np.array([notes[5+((int(k)//4)%5)] for k in beat])
+                  phase=t%2.5
+                  env=np.minimum(1,phase*5)*np.minimum(1,(2.5-phase)*3)
+                  bass=np.sin(2*np.pi*root*t)*0.12
+                  pad=(np.sin(2*np.pi*chord*t)+np.sin(2*np.pi*chord*1.5*t))*0.045
+                  melody=np.sin(2*np.pi*(root*2)*t)*np.maximum(0,np.sin(2*np.pi*t/1.25))**8*0.045
+                  pulse=np.sin(2*np.pi*55*t)*np.maximum(0,np.sin(2*np.pi*t/2.5))**12*0.035
+                  noise=rng.normal(0,0.0015,n)
+                  mono=np.clip((bass+pad+melody+pulse+noise)*env,-0.95,0.95)
+                  left=mono+0.006*np.sin(2*np.pi*0.13*t)
+                  right=mono+0.006*np.sin(2*np.pi*0.17*t+0.8)
+                  stereo=np.column_stack((left,right))
+                  out.writeframes((stereo*32767).astype('<i2').tobytes())
+          PY
       - name: Build debug APK
         working-directory: android
         run: gradle --no-daemon :app:assembleDebug
