@@ -221,7 +221,7 @@ try{var _s=JSON.parse(localStorage.getItem("lw_st")||"{}");for(var k0 in _s)ST[k
 N=ST.n===2?2:4;MODE=ST.mode==="local"?"local":"ai";
 function svSt(){try{localStorage.setItem("lw_st",JSON.stringify(ST))}catch(e){}}
 function svGame(){try{if(phase==="over")localStorage.removeItem("lw_g");else localStorage.setItem("lw_g",JSON.stringify({N:N,MODE:MODE,act:act,tk:tk,cur:cur,phase:phase==="anim"?"move":phase,dv:dv,sixes:sixes}))}catch(e){}}
-function ldGame(){try{var g=JSON.parse(localStorage.getItem("lw_g"));if(g&&g.tk&&g.act&&g.tk.length===4)return g}catch(e){}return null}
+function ldGame(){try{var g=JSON.parse(localStorage.getItem("lw_g")),valid=g&&[2,4].indexOf(g.N)>=0&&(g.MODE==="ai"||g.MODE==="local")&&Array.isArray(g.act)&&g.act.length===g.N&&Array.isArray(g.tk)&&g.tk.length===4&&g.act.every(function(p,i){return Number.isInteger(p)&&p>=0&&p<4&&g.act.indexOf(p)===i})&&g.act.indexOf(g.cur)>=0&&g.tk.every(function(row){return Array.isArray(row)&&row.length===4&&row.every(function(p){return Number.isInteger(p)&&p>=-1&&p<=56})});if(valid)return g;localStorage.removeItem("lw_g")}catch(e){try{localStorage.removeItem("lw_g")}catch(ignore){}}return null}
 var AC=null;
 function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   var P={tick:[[700,.04,"square",.05]],step:[[420,.06,"triangle",.12]],click:[[600,.05,"square",.06]],cap:[[260,.10,"sawtooth",.15],[140,.18,"triangle",.15],[520,.07,"square",.1],[760,.10,"triangle",.1],[620,.09,"triangle",.10],[820,.10,"triangle",.10],[590,.09,"triangle",.10],[790,.12,"triangle",.10]],
