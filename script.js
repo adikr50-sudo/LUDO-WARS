@@ -35,7 +35,7 @@ function pick(m){var best=m[0],bs=-1;for(var k=0;k<m.length;k++){var i=m[k],p=tk
   if(np===56)s+=1000;else if(np>50)s+=120;if(p<0)s+=60;if(np<=50&&SAFE.indexOf((START[cur]+np)%52)>=0)s+=25;if(np<=50&&hits(cur,np))s+=420;if(np<=50&&threatened(cur,np))s-=95;
   if(s>bs){bs=s;best=i}}return best}
 async function roll(){
-  if(phase!=="roll"||busy||paused)return;var op=opToken;busy=true;
+  if(phase!=="roll"||busy||paused)return;var op=opToken;busy=true;sfx("roll");
   for(var k=0;k<7;k++){setDie(1+Math.floor(Math.random()*6));await sl(70)}
   if(op!==opToken)return;
   dv=1+Math.floor(Math.random()*6);setDie(dv);
@@ -49,8 +49,8 @@ async function roll(){
 async function move(i){
   var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;activeMove={op:op,state:moveState,player:c,token:i,start:moveStart};
   if(tk[c][i]<0){
-    activeMove={op:op,state:moveState,player:c,token:i,start:moveStart,from:-1,to:0,started:Date.now(),duration:260};
-    tk[c][i]=0;await sl(260);if(op!==opToken)return;
+    activeMove={op:op,state:moveState,player:c,token:i,start:moveStart,from:-1,to:0,started:Date.now(),duration:420};
+    sfx("step");tk[c][i]=0;await sl(420);if(op!==opToken)return;
   }else{
     for(var k=0;k<dv;k++){
       var from=tk[c][i];tk[c][i]++;
@@ -233,8 +233,10 @@ function drawWarrior(x,cx0,cy0,z,c,active,mood,walkPhase){
     x.moveTo(-z*.17,z*.035);x.quadraticCurveTo(-z*.10-stride*z*.045,z*.16,z*.10-stride*z*.045,z*.18);
     x.moveTo(z*.16,z*.045);x.quadraticCurveTo(z*.22+stride*z*.045,z*.13,z*.27+stride*z*.045,z*.16);
   }x.stroke();
-  /* Weapon held in the right hand, unique to each team */
+  /* Weapon held in the right hand; it follows the warrior's arm during each step. */
   x.save();x.lineCap="round";x.lineJoin="round";
+  var weaponSwing=mood==="happy"?Math.sin(Date.now()/90)*.16:stride*.24;
+  x.translate(z*.27,z*.16);x.rotate(weaponSwing);x.translate(-z*.27,-z*.16);
   if(c===0){
     x.strokeStyle="#70472B";x.lineWidth=z*.035;x.beginPath();x.moveTo(z*.27,z*.16);x.lineTo(z*.34,-z*.40);x.stroke();
     x.fillStyle="#DCE2E8";x.strokeStyle="#8A929C";x.lineWidth=z*.012;x.beginPath();x.moveTo(z*.34,-z*.46);x.lineTo(z*.29,-z*.34);x.lineTo(z*.39,-z*.36);x.closePath();x.fill();x.stroke();
@@ -290,6 +292,7 @@ function ldGame(){try{var g=JSON.parse(localStorage.getItem("lw_g"));if(LudoRule
 var AC=null;
 function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
   var P={tick:[[700,.04,"square",.05]],step:[[420,.06,"triangle",.12]],click:[[600,.05,"square",.06]],cap:[[260,.10,"sawtooth",.15],[140,.18,"triangle",.15],[520,.07,"square",.1],[760,.10,"triangle",.1],[620,.09,"triangle",.10],[820,.10,"triangle",.10],[590,.09,"triangle",.10],[790,.12,"triangle",.10]],
+  roll:[[420,.045,"square",.06],[560,.045,"square",.07],[720,.06,"triangle",.08],[520,.07,"triangle",.07]],
   spear:[[240,.07,"triangle",.10],[680,.09,"triangle",.10],[180,.12,"square",.08]],sword:[[920,.06,"triangle",.09],[560,.10,"sine",.10],[220,.12,"triangle",.10]],blaster:[[190,.08,"sawtooth",.08],[440,.07,"square",.08],[130,.14,"triangle",.10]],arrow:[[880,.05,"triangle",.08],[620,.07,"sine",.08],[260,.12,"triangle",.10]],home:[[520,.07,"triangle",.08],[390,.10,"triangle",.10],[260,.16,"sine",.08]],
   laugh:[[620,.08,"square",.06],[780,.08,"square",.07],[560,.10,"square",.07],[760,.08,"square",.07],[520,.12,"triangle",.06],[700,.08,"square",.07],[480,.14,"triangle",.06]],
   happy:[[523,.09,"triangle",.10],[659,.09,"triangle",.10],[784,.14,"sine",.10],[988,.18,"sine",.08]],
