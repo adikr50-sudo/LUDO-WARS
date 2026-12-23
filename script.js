@@ -295,12 +295,12 @@ function sfx(k){if(!ST.sound)return;try{AC=AC||new(window.AudioContext||window.w
   roll:[[420,.045,"square",.06],[560,.045,"square",.07],[720,.06,"triangle",.08],[520,.07,"triangle",.07]],
   spear:[[240,.07,"triangle",.10],[680,.09,"triangle",.10],[180,.12,"square",.08]],sword:[[920,.06,"triangle",.09],[560,.10,"sine",.10],[220,.12,"triangle",.10]],blaster:[[190,.08,"sawtooth",.08],[440,.07,"square",.08],[130,.14,"triangle",.10]],arrow:[[880,.05,"triangle",.08],[620,.07,"sine",.08],[260,.12,"triangle",.10]],home:[[520,.07,"triangle",.08],[390,.10,"triangle",.10],[260,.16,"sine",.08]],
   laugh:[[620,.08,"square",.06],[780,.08,"square",.07],[560,.10,"square",.07],[760,.08,"square",.07],[520,.12,"triangle",.06],[700,.08,"square",.07],[480,.14,"triangle",.06]],
-  happy:[[523,.09,"triangle",.10],[659,.09,"triangle",.10],[784,.14,"sine",.10],[988,.18,"sine",.08]],
+  happy:[[523,.09,"triangle",.10],[659,.09,"triangle",.10],[784,.14,"sine",.10],[988,.18,"sine",.08]],\n  intro:[[392,.12,"sine",.07],[523,.12,"triangle",.09],[659,.16,"triangle",.09],[784,.24,"sine",.08]],
   cry:[[440,.16,"sine",.08],[370,.20,"sine",.09],[294,.24,"triangle",.08],[247,.30,"sine",.07]],
   win:[[523,.15],[659,.15],[784,.15],[1047,.35]],lose:[[330,.2],[262,.2],[196,.4]]}[k]||[],t0=AC.currentTime,gap=k==="cap"?.1:.16;
   P.forEach(function(n,i){var o=AC.createOscillator(),g=AC.createGain(),s=t0+i*gap;o.type=n[2]||"triangle";o.frequency.value=n[0];
     g.gain.setValueAtTime(n[3]||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+n[1]);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+n[1]+.02)})}catch(e){}}
-var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=[],attackFX=null,impactFX=null;
+var paused=false,gameOn=false,lastWin=-1,deferred=null,knockoutUntil=0,knockoutText="",captureFX=[],attackFX=null,impactFX=null;\nvar introPlayed=false;\nfunction playOpeningSound(){if(introPlayed||!ST.sound)return;introPlayed=true;sfx("intro")}\n// Browsers block autoplay until a user gesture; play the opening sting on first allowed interaction.\nwindow.addEventListener("pointerdown",playOpeningSound,{once:true,capture:true});\nwindow.addEventListener("keydown",playOpeningSound,{once:true,capture:true});\nwindow.addEventListener("load",function(){playOpeningSound()},{once:true});
 function begin(){phase="roll";dv=0;busy=false;setDie(0);svGame();ui();if(paused)return;if(!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},800)}}
 function newGame(){activeMove=null;opToken++;act=LudoRules.activePlayers(N);tk=[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]];cur=act[0];sixes=0;busy=false;note="";paused=false;lastWin=-1;ST.played++;svSt();begin()}
 function win(c){phase="over";lastWin=c;svGame();var lose=MODE==="ai"&&c!==0;if(lose)ST.lost++;else ST.won++;svSt();sfx(lose?"lose":"win");showResult()}
@@ -321,7 +321,7 @@ function lang(){document.documentElement.lang=L;document.querySelectorAll("[data
   renderHeroPreview();stats();if(phase==="over"&&lastWin>=0&&$("modal").classList.contains("on"))showResult();ui()}
 document.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){N=+b.dataset.n;sync()}});
 document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){MODE=b.dataset.m;sync()}});
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))sfx("click")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button,[role=button],[data-n],[data-m]"))sfx("click")});
 $("play").onclick=function(){ST.n=N;ST.mode=MODE;svSt();showGame();newGame()};
 $("cont").onclick=function(){var g=ldGame();if(!g)return;N=g.N;MODE=g.MODE;act=g.act;tk=g.tk;cur=g.cur;sixes=Number.isInteger(g.sixes)?g.sixes:0;dv=Number.isInteger(g.dv)?g.dv:0;phase=g.phase==="move"&&Number.isInteger(g.dv)&&g.dv>=1&&g.dv<=6&&opts(cur,g.dv).length?"move":"roll";busy=false;note="";showGame();setDie(phase==="move"?dv:0);ui();if(phase==="roll"&&!human(cur)){var scheduled=opToken;setTimeout(function(){if(scheduled===opToken&&!paused)roll()},500)}else if(phase==="move"&&!human(cur)){var scheduledMove=opToken;setTimeout(function(){if(scheduledMove===opToken&&!paused&&phase==="move")move(pick(opts(cur,dv)))},500)}};
 $("go").onclick=function(){$("modal").classList.remove("on");newGame()};
