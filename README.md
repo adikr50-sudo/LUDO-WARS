@@ -7,15 +7,16 @@ A mobile-first, human-warrior themed Ludo game for 2 or 4 players. Built with HT
 - Dice animation, token movement, capture, safe cells, exact roll to finish, extra turn rules
 - White-background interface and four color-coded warrior character designs
 - Separate dice controls for each player; only the active player can roll
-- Capture reaction overlay and generated comic sound effects with mute setting
+- Capture tumble animation with separate synthesized impact, comic-laugh and return-home sound cues; mute setting included
+- Shared movement-rules module with automated tests for home exit, exact finish, safe cells and track wraparound
 - Progress saved locally; Continue game, settings and stats
 - Offline support after the first successful load; installable from a supported browser
 
 ## Important status
-The human-warrior artwork and capture effects are currently canvas-drawn prototype implementations, not final illustrated character assets or a polished frame-by-frame animation. This repository is a web/PWA build; a signed Android APK has not yet been produced or verified.
+The four human-warrior designs and capture effects are still canvas-drawn prototypes, not final illustrated character assets or recorded voice performances. The comic laugh is synthesized with Web Audio, not a recorded human laugh. Core movement rules now have automated Node tests; full browser/device playtesting is still pending. This repository is a web/PWA build; a signed Android APK has not yet been produced or verified.
 
 ## Files
-index.html, style.css, script.js, manifest.json, service-worker.js, assets/ (icons)
+index.html, style.css, script.js, game-rules.js, tests/, manifest.json, service-worker.js, assets/ (icons)
 
 ## Run locally
 Run `python3 -m http.server 8000` in this folder and open http://localhost:8000. Service workers and installation require HTTP(S).
