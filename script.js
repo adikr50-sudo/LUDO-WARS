@@ -47,7 +47,16 @@ async function roll(){
 }
 async function move(i){
   var op=opToken,moveState=tk,moveStart=tk[cur][i];phase="anim";busy=true;var c=cur,cap=false;activeMove={op:op,state:moveState,player:c,token:i,start:moveStart};
-  if(tk[c][i]<0){tk[c][i]=0;await sl(250);if(op!==opToken)return}else{for(var k=0;k<dv;k++){tk[c][i]++;sfx("step");await sl(130);if(op!==opToken)return}}
+  if(tk[c][i]<0){
+    activeMove={op:op,state:moveState,player:c,token:i,start:moveStart,from:-1,to:0,started:Date.now(),duration:260};
+    tk[c][i]=0;await sl(260);if(op!==opToken)return;
+  }else{
+    for(var k=0;k<dv;k++){
+      var from=tk[c][i];tk[c][i]++;
+      activeMove={op:op,state:moveState,player:c,token:i,start:moveStart,from:from,to:tk[c][i],started:Date.now(),duration:135};
+      sfx("step");await sl(135);if(op!==opToken)return;
+    }
+  }
   activeMove=null;var p=tk[c][i];
   if(p<=50){LudoRules.captureCandidates(tk,START,act,c,p,SAFE).forEach(function(v){var q=tk[v.player][v.token],victim=posOf(v.player,q,v.token);captureFX={c:v.player,x:victim[0],y:victim[1],started:Date.now(),until:Date.now()+1750};var attacker=posOf(c,p,i);attackFX={c:c,token:i,x:attacker[0],y:attacker[1],started:Date.now(),until:Date.now()+620};tk[v.player][v.token]=-1;cap=true;sfx(c===0?"spear":c===1?"sword":c===2?"blaster":"arrow");setTimeout(function(){sfx("laugh")},260);setTimeout(function(){sfx("home")},900)})}
   busy=false;
@@ -75,7 +84,14 @@ function draw(){if(!gameOn){requestAnimationFrame(draw);return}
   HC.forEach(function(a,k){a.forEach(function(q){x.fillStyle=COL[k];x.fillRect(q[1]*s,q[0]*s,s,s);x.strokeRect(q[1]*s,q[0]*s,s,s)})});
   [[[6,6],[6,9]],[[6,6],[9,6]],[[9,6],[9,9]],[[6,9],[9,9]]].forEach(function(e,k){x.fillStyle=COL[k];x.beginPath();x.moveTo(e[0][0]*s,e[0][1]*s);x.lineTo(e[1][0]*s,e[1][1]*s);x.lineTo(7.5*s,7.5*s);x.fill();x.stroke()});
   var mv=phase==="move"&&human(cur)?opts(cur,dv):[],g={},list=[];
-  act.forEach(function(c){for(var i=0;i<4;i++){var p=tk[c][i],q=posOf(c,p,i),key=q[0]+","+q[1];g[key]=(g[key]||0)+1;list.push({c:c,i:i,q:q,key:key,m:c===cur&&mv.indexOf(i)>=0})}});
+  act.forEach(function(c){for(var i=0;i<4;i++){
+    var p=tk[c][i],q=posOf(c,p,i);
+    if(activeMove&&activeMove.player===c&&activeMove.token===i){
+      var a=posOf(c,activeMove.from,i),b=posOf(c,activeMove.to,i),f=Math.min(1,(Date.now()-activeMove.started)/activeMove.duration);
+      f=f*f*(3-2*f);q=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+    }
+    var key=q[0]+","+q[1];g[key]=(g[key]||0)+1;list.push({c:c,i:i,q:q,key:key,m:c===cur&&mv.indexOf(i)>=0})
+  }});
   var seen={},pulse=.42+.04*Math.sin(Date.now()/150);
   if(captureFX&&Date.now()<captureFX.until){var elapsed=Date.now()-captureFX.started,left=(captureFX.until-Date.now())/1750,progress=1-left,ang=progress*Math.PI*6,bounce=Math.sin(progress*Math.PI*5)*s*.16;x.save();x.translate(captureFX.x*s,captureFX.y*s-bounce);x.rotate(ang);x.globalAlpha=Math.min(1,left*2);x.scale(Math.max(.18,1-progress*.72),Math.max(.18,1-progress*.72));drawWarrior(x,0,0,s*.9,captureFX.c,false);x.restore()}
   list.forEach(function(e){if(attackFX&&Date.now()<attackFX.until&&e.c===attackFX.c&&e.i===attackFX.token)return;var n=g[e.key],k=seen[e.key]=(seen[e.key]||0)+1,px=e.q[0]+(n>1?(k-1-(n-1)/2)*.28:0),py=e.q[1],r=n>1?.27:.34;
