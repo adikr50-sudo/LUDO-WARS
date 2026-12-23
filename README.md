@@ -7,8 +7,9 @@ A mobile-first, human-warrior themed Ludo game for 2 or 4 players. Built with HT
 - Dice animation, token movement, capture, safe cells, exact roll to finish, extra turn rules
 - White-background interface and four color-coded warrior character designs
 - Separate dice controls for each player; only the active player can roll
+- Pause and resume during a match, with saved progress and protection against stale animation/AI callbacks
 - Capture tumble animation with separate synthesized impact, comic-laugh and return-home sound cues; mute setting included
-- Shared movement-rules module with automated tests for home exit, exact finish, safe cells and track wraparound
+- Shared movement-rules module with automated tests for home exit, exact finish, safe cells, track wraparound and captures
 - Progress saved locally; Continue game, settings and stats
 - Offline support after the first successful load; installable from a supported browser
 
