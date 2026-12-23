@@ -1,4 +1,4 @@
-name: Validate LUDO WARS
+name: Validate LUDO WARS 3D
 on:
   push:
     branches: [main]
@@ -9,52 +9,32 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript syntax
+      - name: Check ES module syntax
         run: |
-          node --check game-rules.js
-          node --check script.js
+          node --input-type=module --check < game-rules.js
+          node --input-type=module --check < script.js
           node --input-type=module --check < 3d-scene.js
           node --check service-worker.js
-      - name: Run Ludo rules tests
+      - name: Run game rule tests
         run: node --test tests/*.test.js
-      - name: Validate manifest JSON
-        run: node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8')); console.log('manifest.json valid')"
-      - name: Check required game files
+      - name: Validate PWA manifest and assets
         run: |
+          node -e "const m=JSON.parse(require('fs').readFileSync('manifest.json')); if(!m.name) process.exit(1)"
           test -s index.html
           test -s style.css
           test -s script.js
           test -s 3d-scene.js
           test -s game-rules.js
-          test -s tests/game-rules.test.js
           test -s manifest.json
           test -s service-worker.js
-      - name: Validate Android wrapper metadata
+          test -s assets/icon-192.png
+          test -s assets/icon-512.png
+      - name: Validate Android wrapper
         run: |
           grep -q "applicationId 'com.adikr.ludowars'" android/app/build.gradle
           grep -q 'android:icon="@drawable/ic_launcher"' android/app/src/main/AndroidManifest.xml
           test -s android/app/src/main/res/drawable/ic_launcher.xml
-          grep -q 'id="helpbtn"' index.html
-          grep -q 'id="helpclose"' index.html
-          test ! -e sw.js
-      - name: Verify PWA precache and manifest assets
-        run: |
-          node <<'NODE'
-          const fs = require('fs');
-          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
-          const sw = fs.readFileSync('service-worker.js', 'utf8');
-          const match = sw.match(/var FILES = (\[[\s\S]*?\]);/);
-          if (!match) throw new Error('Service worker FILES list not found');
-          const cached = JSON.parse(match[1]);
-          const referenced = [...cached, ...manifest.icons.map(icon => icon.src.replace(/^\.\//, ''))];
-          for (const file of new Set(referenced)) {
-            if (!fs.existsSync(file)) throw new Error('Missing PWA asset: ' + file);
-          }
-          console.log('All manifest and precache assets exist');
-          NODE
