@@ -12,8 +12,8 @@ var cv=$("cv"),cx=cv.getContext("2d"),bw=$("bw"),die=$("die"),msg=$("msg"),diceb
 var T=[];function seg(r,c,dr,dc,n){for(var i=0;i<n;i++)T.push([r+dr*i,c+dc*i])}
 seg(6,1,0,1,5);seg(5,6,-1,0,6);seg(0,7,0,1,2);seg(1,8,1,0,5);seg(6,9,0,1,6);seg(7,14,1,0,2);
 seg(8,13,0,-1,5);seg(9,8,1,0,6);seg(14,7,0,-1,2);seg(13,6,-1,0,5);seg(8,5,0,-1,6);seg(7,0,-1,0,2);
-var HC=[[],[],[],[]];for(var i=0;i<5;i++){HC[0].push([7,1+i]);HC[1].push([1+i,7]);HC[2].push([7,13-i]);HC[3].push([13-i,7])}
-var START=[0,13,26,39],SAFE=[0,8,13,21,26,34,39,47],YARD=[[0,0],[0,9],[9,0],[9,9]];
+var HC=[[],[],[],[]];for(var i=0;i<5;i++){HC[0].push([7,1+i]);HC[1].push([1+i,7]);HC[2].push([13-i,7]);HC[3].push([7,13-i])}
+var START=[0,13,39,26],SAFE=[0,8,13,21,26,34,39,47],YARD=[[0,0],[0,9],[9,0],[9,9]];
 var PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 for(i=0;i<9;i++)die.appendChild(document.createElement("i"));
 function dieFace(v){var p=PIPS[v]||PIPS[5];return "<span class=\"pip-grid\">"+Array.from({length:9},function(_,k){return "<i class=\"pip-dot"+(p.indexOf(k)>=0?" on":"")+"\"></i>"}).join("")+"</span>"}
@@ -89,7 +89,7 @@ function posOf(c,p,i){
   if(p<0){var o=YARD[c];return[o[0]+(i%2?4:2),o[1]+(i>1?4:2)]}
   if(p<=50){var q=T[(START[c]+p)%52];return[q[1]+.5,q[0]+.5]}
   if(p<=55){var h=HC[c][p-51];return[h[1]+.5,h[0]+.5]}
-  var d=[[-1,0],[0,-1],[1,0],[0,1]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
+  var d=[[-1,0],[0,-1],[0,1],[1,0]][c],f=(i-1.5)*.2;return[7.5+d[0]*.85+(d[1]?f:0),7.5+d[1]*.85+(d[0]?f:0)]}
 function draw(){if(window.LW3DActive||!gameOn){requestAnimationFrame(draw);return}
   var s=cv.width/15,x=cx;x.setTransform(1,0,0,1,0,0);x.fillStyle="#F7F1E5";x.fillRect(0,0,cv.width,cv.width);x.save();x.shadowColor="rgba(23,63,128,.12)";x.shadowBlur=s*.18;x.shadowOffsetY=s*.06;x.strokeStyle="#17364B";x.lineWidth=Math.max(2,s*.035);x.strokeRect(s*.025,s*.025,cv.width-s*.05,cv.width-s*.05);x.restore();
   YARD.forEach(function(o,k){var on=act.indexOf(k)>=0,px=o[0]*s,py=o[1]*s;x.globalAlpha=on?1:.24;
