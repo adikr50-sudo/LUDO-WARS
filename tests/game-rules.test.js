@@ -66,3 +66,9 @@ test("capture rejects malformed progress and player input", () => {
   assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 51, []), []);
   assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 9, 0, []), []);
 });
+
+
+test("capture ignores fractional and out-of-range opponent progress", () => {
+  const tokens = [[0, -1, -1, -1], [0.5, 51, 56, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]];
+  assert.deepEqual(Rules.captureCandidates(tokens, [0, 13, 26, 39], [0, 1], 0, 0, []), []);
+});
