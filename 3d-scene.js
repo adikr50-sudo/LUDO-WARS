@@ -1,4 +1,4 @@
-import * as THREE from "./assets/three.module.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import {COLORS,START,SAFE} from "./game-rules.js";
 const TRACK=Array.from({length:52},(_,i)=>{if(i<13)return [-6+i,-6];if(i<26)return [7,-6+(i-13)];if(i<39)return [7-(i-26),7];return [-6,7-(i-39)];});
 const YARDS=[[-8,-8],[8,-8],[-8,8],[8,8]];
